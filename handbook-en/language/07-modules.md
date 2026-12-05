@@ -1,0 +1,40 @@
+# الوحدات
+
+**القاعدة.** `import name` في أول الملف يجلب وحدة قياسية أو `name.me` بجوار الملف، و`import "مسار/ملف"` ملفاً بمسار
+نسبي، و`as` يعطيها اسماً آخر. ما في الوحدة يُستعمل مؤهَّلاً `module.fn(...)` أو باسمه وحده إن لم يتعارض.
+`private` قبل دالة أو هيكل أو ثابت يخفيه عن المستورد. الوحدات القياسية: [../stdlib/README.md](../stdlib/README.md)؛
+وقواعد البحث والتهيئة في [../../stdlib-design.md](../../stdlib-design.md).
+
+```meem
+import math
+import random as z
+z.seed(7)
+print(math.sqrt(16.0), " ", math.gcd(12, 18), " ", z.randint(1, 1))
+```
+
+```output
+4.0 6 1
+```
+
+
+**القيود المعروفة.** الوحدة تُهيَّأ مرة واحدة بترتيب التبعيات. لا استيراد دائري. أمثلة الكتاب ملف واحد؛ الاستيراد بين
+الملفات مختبَر في `tests/programs/modules/` و`tests/programs/multi/`.
+
+**أخطاء محتملة.**
+
+```meem
+import no_such_module
+```
+
+```error
+exit code: 2
+--- stdout ---
+--- stderr ---
+
+[semantic error E0167] line 1:1 - the module 'no_such_module' does not exist
+   1 | import no_such_module
+     | ^~~~~~
+  note: it was looked for in: the standard library, no_such_module.me, libraries/no_such_module.me
+  hint: check the file's name and that it sits beside this file.
+```
+

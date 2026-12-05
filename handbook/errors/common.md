@@ -9,7 +9,7 @@
 **يسببه:**
 
 ```ميم
-اطبع("العمر " + 30)
+print("العمر " + 30)
 ```
 
 ```خطأ
@@ -17,18 +17,18 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0226] سطر 1:15 - لا يمكن جمع 'نص' و 'عدد64' بـ '+': النوعان مختلفان ولا تحويل تلقائياً
-   1 | اطبع("العمر " + 30)
-     |               ^
-  تلميح: حوّل القيمة صراحةً ليصير الطرفان نصين: "العدد " + نص(5)   أو افصل القيم بفاصلة داخل اطبع: اطبع("العدد ", 5)
+[semantic error E0226] line 1:16 - cannot add 'str' and 'i64' with '+': the two types differ and there is no automatic conversion
+   1 | print("العمر " + 30)
+     |                ^
+  hint: convert the value explicitly so both sides are strings: "the number " + str(5)   or separate the values with a comma inside print: print("the number ", 5)
 ```
 
 
 **يصلحه:**
 
 ```ميم
-اطبع("العمر " + نص(30))
-اطبع("العمر ", 30)
+print("العمر " + str(30))
+print("العمر ", 30)
 ```
 
 ```الناتج
@@ -42,9 +42,9 @@
 **يسببه:**
 
 ```ميم
-س = 3
-اذا س > 2
-    اطبع(س)
+x = 3
+if x > 2
+    print(x)
 ```
 
 ```خطأ
@@ -52,19 +52,19 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ نحوي E0019] سطر 2:10 - انتهى السطر بشكل مفاجئ: متوقع ':'
-   2 | اذا س > 2
-     |          ^
-  تلميح: هل نسيت ':' في نهاية سطر الشرط؟
+[syntax error E0019] line 2:9 - the line ended abruptly: expected ':'
+   2 | if x > 2
+     |         ^
+  hint: did you forget the ':' at the end of the condition line?
 ```
 
 
 **يصلحه:**
 
 ```ميم
-س = 3
-اذا س > 2:
-    اطبع(س)
+x = 3
+if x > 2:
+    print(x)
 ```
 
 ```الناتج
@@ -77,9 +77,9 @@
 **يسببه:**
 
 ```ميم
-اذا صواب:
-    اطبع(1)
-  اطبع(2)
+if true:
+    print(1)
+  print(2)
 ```
 
 ```خطأ
@@ -87,19 +87,19 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ لفظي E0006] سطر 3:1 - المسافة البادئة (2) لا تطابق أي مستوى سابق
-   3 |   اطبع(2)
+[lexical error E0006] line 3:1 - the indentation (2) does not match any earlier level
+   3 |   print(2)
      | ^~
-  تلميح: للعودة إلى كتلة سابقة استخدم نفس عدد مسافاتها تماماً (المستويات المفتوحة الآن: 4 أو 0).
+  hint: to come back to an earlier block use exactly the same number of spaces it has (the levels open now: 4 or 0).
 ```
 
 
 **يصلحه:**
 
 ```ميم
-اذا صواب:
-    اطبع(1)
-    اطبع(2)
+if true:
+    print(1)
+    print(2)
 ```
 
 ```الناتج
@@ -113,8 +113,8 @@
 **يسببه:**
 
 ```ميم
-عداد = 1
-اطبع(عدد_)
+counter = 1
+print(count_)
 ```
 
 ```خطأ
@@ -122,18 +122,18 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0138] سطر 2:6 - المتغير 'عدد_' غير معرف في هذا النطاق
-   2 | اطبع(عدد_)
-     |      ^~~~
-  تلميح: هل تقصد 'عداد'؟
+[semantic error E0138] line 2:7 - the variable 'count_' is not defined in this scope
+   2 | print(count_)
+     |       ^~~~~~
+  hint: did you mean 'counter'?
 ```
 
 
 **يصلحه:**
 
 ```ميم
-عداد = 1
-اطبع(عداد)
+counter = 1
+print(counter)
 ```
 
 ```الناتج
@@ -146,8 +146,8 @@
 **يسببه:**
 
 ```ميم
-س = 1
-س = "واحد"
+x = 1
+x = "واحد"
 ```
 
 ```خطأ
@@ -155,19 +155,19 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0408] سطر 2:1 - لا يمكن تعيين قيمة من النوع 'نص' للمتغير 'س' من النوع 'عدد64'
-   2 | س = "واحد"
+[semantic error E0408] line 2:1 - cannot assign a value of type 'str' to the variable 'x' of type 'i64'
+   2 | x = "واحد"
      | ^
-  تلميح: النصوص لا تتحول إلى أعداد تلقائياً.
+  hint: strings are not turned into numbers on their own.
 ```
 
 
 **يصلحه:**
 
 ```ميم
-س = 1
-وصف = "واحد"
-اطبع(س, " ", وصف)
+x = 1
+describe = "واحد"
+print(x, " ", describe)
 ```
 
 ```الناتج
@@ -180,9 +180,9 @@
 **يسببه:**
 
 ```ميم
-اطبع(ضعف(2))
-داله ضعف(س عدد64) عدد64:
-    ارجع س * 2
+print(twice(2))
+func twice(x i64) i64:
+    return x * 2
 ```
 
 ```خطأ
@@ -190,19 +190,19 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0125] سطر 1:6 - الدالة أو الهيكل 'ضعف' غير معرّف
-   1 | اطبع(ضعف(2))
-     |      ^~~
-  تلميح: هل تقصد 'اضف'؟
+[semantic error E0125] line 1:7 - the function or struct 'twice' is not defined
+   1 | print(twice(2))
+     |       ^~~~~
+  hint: did you mean 'slice'?
 ```
 
 
 **يصلحه:**
 
 ```ميم
-داله ضعف(س عدد64) عدد64:
-    ارجع س * 2
-اطبع(ضعف(2))
+func twice(x i64) i64:
+    return x * 2
+print(twice(2))
 ```
 
 ```الناتج
@@ -215,24 +215,24 @@
 **يسببه:**
 
 ```ميم
-ق = [1, 2, 3]
-اطبع(ق[3])
+q = [1, 2, 3]
+print(q[3])
 ```
 
 ```خطأ
 رمز الخروج: 3
 --- stdout ---
 --- stderr ---
-[خطأ تشغيل E0321] سطر 2:7 - الفهرس 3 خارج الحدود (الحجم 3)
-  اطبع(ق[3])
+[runtime error E0321] line 2:8 - the index 3 is out of bounds (the size is 3)
+  print(q[3])
 ```
 
 
 **يصلحه:**
 
 ```ميم
-ق = [1, 2, 3]
-اطبع(ق[طول(ق) - 1])
+q = [1, 2, 3]
+print(q[len(q) - 1])
 ```
 
 ```الناتج
@@ -245,27 +245,27 @@
 **يسببه:**
 
 ```ميم
-ع = {"سارة": 30}
-اطبع(ع["علي"])
+z = {"سارة": 30}
+print(z["علي"])
 ```
 
 ```خطأ
 رمز الخروج: 3
 --- stdout ---
 --- stderr ---
-[خطأ تشغيل E0337] سطر 2:7 - المفتاح 'علي' غير موجود في القاموس
-  اطبع(ع["علي"])
+[runtime error E0337] line 2:8 - the key 'علي' is not in the map
+  print(z["علي"])
 ```
 
 
 **يصلحه:**
 
 ```ميم
-ع = {"سارة": 30}
-اذا يحوي(ع, "علي"):
-    اطبع(ع["علي"])
-غير ذلك:
-    اطبع("لا عمر لعلي")
+z = {"سارة": 30}
+if contains(z, "علي"):
+    print(z["علي"])
+else:
+    print("لا عمر لعلي")
 ```
 
 ```الناتج
@@ -278,27 +278,27 @@
 **يسببه:**
 
 ```ميم
-ب = 0
-اطبع(10 / ب)
+b = 0
+print(10 / b)
 ```
 
 ```خطأ
 رمز الخروج: 3
 --- stdout ---
 --- stderr ---
-[خطأ تشغيل E0403] سطر 2:9 - القسمة على صفر
-  اطبع(10 / ب)
+[runtime error E0403] line 2:10 - division by zero
+  print(10 / b)
 ```
 
 
 **يصلحه:**
 
 ```ميم
-ب = 0
-اذا ب != 0:
-    اطبع(10 / ب)
-غير ذلك:
-    اطبع("لا قسمة على صفر")
+b = 0
+if b != 0:
+    print(10 / b)
+else:
+    print("لا قسمة على صفر")
 ```
 
 ```الناتج
@@ -311,7 +311,7 @@
 **يسببه:**
 
 ```ميم
-س عدد64 = 2.5
+x i64 = 2.5
 ```
 
 ```خطأ
@@ -319,20 +319,20 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0463] سطر 1:11 - الحرفية الكسرية 2.5 حيث يُنتظر عدد صحيح 'عدد64'
-   1 | س عدد64 = 2.5
-     |           ^
-  تلميح: اكتب عدداً صحيحاً، أو حوّل بتقريب: رياضيات.قرب(...)
+[semantic error E0463] line 1:9 - the fraction literal 2.5 where an integer 'i64' is expected
+   1 | x i64 = 2.5
+     |         ^
+  hint: write an integer, or convert with a rounding: math.round(...)
 ```
 
 
 **يصلحه:**
 
 ```ميم
-استورد رياضيات
-س عدد64 = رياضيات.بتر(2.5)
-ك كسر64 = 2.5
-اطبع(س, " ", ك)
+import math
+x i64 = math.trunc(2.5)
+k f64 = 2.5
+print(x, " ", k)
 ```
 
 ```الناتج
@@ -342,12 +342,12 @@
 
 ## تحويل نص إلى عدد بلا معالجة الفشل
 
-`حلل(نص, عدد64)` من النوع `!عدد64`: النص قد لا يكون عدداً، فيُعالَج في موضعه.
+`parse(str, i64)` من النوع `!i64`: النص قد لا يكون عدداً، فيُعالَج في موضعه.
 
 **يسببه:**
 
 ```ميم
-اطبع(حلل("ثلاثة", عدد64) + 1)
+print(parse("ثلاثة", i64) + 1)
 ```
 
 ```خطأ
@@ -355,21 +355,21 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0399] سطر 1:6 - 'حلل(...)' من النوع '!عدد64' (قد يفشل) ولا يُستعمل كأنه 'عدد64'
-   1 | اطبع(حلل("ثلاثة", عدد64) + 1)
-     |      ^~~
-  تلميح: عالج الخطأ في موضعه:  جرّب حلل(...)  (يمرّر الخطأ إلى مستدعي الدالة)   أو   حلل(...) والا قيمة_بديلة   أو   حلل(...) والا خ:  ثم كتلة تعالج «خ»
+[semantic error E0399] line 1:7 - 'parse(...)' is of type '!i64' (it may fail) and is not used as if it were 'i64'
+   1 | print(parse("ثلاثة", i64) + 1)
+     |       ^~~~~
+  hint: handle the error where it is: try parse(...) (which passes the error to the function's caller), or parse(...) iferr fallback, or parse(...) iferr e: then a block that handles "e"
 ```
 
 
 **يصلحه:**
 
 ```ميم
-اطبع((حلل("ثلاثة", عدد64) والا 0) + 1)
-ن = حلل("٣", عدد64) والا خ:
-    اطبع("ليس عدداً: ", خ)
+print((parse("ثلاثة", i64) iferr 0) + 1)
+n = parse("٣", i64) iferr e:
+    print("ليس عدداً: ", e)
     0
-اطبع(ن)
+print(n)
 ```
 
 ```الناتج
@@ -383,8 +383,8 @@
 **يسببه:**
 
 ```ميم
-استورد ملفات
-ملفات.اكتب_ملف("ناتج.txt", "سطر\n")
+import fs
+fs.write_file("ناتج.txt", "سطر\n")
 ```
 
 ```خطأ
@@ -392,21 +392,21 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0397] مثال.م:2:7 - نتيجة 'ملفات.اكتب_ملف(...)' من النوع '!فراغ' مهملة: قد يكون خطأً لم يُعالَج
-   2 | ملفات.اكتب_ملف("ناتج.txt", "سطر\n")
-     |       ^~~~~~~~~~~~~~
-  تلميح: عالج الخطأ في موضعه:  جرّب ملفات.اكتب_ملف(...)  (يمرّر الخطأ إلى مستدعي الدالة)   أو   ملفات.اكتب_ملف(...) والا خ:  ثم كتلة   أو   ملفات.اكتب_ملف(...) والا خ:  ثم كتلة تعالج «خ»
+[semantic error E0397] example.me:2:4 - the result of 'fs.write_file(...)' of type '!void' is dropped: it may be an unhandled error
+   2 | fs.write_file("ناتج.txt", "سطر\n")
+     |    ^~~~~~~~~~~~~
+  hint: handle the error where it is: try fs.write_file(...) (which passes the error to the function's caller), or fs.write_file(...) iferr e: then a block, or fs.write_file(...) iferr e: then a block that handles "e"
 ```
 
 
 **يصلحه:**
 
 ```ميم
-استورد ملفات
-ملفات.اكتب_ملف("ناتج.txt", "سطر\n") والا خ:
-    اطبع("تعذّرت الكتابة: ", خ)
-جرّب ملفات.الحق_بملف("ناتج.txt", "سطر ثانٍ\n")
-اطبع(جرّب ملفات.اقرأ_ملف("ناتج.txt"))
+import fs
+fs.write_file("ناتج.txt", "سطر\n") iferr e:
+    print("تعذّرت الكتابة: ", e)
+try fs.append_file("ناتج.txt", "سطر ثانٍ\n")
+print(try fs.read_file("ناتج.txt"))
 ```
 
 ```الناتج
@@ -416,14 +416,14 @@
 ```
 
 
-## `جرّب` في دالة لا ترجع خطأ
+## `try` في دالة لا ترجع خطأ
 
 **يسببه:**
 
 ```ميم
-داله اقرأ_عدد(ن نص) عدد64:
-    ارجع جرّب حلل(ن, عدد64)
-اطبع(اقرأ_عدد("5"))
+func aqra_count(n str) i64:
+    return try parse(n, i64)
+print(aqra_count("5"))
 ```
 
 ```خطأ
@@ -431,19 +431,19 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0052] سطر 2:10 - 'جرّب' في الدالة 'اقرأ_عدد' التي لا ترجع خطأ (نوعها 'عدد64')
-   2 |     ارجع جرّب حلل(ن, عدد64)
-     |          ^~~~
-  تلميح: اجعل نوع إرجاعها '!عدد64' كي يمرّ الخطأ إلى مستدعيها، أو عالجه هنا بـ والا: التعبير والا قيمة_بديلة
+[semantic error E0052] line 2:12 - 'try' in the function 'aqra_count', which does not return an error (its type is 'i64')
+   2 |     return try parse(n, i64)
+     |            ^~~
+  hint: make its return type '!i64' so the error passes to its caller, or handle it here with iferr: expression iferr fallback
 ```
 
 
 **يصلحه:**
 
 ```ميم
-داله اقرأ_عدد(ن نص) !عدد64:
-    ارجع جرّب حلل(ن, عدد64)
-اطبع(اقرأ_عدد("5") والا -1, " ", اقرأ_عدد("س") والا -1)
+func aqra_count(n str) !i64:
+    return try parse(n, i64)
+print(aqra_count("5") iferr -1, " ", aqra_count("س") iferr -1)
 ```
 
 ```الناتج
@@ -456,10 +456,10 @@
 **يسببه:**
 
 ```ميم
-داله اشارة(س عدد64) نص:
-    اذا س > 0:
-        ارجع "موجب"
-اطبع(اشارة(-1))
+func sign_text(x i64) str:
+    if x > 0:
+        return "موجب"
+print(sign_text(-1))
 ```
 
 ```خطأ
@@ -467,21 +467,21 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0266] سطر 1:1 - الدالة 'اشارة' قد تنتهي دون إرجاع قيمة
-   1 | داله اشارة(س عدد64) نص:
-     | ^~~~~
-  تلميح: أضف 'ارجع قيمة' في نهاية الدالة وفي كل مسار من مسارات الشروط.
+[semantic error E0266] line 1:1 - the function 'sign_text' may end without returning a value
+   1 | func sign_text(x i64) str:
+     | ^~~~~~~~~
+  hint: add 'return value' at the end of the function and on every path through the conditions.
 ```
 
 
 **يصلحه:**
 
 ```ميم
-داله اشارة(س عدد64) نص:
-    اذا س > 0:
-        ارجع "موجب"
-    ارجع "غير موجب"
-اطبع(اشارة(-1))
+func sign_text(x i64) str:
+    if x > 0:
+        return "موجب"
+    return "غير موجب"
+print(sign_text(-1))
 ```
 
 ```الناتج
@@ -494,7 +494,7 @@
 **يسببه:**
 
 ```ميم
-اطبع([1, 2] == [1, 2])
+print([1, 2] == [1, 2])
 ```
 
 ```خطأ
@@ -502,27 +502,27 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0147] سطر 1:13 - المقارنة المباشرة للقوائم والمصفوفات والقواميس والهياكل غير مدعومة
-   1 | اطبع([1, 2] == [1, 2])
-     |             ^~
-  تلميح: قارن العناصر واحداً واحداً (مثل م[0] == ن[0])، أو أعلن 'يحقق قابل_للمساواة' في تعريف الهيكل فيُشتق '=='.
+[semantic error E0147] line 1:14 - comparing lists, arrays, maps and structs directly is not supported
+   1 | print([1, 2] == [1, 2])
+     |              ^~
+  hint: compare the items one by one (like a[0] == b[0]), or declare 'impl Equatable' in the struct's definition so '==' is derived.
 ```
 
 
 **يصلحه:**
 
 ```ميم
-ا = [1, 2]
-ب = [1, 2]
-متساويتان = طول(ا) == طول(ب)
-لكل ف في مدى(0, طول(ا)):
-    اذا ا[ف] != ب[ف]:
-        متساويتان = خطاء
-اطبع(متساويتان)
+a = [1, 2]
+b = [1, 2]
+mtsawytan = len(a) == len(b)
+for f in range(0, len(a)):
+    if a[f] != b[f]:
+        mtsawytan = false
+print(mtsawytan)
 ```
 
 ```الناتج
-صواب
+true
 ```
 
 
@@ -531,39 +531,39 @@
 **يسببه:**
 
 ```ميم
-م = جديد(1)
-حرر(م)
-حرر(م)
+m = new(1)
+free(m)
+free(m)
 ```
 
 ```خطأ
 رمز الخروج: 3
 --- stdout ---
 --- stderr ---
-[خطأ تشغيل E0349] سطر 3:1 - تحرير مؤشر قيمته لاشيء (هل حُرّر من قبل؟)
-  حرر(م)
+[runtime error E0349] line 3:1 - freeing a pointer whose value is nil (was it freed before?)
+  free(m)
 ```
 
 
 **يصلحه:**
 
 ```ميم
-م = جديد(1)
-حرر(م)
-اطبع(م == لاشيء)
+m = new(1)
+free(m)
+print(m == nil)
 ```
 
 ```الناتج
-صواب
+true
 ```
 
 
-## عملية خطرة خارج `خطر`
+## عملية خطرة خارج `danger`
 
 **يسببه:**
 
 ```ميم
-م = احجز_خام(عدد64, 2)
+m = alloc_raw(i64, 2)
 ```
 
 ```خطأ
@@ -571,20 +571,20 @@
 --- stdout ---
 --- stderr ---
 
-[خطأ دلالي E0414] سطر 1:5 - 'احجز_خام' لا تُكتب إلا داخل منطقة 'خطر'
-   1 | م = احجز_خام(عدد64, 2)
-     |     ^~~~~~~~
-  تلميح: ضعها في كتلة  خطر:  أو في دالة معرَّفة بـ  خطر داله ...
+[semantic error E0414] line 1:5 - 'alloc_raw' is only written inside a 'danger' region
+   1 | m = alloc_raw(i64, 2)
+     |     ^~~~~~~~~
+  hint: put it in a  danger:  block, or in a function defined with  danger func ...
 ```
 
 
 **يصلحه:**
 
 ```ميم
-ش = احجز(عدد64, 2)
-ش[1] = 5
-اطبع(ش)
-حرر(ش)
+sh = alloc(i64, 2)
+sh[1] = 5
+print(sh)
+free(sh)
 ```
 
 ```الناتج

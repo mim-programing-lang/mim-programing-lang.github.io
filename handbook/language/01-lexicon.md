@@ -3,10 +3,10 @@
 **مولَّدة** من `language.describe_language()` (ما يطبعه `meem --list-keywords --json`)؛ والاختبار
 `tests/test_language.py` يتحقق أنها تطابق ما يعرفه المحلل اللفظي والنحوي.
 
-- امتداد الملفات: `.م`. التعليق: `#` إلى آخر السطر.
+- امتداد الملفات: `.me`. التعليق: `//` إلى آخر السطر، و`/* ... */` لعدة أسطر (متداخلة مسموحة)، و`#!` في أول سطر الملف وحده.
 - الكتل بالمسافة البادئة بعد `:`، لا بأقواس: المستوى 4 مسافات، والجدولة تُعدّ 4.
 - النص بين `"` و`"`، والرمز (حرف واحد) بين `'` و`'`. الصيغ داخل النص والرمز: `\n` `\r` `\t` `\\` `\'` `\"` `\0` (`lexer._ESCAPES`)، و`\xHH` برقمين ست عشريين و`\uHHHH` بأربعة: الحرف بنقطة ترميزه (`\x41` هو `A`، و`\u0628` هو `ب`) (منذ 0.8.0). صيغة رقمية ناقصة خطأ لفظي، وأي صيغة أخرى تبقى كما كُتبت.
-- الاسم تتابع أحرف (ومنها الأرقام و`_` والكشيدة) ينتهي عند مسافة أو أحد هذه: `!` `"` `#` `$` `%` `&` `'` `(` `)` `*` `+` `,` `-` `.` `/` `:` `;` `<` `=` `>` `?` `@` `[` `\` `]` `^` `{` `|` `}` `~` `،` `؛` `؟`.
+- الاسم تتابع أحرف ASCII (ومنها الأرقام و`_`) ينتهي عند مسافة أو أحد هذه: `!` `"` `#` `$` `%` `&` `'` `(` `)` `*` `+` `,` `-` `.` `/` `:` `;` `<` `=` `>` `?` `@` `[` `\` `]` `^` `{` `|` `}` `~` `،` `؛` `؟`.
 
 ## الكلمات المفتاحية
 
@@ -14,148 +14,148 @@
 
 | الكلمة | صيغ أخرى | الصنف | سياقية | الوصف |
 |---|---|---|---|---|
-| `اذا` | إذا | control | — | شرط:  اذا الشرط: |
-| `حالات` | — | control | — | مطابقة قيمة:  حالات التعبير: |
-| `حاله` | — | control | — | فرع داخل حالات:  حاله قيمة:   أو   حاله قيمة او قيمة:   أو   حاله _: |
-| `_` | — | control | — | الفرع الافتراضي في حالات:  حاله _: |
-| `طالما` | — | loop | — | حلقة شرطية:  طالما الشرط: |
-| `لكل` | — | loop | — | حلقة على عناصر:  لكل عنصر في المجموعة: |
-| `في` | — | loop | — | تفصل متغير الحلقة عن المجموعة:  لكل عنصر في المجموعة: |
-| `توقف` | — | jump | — | الخروج من الحلقة الحالية |
-| `تجاوز` | — | jump | — | الانتقال إلى الدورة التالية من الحلقة |
-| `ارجع` | — | jump | — | إرجاع قيمة من الدالة:  ارجع القيمة |
-| `خاتمه` | — | jump | — | تأجيل استدعاء أو إسناد إلى الخروج من الكتلة (نهايتها أو ارجع أو توقف أو تجاوز):  خاتمه حرر(م) |
-| `جرّب` | جرب | jump | — | يمرّر خطأ تعبير !ن إلى مستدعي الدالة، وإلا ناتجه الناجح:  س = جرّب ف(...) |
-| `والا` | — | control | — | يعالج خطأ تعبير !ن:  ف(...) والا قيمة_بديلة   أو   ف(...) والا خ:  ثم كتلة فيها الخطأ «خ» |
-| `خاتمه_عند_خطأ` | — | jump | — | مثل خاتمه، ولا تُنفَّذ إلا إن خرجت الدالة بخطأ:  خاتمه_عند_خطأ حرر(م) |
-| `خطأ` | — | declaration | — | قيمة خطأ:  خطأ.غير_موجود   (ونوع المتغير الذي يحمل خطأً) |
-| `بسبب` | — | control | — | سبب الخطأ (منذ 0.11.0):  ارجع خطأ.اسم بسبب خ   (الخطأ السابق يُحفظ ويُطبع بعده) |
-| `مع` | — | control | — | رسالة الخطأ (منذ 0.11.0):  ارجع خطأ.اسم مع "تفصيل", قيمة   (القيم كوسائط اطبع) |
-| `تعداد` | — | definition | — | تعريف تعداد:  تعداد لون:  ثم عضو في كل سطر؛ والقيمة لون.احمر |
-| `سمة` | — | definition | — | تعريف سمة (قدرة بدوال بلا جسم):  سمة قابل_للمقارنة[ن]:  ثم  داله <(ا ن, ب ن) منطقي |
-| `يحقق` | — | definition | — | إعلان تحقيق سمة:  هيكل نقطة يحقق قابل_للمقارنة:   أو قيد معامل نوع:  داله اكبر[ن يحقق قابل_للمقارنة](...) |
-| `اخطاء` | — | declaration | — | تعريف أخطاء البرنامج:  اخطاء:  ثم اسم خطأ في كل سطر |
-| `بلا_فحص` | — | control | نعم | داخل خطر: فهرسة بلا فحص حدود، وتحويل عددي يقطع بلا فحص مدى:  بلا_فحص ك[ف]، بلا_فحص طبيعي8(س) |
-| `بلا_افتراضي` | — | declaration | نعم | ترويسة في أول الوحدة: كل حجز فيها يذكر مخصصه (لا الافتراضي، ولا وسيط مخصص متروك، ولا + على نصين متغيرين، ولا [...] و{} إلا داخل قائمة_من ونسخ بمخصص) |
-| `خطر` | — | definition | — | منطقة الطبقة المنخفضة:  خطر:  ثم كتلة، أو  خطر داله الاسم(...) النوع: |
-| `داله` | — | definition | — | تعريف دالة:  داله الاسم(المعامل النوع, ...) نوع_الإرجاع: |
-| `هيكل` | — | definition | — | تعريف هيكل:  هيكل الاسم:  ثم حقل في كل سطر:  اسم_الحقل النوع [= قيمة افتراضية] |
-| `هيكل_سي` | — | definition | نعم | هيكل بتخطيط C (ترتيب الحقول ومحاذاة المنصة) حقوله أنواع C، يُمرَّر مؤشره إلى خارجي:  هيكل_سي الاسم:   وللهيكل بلا حشو:  هيكل_سي معبّأ الاسم: |
-| `معبّأ` | — | declaration | نعم | بعد هيكل_سي: هيكل بلا حشو بين الحقول:  هيكل_سي معبّأ الاسم: |
-| `ثابت` | — | declaration | — | تعريف ثابت لا يتغير:  ثابت الاسم = القيمة |
-| `عام` | — | declaration | — | داخل دالة: الإسناد إلى الاسم يعدّل المتغير العام:  عام الاسم, الاسم |
-| `استورد` | — | declaration | — | استيراد وحدة أو ملف:  استورد رياضيات   أو   استورد "ادوات/نصوص"   (في أول الملف) |
-| `باسم` | — | declaration | نعم | اسم مؤهَّل للوحدة المستوردة:  استورد مكتبه باسم م   ثم   م.دالة(...)؛ واسم الدالة في C بعد تصريح خارجي |
-| `خارجي` | — | definition | — | تصريح دالة من مكتبة C:  خارجي "m" داله جذر(س كسر64) كسر64 باسم "sqrt"   (بلا جسم) |
-| `خاص` | — | declaration | — | قبل تعريف دالة أو هيكل أو ثابت: لا يراه من يستورد الملف:  خاص داله مساعدة(...) |
-| `و` | — | logic | — | صواب إن تحقق الطرفان (لا يُقيَّم الأيمن إن كان الأيسر خاطئاً) |
-| `او` | — | logic | — | صواب إن تحقق أحد الطرفين (لا يُقيَّم الأيمن إن كان الأيسر صواباً) |
-| `غير ذلك` | — | control | — | فرع الشرط إن لم يتحقق:  غير ذلك: |
-| `غير ذلك اذا` | — | control | — | شرط بديل:  غير ذلك اذا الشرط: |
+| `if` | — | control | — | a condition:  if condition: |
+| `elif` | — | control | — | an alternative condition:  elif condition: |
+| `else` | — | control | — | the branch taken when the condition fails:  else: |
+| `match` | — | control | — | match a value:  match expression: |
+| `case` | — | control | — | a branch inside match:  case value:   or   case value or value:   or   case _: |
+| `_` | — | control | — | the default branch in match:  case _: |
+| `while` | — | loop | — | a conditional loop:  while condition: |
+| `for` | — | loop | — | a loop over items:  for item in items: |
+| `in` | — | loop | — | separates the loop variable from the items:  for item in items: |
+| `stop` | — | jump | — | leave the current loop |
+| `skip` | — | jump | — | go on to the loop's next turn |
+| `return` | — | jump | — | return a value from the function:  return value |
+| `closure` | — | jump | — | defer a call or an assignment to the exit of the block (its end, or return or stop or skip):  closure free(p) |
+| `try` | — | jump | — | pass the error of a !T expression to the function's caller, and otherwise its successful value:  x = try f(...) |
+| `iferr` | — | control | — | handle the error of a !T expression:  f(...) iferr fallback   or   f(...) iferr e:  then a block that has the error "e" |
+| `err_closure` | — | jump | — | like closure, and only runs if the function left with an error:  err_closure free(p) |
+| `error` | — | declaration | — | an error value:  error.NotFound   (and the type of a variable holding an error) |
+| `from` | — | control | — | the error's cause (since 0.11.0):  return error.name from e   (the earlier error is kept and printed after it) |
+| `with` | — | control | — | the error's message (since 0.11.0):  return error.name with "detail", value   (the values are print's arguments) |
+| `enum` | — | definition | — | define an enum:  enum Color:  then one member per line; the value is Color.red |
+| `trait` | — | definition | — | define a trait (a capability as functions with no body):  trait Comparable[T]:  then  func <(a T, b T) bool |
+| `impl` | — | definition | — | declare that a trait is implemented:  struct Point impl Comparable:   or a type-parameter constraint:  func max[T impl Comparable](...) |
+| `errors` | — | declaration | — | define the program's errors:  errors:  then one error name per line |
+| `unchecked` | — | control | نعم | inside danger: indexing with no bounds check, and a numeric conversion that truncates with no range check:  unchecked a[i], unchecked u8(x) |
+| `no_default` | — | declaration | نعم | a header at the top of the unit: every allocation in it names its allocator (no default, no omitted allocator argument, no + on two non-constant strings, and no [...] or {} except inside list_of and copy with an allocator) |
+| `danger` | — | definition | — | the low-level region:  danger:  then a block, or  danger func name(...) type: |
+| `func` | — | definition | — | define a function:  func name(parameter type, ...) return_type: |
+| `struct` | — | definition | — | define a struct:  struct Name:  then one field per line:  field_name type [= default value] |
+| `cstruct` | — | definition | نعم | a struct with C layout (field order and the platform's alignment) whose fields are C types, and whose pointer is passed to extern:  cstruct Name:   and with no padding:  cstruct packed Name: |
+| `packed` | — | declaration | نعم | after cstruct: a struct with no padding between the fields:  cstruct packed Name: |
+| `const` | — | declaration | — | define a constant that never changes:  const name = value |
+| `global` | — | declaration | — | inside a function: assigning to the name changes the global variable:  global name, name |
+| `import` | — | declaration | — | import a module or a file:  import math   or   import "tools/text"   (at the top of the file) |
+| `as` | — | declaration | نعم | a qualified name for the imported module:  import library as lib   then   lib.function(...); and the function's name in C after an extern declaration |
+| `extern` | — | definition | — | declare a function from a C library:  extern "m" func sqrt(x f64) f64 as "sqrt"   (with no body) |
+| `private` | — | declaration | — | before a function, a struct or a const: whoever imports the file does not see it:  private func helper(...) |
+| `and` | — | logic | — | true when both sides hold (the right side is not evaluated if the left is false) |
+| `or` | — | logic | — | true when either side holds (the right side is not evaluated if the left is true) |
 
 ## القيم الثابتة
 
 | الاسم | النوع | الوصف |
 |---|---|---|
-| `صواب` | منطقي | القيمة المنطقية الصحيحة |
-| `خطاء` | منطقي | القيمة المنطقية الخاطئة |
-| `لاشيء` | لاشيء | غياب القيمة |
-| `النظام` | مخصص | مخصص النظام (malloc/free) — منذ 0.7.0 |
-| `الافتراضي` | مخصص | المخصص الافتراضي للبرنامج: النظام، وكاشف حوله في التشغيل المباشر (منذ 0.10.0) ومع --debug — منذ 0.7.0 |
+| `true` | bool | the true boolean value |
+| `false` | bool | the false boolean value |
+| `nil` | nil | the absence of a value |
+| `system` | allocator | the system allocator (malloc/free) — since 0.7.0 |
+| `default` | allocator | the program's default allocator: system, with a tracker around it in a direct run (since 0.10.0) and with --debug — since 0.7.0 |
 
 ## الأنواع
 
 | النوع | الوصف |
 |---|---|
-| `نص` | نص بين علامتي تنصيص مزدوجتين |
-| `رمز` | حرف واحد بين علامتي تنصيص مفردتين |
-| `عدد8` | عدد صحيح 8 بتات بإشارة (من -128 إلى 127) |
-| `عدد16` | عدد صحيح 16 بتاً بإشارة |
-| `عدد32` | عدد صحيح 32 بتاً بإشارة (int في C) |
-| `عدد64` | عدد صحيح 64 بتاً بإشارة (نوع العدد الصحيح الحرفي، والأطوال والفهارس) |
-| `طبيعي8` | عدد طبيعي 8 بتات بلا إشارة (من 0 إلى 255)، واسمه الآخر بايت |
-| `طبيعي16` | عدد طبيعي 16 بتاً |
-| `طبيعي32` | عدد طبيعي 32 بتاً |
-| `طبيعي64` | عدد طبيعي 64 بتاً (size_t في C) |
-| `كسر32` | عدد كسري 32 بتاً (float) |
-| `كسر64` | عدد كسري 64 بتاً (double؛ نوع الكسر الحرفي) |
-| `منطقي` | صواب أو خطاء |
-| `فراغ` | نوع إرجاع الدالة التي لا تُرجع قيمة |
-| `لاشيء` | نوع القيمة لاشيء |
-| `قاموس` | قاموس {مفتاح: قيمة} |
-| `قائمة` | قائمة [عناصر] قابلة للزيادة |
-| `مصفوفة` | مصفوفة ثابتة الحجم، تُنسخ عند الإسناد:  الاسم مصفوفة[نوع_العناصر, الحجم] = [عناصر] |
-| `مؤشر` | مؤشر إلى خانة على الكومة تُنشأ بـ جديد(قيمة) وتُحرَّر بـ حرر(م) يدوياً؛ يُقرأ ما فيها بـ محتوى(م)، وقيمته لاشيء حين لا يشير إلى شيء:  الاسم مؤشر[نوع_ما_يشير_إليه] = جديد(قيمة) |
-| `مؤشر_خام` | مؤشر من مكتبة C (void *): يُخزَّن ويُمرَّر ويُقارن بـ لاشيء، ولا يُفك ولا يُحرَّر بـ حرر |
-| `مخصص` | مخصص ذاكرة يُمرَّر صراحة لما يحجز (منذ 0.7.0): النظام، الافتراضي، ساحة(الاصل)، كاشف(الاصل)؛ معامل مخصص آخرَ المعاملات يجوز تركه فيُمرَّر الافتراضي |
-| `شريحة` | مؤشر وطول على كتلة لا يملكها (من احجز أو قطعة أو شريحة_خام): فهرستها بفحص حدود، وطول(ش) عدد عناصرها:  ش = احجز(بايت, 16) |
-| `خطأ` | قيمة خطأ باسمها (خطأ.غير_موجود، أو اسم من اخطاء:): تُقارن بـ == وتُطبع اسمها؛ وهي «خ» في  ف() والا خ: |
+| `str` | text between double quotes |
+| `char` | a single character between single quotes |
+| `i8` | a signed 8-bit integer (-128 to 127) |
+| `i16` | a signed 16-bit integer |
+| `i32` | a signed 32-bit integer (int in C) |
+| `i64` | a signed 64-bit integer (the type of an integer literal, and of lengths and indexes) |
+| `u8` | an unsigned 8-bit integer (0 to 255), also named byte |
+| `u16` | an unsigned 16-bit integer |
+| `u32` | an unsigned 32-bit integer |
+| `u64` | an unsigned 64-bit integer (size_t in C) |
+| `f32` | a 32-bit fraction (float) |
+| `f64` | a 64-bit fraction (double; the type of a fraction literal) |
+| `bool` | true or false |
+| `void` | the return type of a function that returns no value |
+| `nil` | the type of the value nil |
+| `map` | a map {key: value} |
+| `list` | a list [items] that can grow |
+| `array` | a fixed-size array, copied on assignment:  name array[item_type, size] = [items] |
+| `pointer` | a pointer to a slot on the heap, made with new(value) and freed with free(p) by hand; what is in it is read with deref(p), and its value is nil when it points at nothing:  name pointer[pointee_type] = new(value) |
+| `raw_pointer` | a pointer from the C library (void *): it is stored, passed and compared with nil, and never dereferenced or freed with free |
+| `allocator` | a memory allocator passed explicitly to whatever allocates (since 0.7.0): system, default, arena(parent), tracker(parent); an allocator parameter in last place may be left out and the default is passed |
+| `slice` | a pointer and a length over a block it does not own (from alloc or chunk or raw_slice): indexing it is bounds-checked, and len(s) is how many items it holds:  s = alloc(byte, 16) |
+| `error` | an error value by its name (error.NotFound, or a name from errors:): compared with == and printed by name; and it is "e" in  f() iferr e: |
 
 صيغ الأنواع المركّبة:
 
 | الصيغة | مثال |
 |---|---|
-| `قائمة[نوع_العناصر]` | `اسماء قائمة[نص] = []` |
-| `قاموس[نوع_المفتاح, نوع_القيمة]` | `اعمار قاموس[نص, عدد64] = {}` |
-| `مصفوفة[نوع_العناصر, الحجم]` | `جدول مصفوفة[عدد64, 3] = [1, 2, 3]` |
-| `مؤشر[نوع_ما_يشير_إليه]` | `م مؤشر[عدد64] = جديد(42)` |
-| `داله(أنواع_المعاملات) نوع_الإرجاع` | `ف داله(عدد64) عدد64 = ضاعف` |
+| `list[item_type]` | `names list[str] = []` |
+| `map[key_type, value_type]` | `ages map[str, i64] = {}` |
+| `array[item_type, size]` | `table array[i64, 3] = [1, 2, 3]` |
+| `pointer[pointee_type]` | `p pointer[i64] = new(42)` |
+| `func(parameter_types) return_type` | `f func(i64) i64 = double` |
 
 أنواع تواقيع `خارجي` وما يقابلها في C:
 
 | النوع | C |
 |---|---|
-| `منطقي` | bool |
-| `رمز` | uint32_t (نقطة ترميز) |
-| `نص` | const char * (UTF-8، يُنسخ عند الإرجاع؛ لا يكون NULL) |
-| `نص؟` | const char * يقبل NULL (لاشيء) |
-| `نص_مملوك` | char * يُنسخ ثم يُحرَّر بـ free (إرجاع) |
-| `مؤشر_خام` | void * |
-| `نص_سي` | char * منتهٍ بصفر، يمرّ كما هو (لا نسخ) |
-| `فراغ` | void (إرجاع) |
-| `عدد8` | int8_t |
-| `عدد16` | int16_t |
-| `عدد32` | int32_t (int) |
-| `عدد64` | int64_t (long في لينكس x86-64 وحده؛ long في ويندوز 4 بايتات: عدد32) |
-| `طبيعي8` | uint8_t |
-| `طبيعي16` | uint16_t |
-| `طبيعي32` | uint32_t |
-| `طبيعي64` | uint64_t (size_t) |
-| `كسر32` | float |
-| `كسر64` | double |
-| `بايت` | uint8_t |
+| `bool` | bool |
+| `char` | uint32_t (a code point) |
+| `str` | const char * (UTF-8, copied on return; never NULL) |
+| `str?` | const char * accepting NULL (nil) |
+| `owned_str` | char * copied and then freed with free (on return) |
+| `raw_pointer` | void * |
+| `c_str` | char * ending in a zero, passed as it is (no copy) |
+| `void` | void (on return) |
+| `i8` | int8_t |
+| `i16` | int16_t |
+| `i32` | int32_t (int) |
+| `i64` | int64_t (long on Linux x86-64 only; long on Windows is 4 bytes: i32) |
+| `u8` | uint8_t |
+| `u16` | uint16_t |
+| `u32` | uint32_t |
+| `u64` | uint64_t (size_t) |
+| `f32` | float |
+| `f64` | double |
+| `byte` | uint8_t |
 
 ## المعاملات
 
 | الرمز | الصنف | الوصف |
 |---|---|---|
-| `+=` | assignment | زيادة عدد، أو إلحاق نص بنص |
-| `-=` | assignment | إنقاص |
-| `*=` | assignment | ضرب وإسناد |
-| `/=` | assignment | قسمة وإسناد |
-| `%=` | assignment | باقٍ وإسناد |
-| `==` | comparison | يساوي |
-| `!=` | comparison | لا يساوي |
-| `<=` | comparison | أصغر من أو يساوي |
-| `>=` | comparison | أكبر من أو يساوي |
-| `+` | arithmetic | جمع عددين، أو دمج نصين في نص جديد (لا يجمع نوعين مختلفين) |
-| `-` | arithmetic | طرح أو سالب |
-| `*` | arithmetic | ضرب |
-| `/` | arithmetic | قسمة |
-| `%` | arithmetic | باقي القسمة |
-| `!` | logical | نفي |
-| `<` | comparison | أصغر من |
-| `>` | comparison | أكبر من |
-| `=` | assignment | إسناد |
-| `&` | bitwise | «و» على البتات |
-| `\|` | bitwise | «أو» على البتات |
-| `^` | bitwise | «أو» الحصرية على البتات |
-| `~` | bitwise | نفي البتات |
-| `<<` | bitwise | إزاحة يساراً (مقدارها من 0 إلى 63، وما خرج يسقط) |
-| `>>` | bitwise | إزاحة يميناً حسابية تحفظ الإشارة (مقدارها من 0 إلى 63) |
-| `و` | logical | صواب إن تحقق الطرفان (لا يُقيَّم الأيمن إن كان الأيسر خاطئاً) |
-| `او` | logical | صواب إن تحقق أحد الطرفين (لا يُقيَّم الأيمن إن كان الأيسر صواباً) |
+| `+=` | assignment | add to a number, or append a str to a str |
+| `-=` | assignment | subtract and assign |
+| `*=` | assignment | multiply and assign |
+| `/=` | assignment | divide and assign |
+| `%=` | assignment | take the remainder and assign |
+| `==` | comparison | equal to |
+| `!=` | comparison | not equal to |
+| `<=` | comparison | less than or equal to |
+| `>=` | comparison | greater than or equal to |
+| `+` | arithmetic | add two numbers, or join two strings into a new str (it does not add two different types) |
+| `-` | arithmetic | subtract, or negate |
+| `*` | arithmetic | multiply |
+| `/` | arithmetic | divide |
+| `%` | arithmetic | the remainder of a division |
+| `!` | logical | logical not |
+| `<` | comparison | less than |
+| `>` | comparison | greater than |
+| `=` | assignment | assignment |
+| `&` | bitwise | bitwise and |
+| `\|` | bitwise | bitwise or |
+| `^` | bitwise | bitwise exclusive or |
+| `~` | bitwise | bitwise not |
+| `<<` | bitwise | shift left (by 0 to the type's width minus one; what leaves is dropped) |
+| `>>` | bitwise | arithmetic shift right, keeping the sign (by 0 to the type's width minus one) |
+| `and` | logical | true when both sides hold (the right side is not evaluated if the left is false) |
+| `or` | logical | true when either side holds (the right side is not evaluated if the left is true) |
 
-علامات الترقيم: `[` `]` `{` `}` `,` `:` `.` `؟` `(` `)`.
+علامات الترقيم: `[` `]` `{` `}` `,` `:` `.` `?` `(` `)`.
 
 المدمجات في [../stdlib/builtins.md](../stdlib/builtins.md).

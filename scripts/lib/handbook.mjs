@@ -1,14 +1,16 @@
-// قراءة الكتاب المرجعي المنسوخ في handbook/ وأمثلته.
+// Reading the reference handbook and its examples. The site shows the English translation in handbook-en/ (translated from
+// the compiler's docs/handbook/, imported verbatim in handbook/ by scripts/import-handbook.mjs).
 //
-// المثال في الكتاب كتلة ```ميم تتبعها ```الناتج أو ```خطأ. البيان examples/manifest.json يذكر كل مثال بمساره
-// «docs/handbook/<ملف>.md#ن» (ن ترتيبه في الملف من 1) ومعه stdout و stderr ورمز الخروج والإصدار والخيارات.
-// البيان لا يحمل الشيفرة: هي الكتلة رقم ن في الملف. هنا تُجمع الشيفرة من الملف والمخرج من البيان، ويُتحقق أن
-// ما في الملف (كتلة الناتج أو الخطأ) يطابق البيان.
+// An example is a ```meem block followed by an ```output or ```error block. The manifest handbook-en/examples/manifest.json
+// (written by scripts/record-handbook.mjs, which runs every example with the compiler) lists each example by its path
+// «docs/handbook/<file>.md#n» (n = its order in the file, from 1) with stdout, stderr, the exit code, the version and the
+// flags. The manifest does not hold the code: it is block n in the file. Here the code comes from the file and the output
+// from the manifest, and what the file shows (the output or error block) must match the manifest.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { root, BuildError } from './meem.mjs';
 
-export const hbDir = path.join(root, 'handbook');
+export const hbDir = path.join(root, 'handbook-en');
 
 export function hbSource() {
   return JSON.parse(readFileSync(path.join(hbDir, 'SOURCE.json'), 'utf8'));
@@ -34,13 +36,13 @@ export function parseExamples(text) {
   const lines = text.split('\n');
   const found = [];
   for (let i = 0; i < lines.length; i++) {
-    if (!/^```ميم\s*$/.test(lines[i])) continue;
+    if (!/^```meem\s*$/.test(lines[i])) continue;
     const start = i;
     const code = [];
     for (i++; i < lines.length && !/^```\s*$/.test(lines[i]); i++) code.push(lines[i]);
     let j = i + 1;
     while (j < lines.length && lines[j].trim() === '') j++;
-    const m = /^```(الناتج|خطأ)\s*$/.exec(lines[j] ?? '');
+    const m = /^```(output|error)\s*$/.exec(lines[j] ?? '');
     if (!m) continue;
     const shown = [];
     for (j++; j < lines.length && !/^```\s*$/.test(lines[j]); j++) shown.push(lines[j]);
@@ -81,7 +83,7 @@ export function hbExamples() {
     }
     byId.delete(id);
     // ما يعرضه الكتاب تحت المثال يجب أن يطابق البيان.
-    const shownOk = e.kind === 'الناتج' ? e.shown === m.stdout.replace(/\n$/, '') : e.shown === formatError(m).replace(/\n$/, '');
+    const shownOk = e.kind === 'output' ? e.shown === m.stdout.replace(/\n$/, '') : e.shown === formatError(m).replace(/\n$/, '');
     if (!shownOk) problems.push(`${id}: كتلة «${e.kind}» في الكتاب لا تطابق مخرج البيان`);
     out[id] = { id, file: e.file, section: e.section, code: e.code, ...pick(m) };
   }
@@ -92,7 +94,7 @@ export function hbExamples() {
 const pick = (m) => ({ title: m.title, topic: m.topic, tags: m.tags, flags: m.flags, stdout: m.stdout, stderr: m.stderr, exit: m.exit, version: m.version });
 
 export function formatError(m) {
-  return `رمز الخروج: ${m.exit}\n--- stdout ---\n${m.stdout}--- stderr ---\n${m.stderr}`;
+  return `exit code: ${m.exit}\n--- stdout ---\n${m.stdout}--- stderr ---\n${m.stderr}`;
 }
 
 export function assertHandbook() {

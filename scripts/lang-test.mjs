@@ -1,7 +1,10 @@
-// اختبار اللغتين على الموقع المبني: التحويل التلقائي إلى /en/ وزر اللغة، والاتجاه في كل صفحة، والجوال، والبحث بكل لغة،
-// وسياسة الأمان. يُشغَّل في حاوية Xvfb (npm run test:lang)، لا على سطح المكتب.
+// The English-only site, tested on the built site: the old /en/... and removed addresses redirect to their pages, a missing
+// address under /en/ ends at the same address without /en, every page is lang="en" dir="ltr" with left-to-right code, no
+// language button or automatic redirect is left, phones have no horizontal scroll, search finds English pages, the download
+// page keeps the editor link disabled, and the security policy holds. Runs in an Xvfb container (npm run test:lang), never
+// on the desktop.
 import { chromium } from 'playwright';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveDist } from './lib/serve.mjs';
@@ -16,129 +19,119 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? '✓' : '✗'} ${n
 const ctxFor = (opts) => browser.newContext({ userAgent: UA, ...opts });
 const pathOf = (u) => new URL(u).pathname;
 
-// 1) التحويل التلقائي
-const cases = [
-  ['متصفح إنجليزي (en-US) يُحوَّل', { locale: 'en-US' }, '/learn/print/', '/en/learn/print/'],
-  ['متصفح إنجليزي (en-GB) من الرئيسية', { locale: 'en-GB' }, '/', '/en/'],
-  ['متصفح عربي (ar) يبقى', { locale: 'ar' }, '/learn/print/', '/learn/print/'],
-  ['متصفح فرنسي (fr-FR) يبقى عربياً', { locale: 'fr-FR' }, '/learn/print/', '/learn/print/'],
-  ['محرك بحث (Googlebot) بلغة إنجليزية لا يُحوَّل', { locale: 'en-US', userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' }, '/learn/print/', '/learn/print/'],
-  ['محرك بحث (bingbot) لا يُحوَّل', { locale: 'en-US', userAgent: 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' }, '/docs/', '/docs/'],
-];
-for (const [name, opts, from, want] of cases) {
-  const ctx = await ctxFor(opts);
+// Content pages and redirect pages, told apart by the redirect page's own markup.
+const pages = [], redirects = [];
+const walk = (d, rel) => {
+  for (const f of readdirSync(d)) {
+    const p = d + '/' + f;
+    if (statSync(p).isDirectory()) { if (f !== 'pagefind' && f !== '_astro') walk(p, rel + f + '/'); }
+    else if (f === 'index.html') {
+      const to = /<title>Redirecting to: ([^<]+)<\/title>/.exec(readFileSync(p, 'utf8'));
+      (to ? redirects : pages).push(to ? ['/' + rel, to[1]] : '/' + rel);
+    }
+  }
+};
+walk(dist, '');
+
+// 1) Every redirect, followed in the browser, lands on its page.
+{
+  const ctx = await ctxFor({ locale: 'en-US' });
   const page = await ctx.newPage();
-  await page.goto(base + from, { waitUntil: 'load' });
-  await page.waitForTimeout(300);
-  check(`التحويل: ${name}`, pathOf(page.url()) === want, pathOf(page.url()));
+  const bad = [];
+  for (const [from, to] of redirects) {
+    await page.goto(base + from, { waitUntil: 'load' });
+    await page.waitForURL((u) => pathOf(u.toString()) === to, { timeout: 3000 }).catch(() => {});
+    if (pathOf(page.url()) !== to) bad.push(`${from} → ${pathOf(page.url())} (expected ${to})`);
+  }
+  check(`Redirects: ${redirects.length} old addresses land on their pages`, bad.length === 0 && redirects.length > 0, bad.slice(0, 5).join(' | '));
+  const must = [['/en/', '/'], ['/en/learn/print/', '/learn/print/'], ['/en/docs/stdlib/collections/', '/docs/stdlib/collections/'], ['/en/support/', '/support/'],
+    ['/docs/performance/', '/docs/understand/compare/'], ['/en/docs/whats-new/', '/docs/changelog/'], ['/docs/memory/refcount/', '/docs/memory/'], ['/license/en/', '/license/']];
+  for (const [from, to] of must) {
+    await page.goto(base + from, { waitUntil: 'load' });
+    await page.waitForURL((u) => pathOf(u.toString()) === to, { timeout: 3000 }).catch(() => {});
+    check(`Redirect: ${from} → ${to}`, pathOf(page.url()) === to, pathOf(page.url()));
+  }
   await ctx.close();
 }
-// صفحة «غير موجودة»: الخادم (كـ GitHub Pages) يخدم 404.html العربية لأي عنوان غائب، ومنه ما تحت /en/.
-for (const [name, locale, from, want, title] of [
-  ['عنوان غائب تحت /en/ ينتهي إلى /en/404/', 'en-US', '/en/no-such-page/', '/en/404/', 'Page not found'],
-  ['عنوان غائب تحت /en/ بمتصفح عربي ينتهي إلى /en/404/', 'ar', '/en/docs/no-such/', '/en/404/', 'Page not found'],
-  ['عنوان عربي غائب بمتصفح عربي يبقى بالصفحة العربية', 'ar', '/no-such-page/', '/no-such-page/', 'الصفحة غير موجودة'],
-  ['عنوان عربي غائب بمتصفح إنجليزي ينتهي إلى /en/404/', 'en-US', '/no-such-page/', '/en/404/', 'Page not found'],
+
+// 2) Missing addresses: the server (like GitHub Pages) serves 404.html; under /en/ it moves on to the same path without /en.
+for (const [name, from, want] of [
+  ['a missing address under /en/ moves to the same path without /en', '/en/no-such-page/', '/no-such-page/'],
+  ['a missing address stays and shows «Page not found»', '/no-such-page/', '/no-such-page/'],
 ]) {
-  const ctx = await ctxFor({ locale });
+  const ctx = await ctxFor({ locale: 'en-US' });
   const page = await ctx.newPage();
   await page.goto(base + from, { waitUntil: 'load' });
   await page.waitForTimeout(400);
   const h1 = (await page.locator('h1').first().textContent())?.trim();
-  check(`غير موجودة: ${name}`, pathOf(page.url()) === want && h1 === title, `${pathOf(page.url())} «${h1}»`);
-  await ctx.close();
-}
-// اللغة الأولى عربية والثانية إنجليزية: يبقى عربياً
-{
-  const ctx = await ctxFor({ locale: 'ar' , extraHTTPHeaders: { 'Accept-Language': 'ar,en;q=0.8' } });
-  await ctx.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['ar', 'en-US'] }));
-  const page = await ctx.newPage();
-  await page.goto(base + '/start/', { waitUntil: 'load' });
-  check('التحويل: لغتان، الأولى عربية، يبقى عربياً', pathOf(page.url()) === '/start/', pathOf(page.url()));
-  await ctx.close();
-}
-// اختيار الزر يتغلب على التحويل، ويبقى بعد إغلاق الصفحة
-{
-  const ctx = await ctxFor({ locale: 'en-US' });
-  const page = await ctx.newPage();
-  await page.goto(base + '/learn/loops/', { waitUntil: 'load' });
-  check('الزر: بدأ مُحوَّلاً إلى الإنجليزية', pathOf(page.url()) === '/en/learn/loops/', pathOf(page.url()));
-  await page.locator('header a.lang-switch:visible').first().click();
-  await page.waitForLoadState('load');
-  await page.waitForTimeout(300);
-  check('الزر: «العربية» ينقل إلى المقابلة العربية ويبقى', pathOf(page.url()) === '/learn/loops/', pathOf(page.url()));
-  const stored = await page.evaluate(() => localStorage.getItem('meem-lang'));
-  check('الزر: الاختيار محفوظ في localStorage', stored === 'ar', String(stored));
-  const p2 = await ctx.newPage();
-  await p2.goto(base + '/docs/', { waitUntil: 'load' });
-  await p2.waitForTimeout(300);
-  check('الزر: زيارة لاحقة بمتصفح إنجليزي تبقى عربية', pathOf(p2.url()) === '/docs/', pathOf(p2.url()));
-  await p2.locator('header a.lang-switch:visible').first().click();
-  await p2.waitForLoadState('load');
-  check('الزر: «English» من العربية ينقل إلى /en/ ويحفظ en', pathOf(p2.url()) === '/en/docs/' && (await p2.evaluate(() => localStorage.getItem('meem-lang'))) === 'en', pathOf(p2.url()));
-  await ctx.close();
-}
-// التخزين غير متاح: لا خطأ، والتحويل يعمل
-{
-  const ctx = await ctxFor({ locale: 'en-US' });
-  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
-  const page = await ctx.newPage();
-  // سكربت المظهر في Starlight يرمي هنا أيضاً (قائم في الصفحة العربية بلا تحويل)؛ المعدود أخطاء سكربتاتنا وحدها.
-  const errs = []; page.on('pageerror', (e) => { if (/lang-redirect|LangButton|LearnPath|search-warm/.test(e.stack ?? '')) errs.push(e.message); });
-  await page.goto(base + '/learn/', { waitUntil: 'load' });
-  check('التخزين ممنوع: التحويل يعمل بلا خطأ من سكربتاتنا', pathOf(page.url()) === '/en/learn/' && errs.length === 0, `${pathOf(page.url())} ${errs.join(' | ')}`);
+  check(`Not found: ${name}`, pathOf(page.url()) === want && h1 === 'Page not found', `${pathOf(page.url())} «${h1}»`);
   await ctx.close();
 }
 
-// 2) الاتجاه في كل الصفحات، و3) الجوال، و5) سياسة الأمان
-const pages = [];
-const walk = (d, rel) => { for (const f of readdirSync(d)) { const p = d + '/' + f; if (statSync(p).isDirectory()) { if (f !== 'pagefind' && f !== '_astro') walk(p, rel + f + '/'); } else if (f === 'index.html') pages.push('/' + rel); } };
-walk(dist, '');
-const ctx = await ctxFor({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, locale: 'ar' });
+// 3) An Arabic browser is not redirected anywhere, and nothing of the old language machinery is left.
+{
+  const ctx = await ctxFor({ locale: 'ar' });
+  const page = await ctx.newPage();
+  await page.goto(base + '/learn/print/', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  const r = await page.evaluate(() => ({ button: document.querySelectorAll('.lang-switch, starlight-lang-select').length, script: [...document.scripts].some((s) => /lang-redirect/.test(s.src)) }));
+  check('An Arabic browser stays on the page; no language button, no redirect script', pathOf(page.url()) === '/learn/print/' && !r.button && !r.script, JSON.stringify(r));
+  await ctx.close();
+}
+
+// 4) Direction, code direction and phones on every content page, and 6) the security policy.
+const ctx = await ctxFor({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, locale: 'en-US' });
 const page = await ctx.newPage();
 const csp = []; page.on('console', (m) => { if (/Content Security Policy|Refused/.test(m.text())) csp.push(`${page.url()}: ${m.text()}`); });
 const pageErrs = []; page.on('pageerror', (e) => pageErrs.push(`${page.url()}: ${e.message}`));
-const dirBad = [], overflow = [];
-let translated = 0, fallback = 0;
+const dirBad = [], overflow = [], codeBad = [];
 for (const p of pages) {
   await page.goto(base + p, { waitUntil: 'load' });
   const r = await page.evaluate(() => {
     const h = document.documentElement, m = document.querySelector('main');
-    return { lang: h.lang, dir: h.dir, mlang: m?.getAttribute('lang'), mdir: m?.getAttribute('dir'),
-      notice: /not been translated into English/.test(document.body.innerText),
-      cs: m ? getComputedStyle(m).direction : '', over: h.scrollWidth - h.clientWidth };
+    const code = [...document.querySelectorAll("pre[data-language='meem']")].filter((e) => getComputedStyle(e).direction !== 'ltr').length;
+    return { lang: h.lang, dir: h.dir, cs: m ? getComputedStyle(m).direction : '', code, over: h.scrollWidth - h.clientWidth };
   });
-  const en = p.startsWith('/en/');
-  const okHtml = en ? r.lang === 'en' && r.dir === 'ltr' : r.lang === 'ar' && r.dir === 'rtl';
-  let okMain;
-  if (!en) okMain = r.mlang === 'ar' && r.mdir === 'rtl' && r.cs === 'rtl' && !r.notice;
-  else if (r.mlang === 'en') { translated++; okMain = r.mdir === 'ltr' && r.cs === 'ltr' && !r.notice; }
-  else { fallback++; okMain = r.mlang === 'ar' && r.mdir === 'rtl' && r.cs === 'rtl' && r.notice; }
-  if (!okHtml || !okMain) dirBad.push(`${p} ${JSON.stringify(r)}`);
+  if (r.lang !== 'en' || r.dir !== 'ltr' || r.cs !== 'ltr') dirBad.push(`${p} ${JSON.stringify(r)}`);
+  if (r.code) codeBad.push(`${p} (${r.code})`);
   if (r.over > 1) overflow.push(`${p} (+${r.over}px)`);
 }
-check(`الاتجاه: ${pages.length} صفحة (العربية rtl، والإنجليزية ltr: ${translated} مترجمة و${fallback} بالعربية مع التنبيه)`, dirBad.length === 0, dirBad.slice(0, 5).join(' | '));
-check(`الجوال: ${pages.length} صفحة بعرض 360 بلا تمرير أفقي`, overflow.length === 0, overflow.join('، '));
-check('سياسة الأمان: لا مخالفة', csp.length === 0, csp.slice(0, 3).join(' | '));
-check('لا أخطاء JavaScript', pageErrs.length === 0, pageErrs.slice(0, 3).join(' | '));
+check(`Direction: ${pages.length} pages are lang="en" dir="ltr"`, dirBad.length === 0, dirBad.slice(0, 5).join(' | '));
+check('Meem code blocks are left to right', codeBad.length === 0, codeBad.slice(0, 5).join(' | '));
+check(`Phones: ${pages.length} pages at 360 px wide with no horizontal scroll`, overflow.length === 0, overflow.join(', '));
+check('Security policy: no violation', csp.length === 0, csp.slice(0, 3).join(' | '));
+check('No JavaScript errors', pageErrs.length === 0, pageErrs.slice(0, 3).join(' | '));
 await ctx.close();
 
-// 4) البحث بكل لغة
-for (const [from, q, prefix] of [['/en/', 'allocator', '/en/'], ['/en/', 'tic-tac-toe', '/en/'], ['/', 'مخصص', '/'], ['/', 'إكس-أو', '/']]) {
-  const c = await ctxFor({ locale: from === '/' ? 'ar' : 'en-US' });
+// 5) The download page: the compiler 0.18.1 link works, the editor 0.6.0 links are written and not clickable.
+{
+  const c = await ctxFor({ locale: 'en-US' });
   const pg = await c.newPage();
-  await pg.goto(base + from, { waitUntil: 'load' });
+  await pg.goto(base + '/download/', { waitUntil: 'load' });
+  const r = await pg.evaluate(() => ({
+    compiler: [...document.querySelectorAll('a[href]')].filter((a) => /meem-0\.18\.1-linux-x86_64\.tar\.xz$/.test(a.getAttribute('href'))).length,
+    editorLinks: [...document.querySelectorAll('a[href]')].filter((a) => /meem-editor_0\.6\.0/.test(a.getAttribute('href'))).length,
+    editorShown: document.querySelectorAll('.dl-disabled[aria-disabled="true"]').length,
+  }));
+  check('Download: compiler 0.18.1 linked; editor 0.6.0 written but disabled', r.compiler >= 1 && r.editorLinks === 0 && r.editorShown === 2, JSON.stringify(r));
+  await c.close();
+}
+
+// 7) Search finds English pages.
+for (const [q, want] of [['allocator', '/learn/allocators/'], ['tic-tac-toe', '/learn/projects/tictactoe/'], ['collections', '/docs/stdlib/collections/']]) {
+  const c = await ctxFor({ locale: 'en-US' });
+  const pg = await c.newPage();
+  await pg.goto(base + '/', { waitUntil: 'load' });
   const top = await pg.evaluate(async (query) => {
     const pf = await import('/pagefind/pagefind.js'); await pf.init();
     const r = await pf.search(query); const out = [];
-    for (const x of r.results.slice(0, 3)) out.push((await x.data()).url);
+    for (const x of r.results.slice(0, 5)) out.push((await x.data()).url);
     return out;
   }, q);
-  const ok = top.length > 0 && top.every((u) => (prefix === '/en/' ? u.startsWith('/en/') : !u.startsWith('/en/')));
-  check(`البحث من ${from}: «${q}» نتائجه بلغة الصفحة`, ok, top.join(' '));
+  check(`Search: «${q}» finds ${want} in the first five`, top.includes(want), top.join(' '));
   await c.close();
 }
 await browser.close();
 await server.close?.();
-console.log(fails ? `[lang] ${fails} إخفاق` : '[lang] نجح كله');
+console.log(fails ? `[lang] ${fails} failures` : '[lang] all passed');
 process.exit(fails ? 1 : 0);

@@ -48,7 +48,7 @@ function init(root: HTMLElement) {
         keymap.of([...defaultKeymap, ...historyKeymap]),
         meemLanguage(pg.words),
         syntaxHighlighting(meemHighlight),
-        EditorView.contentAttributes.of({ dir: 'rtl', 'aria-label': t('شيفرة ميم', 'Meem code') }),
+        EditorView.contentAttributes.of({ dir: 'ltr', 'aria-label': t('شيفرة ميم', 'Meem code') }),
         EditorView.lineWrapping,
       ],
     }),

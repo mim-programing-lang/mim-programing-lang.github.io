@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# يشغّل اختبار اللغتين (scripts/lang-test.mjs) داخل حاوية فيها Xvfb، بمتصفح يرسم على شاشة وهمية داخلها. لا شيء على سطح المكتب.
+# Runs the English-site test (scripts/lang-test.mjs) in a container with Xvfb: the browser draws on a virtual screen inside it. Nothing on the desktop.
 # الحاوية: localhost/meem-site-bidi (Xvfb ومكتبات Chromium؛ تُبنى بـ podman build -t localhost/meem-site-bidi -f scripts/bidi-test.Containerfile .)، ومجلد الموقع ومتصفح Playwright و node من الجهاز للقراءة فقط.
 set -euo pipefail
 site="$(cd "$(dirname "$0")/.." && pwd)"

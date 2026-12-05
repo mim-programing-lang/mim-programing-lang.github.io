@@ -24,7 +24,6 @@
     "refresh": "node scripts/import-compiler-docs.mjs && node scripts/prebuild.mjs --record",
     "lighthouse:rounds": "node scripts/lighthouse-rounds.mjs",
     "import-handbook": "node scripts/import-handbook.mjs",
-    "test:bidi": "bash scripts/bidi-test-container.sh",
     "test:playground": "PG_MODE=noapi bash scripts/playground-test-container.sh",
     "check:generated": "node scripts/check-generated.mjs",
     "test:lang": "bash scripts/lang-test-container.sh"

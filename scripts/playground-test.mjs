@@ -29,7 +29,6 @@ const mockCount = async () => (await (await fetch('http://127.0.0.1:8788/count')
 
 try {
   for (const [vname, vp] of Object.entries(viewports)) {
-    // متصفح عربي: لغة إنجليزية تُحوَّل إلى /en/ (public/lang-redirect.js)، والاختبار للصفحة العربية.
     const ctx = await browser.newContext({ viewport: vp, locale: 'ar', permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await ctx.newPage();
     const violations = [];
@@ -47,7 +46,7 @@ try {
     const run = async () => {
       await page.waitForFunction(() => !(document.getElementById('pg-run')).disabled, null, { timeout: 8000 });
       await page.click('#pg-run');
-      await page.waitForFunction(() => !/قيد التشغيل/.test(document.getElementById('pg-state').textContent ?? ''), null, { timeout: 20000 });
+      await page.waitForFunction(() => !/Running/.test(document.getElementById('pg-state').textContent ?? ''), null, { timeout: 20000 });
       return {
         state: await page.textContent('#pg-state'),
         out: await page.textContent('#pg-stdout'),
@@ -65,7 +64,7 @@ try {
     check(t("سياسة الأمان: script-src فيها 'wasm-unsafe-eval'"), /script-src [^;]*'wasm-unsafe-eval'/.test(csp));
     // البحث يعمل في صفحة الملعب
     await page.click('site-search button[data-open-modal]');
-    await page.fill('site-search input', 'اطبع');
+    await page.fill('site-search input', 'print');
     const found = await page.waitForSelector('site-search .pagefind-ui__result', { timeout: 15000 }).then(() => true, () => false);
     check(t('البحث يعمل في صفحة الملعب'), found);
     await page.keyboard.press('Escape');
@@ -73,7 +72,7 @@ try {
 
     if (mode === 'noapi') {
       await open();
-      check(t('بلا واجهة: الحالة «قيد التجهيز»'), /قيد التجهيز/.test((await page.textContent('#pg-state')) ?? ''));
+      check(t('بلا واجهة: الحالة «قيد التجهيز»'), /being prepared/.test((await page.textContent('#pg-state')) ?? ''));
       check(t('بلا واجهة: زر «شغّل» معطّل'), await page.isDisabled('#pg-run'));
       const first = await page.$eval('#pg-examples option:nth-child(2)', (o) => o.value);
       await page.selectOption('#pg-examples', first);
@@ -89,33 +88,33 @@ try {
       check(t('بلا واجهة: لا مخالفة لسياسة الأمان'), violations.length === 0, violations.join('، '));
     } else {
       await open();
-      check(t('مع واجهة: الحالة «جاهز» والزر مفعّل'), /جاهز/.test((await page.textContent('#pg-state')) ?? '') && !(await page.isDisabled('#pg-run')));
+      check(t('مع واجهة: الحالة «جاهز» والزر مفعّل'), /Ready/.test((await page.textContent('#pg-state')) ?? '') && !(await page.isDisabled('#pg-run')));
       // نجاح: مثال من الكتاب، والخادم الوهمي يرد بمخرجه المتوقع
       const first = await page.$eval('#pg-examples option:nth-child(2)', (o) => o.value);
       await page.selectOption('#pg-examples', first);
       const expected = await page.textContent('#pg-exp-stdout');
       let r = await run();
-      check(t('نجاح'), /^انتهى\.$/.test(r.state ?? '') && r.out === expected, r.state ?? '');
+      check(t('نجاح'), /^Finished\.$/.test(r.state ?? '') && r.out === expected, r.state ?? '');
       // الزر معطّل أثناء التشغيل وبعده حتى المدة الدنيا
       check(t('الزر معطّل بعد التشغيل حتى المدة الدنيا'), await page.isDisabled('#pg-run'));
       await setCode('# mock:compile\nاذا صواب');
       r = await run();
-      check(t('خطأ ترجمة (2)'), r.exit === '2' && /خطأ نحوي/.test(r.err ?? ''), r.state ?? '');
+      check(t('خطأ ترجمة (2)'), r.exit === '2' && /syntax error/.test(r.err ?? ''), r.state ?? '');
       await setCode('# mock:runtime');
       r = await run();
-      check(t('خطأ تشغيل (3)'), r.exit === '3' && r.out === 'قبل\n' && /خطأ تشغيل/.test(r.err ?? ''));
+      check(t('خطأ تشغيل (3)'), r.exit === '3' && r.out === 'قبل\n' && /runtime error/.test(r.err ?? ''));
       await setCode('# mock:timeout');
       r = await run();
-      check(t('تجاوز الزمن'), /تجاوز الزمن/.test(r.state ?? ''), r.state ?? '');
+      check(t('تجاوز الزمن'), /Time limit exceeded/.test(r.state ?? ''), r.state ?? '');
       await setCode('# mock:truncate');
       r = await run();
-      check(t('خرج مقطوع'), /مقطوع/.test(r.state ?? ''), r.state ?? '');
+      check(t('خرج مقطوع'), /cut at/.test(r.state ?? ''), r.state ?? '');
       await setCode('# mock:500');
       r = await run();
-      check(t('فشل الخادم (500)'), /غير متاح/.test(r.state ?? ''), r.state ?? '');
+      check(t('فشل الخادم (500)'), /unavailable/.test(r.state ?? ''), r.state ?? '');
       await setCode('# mock:reset');
       r = await run();
-      check(t('فشل الشبكة (انقطاع الاتصال)'), /غير متاح/.test(r.state ?? ''), r.state ?? '');
+      check(t('فشل الشبكة (انقطاع الاتصال)'), /unavailable/.test(r.state ?? ''), r.state ?? '');
       // XSS
       await setCode('# mock:xss');
       r = await run();

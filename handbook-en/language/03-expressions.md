@@ -1,22 +1,22 @@
-# التعابير
+# Expressions
 
-**القاعدة.** الأولوية من الأضعف: `or`، `and`، المقارنات، `|`، `^`، `&`، `<<` `>>`، `+` `-`، `*` `/` `%`، ثم الأحادية
-`!` `-` `~`. كلها من اليسار. المقارنات لا تتسلسل. `and` و`or` مختصرتا التقييم. الجدول وتفصيله في
+**The rule.** Precedence from the weakest: `or`, `and`, the comparisons, `|`, `^`, `&`, `<<` `>>`, `+` `-`, `*` `/` `%`, then the unary
+`!` `-` `~`. All are left-associative. Comparisons do not chain. `and` and `or` short-circuit. The table and its details are in
 [../../semantics.md](../../semantics.md).
 
-- `/` بين عددين صحيحين تقطع نحو الصفر، و`%` بإشارة المقسوم. القسمة على صفر خطأ تشغيل.
-- `+` بين نصين دمج؛ نص مع غيره خطأ ترجمة: `"س = " + str(3)`، أو `concat("س = ", 3)`، أو `print("س = ", 3)`.
-- `==` و`!=` على الأعداد والكسور والنصوص والرموز والمنطقي والمؤشرات؛ و`<` على النصوص بترتيب نقاط الترميز. **مقارنة
-  القوائم والمصفوفات والقواميس مباشرةً خطأ ترجمة** (`E0147`): قارن عناصرها. وللهيكل والاتحاد الموسوم تُشتق `==`
-  بإعلان `impl Equatable` في تعريف النوع (منذ 0.17.0، [14-generics.md](14-generics.md))، و`<` بـ`Comparable`.
-- عمليات البتات على الأعداد الصحيحة (`i64` وأخواتها، و`u8`..`u64`) وحدها، وتلتف دائماً.
-- الفهرسة `q[f]` من 0؛ خارج الحدود خطأ تشغيل. `map[key]` لمفتاح غائب خطأ تشغيل (افحص بـ`contains` أو `has`).
+- `/` between two integers truncates toward zero, and `%` takes the sign of the dividend. Division by zero is a runtime error.
+- `+` between two strings joins them; a string with anything else is a compile error: `"x = " + str(3)`, or `concat("x = ", 3)`, or `print("x = ", 3)`.
+- `==` and `!=` work on integers, floats, strings, characters, booleans and pointers; `<` on strings by code point order. **Comparing
+  lists, arrays and maps directly is a compile error** (`E0147`): compare their elements. For a struct and a tagged union, `==` is derived
+  by declaring `impl Equatable` in the type's definition (since 0.17.0, [14-generics.md](14-generics.md)), and `<` with `Comparable`.
+- Bit operations work on integers only (`i64` and its siblings, and `u8`..`u64`), and always wrap.
+- Indexing `q[f]` starts at 0; outside the bounds is a runtime error. `map[key]` for a missing key is a runtime error (check with `contains` or `has`).
 
 ```meem
 print(2 + 3 * 4, " ", -7 / 2, " ", -7 % 2, " ", 1 / 2.0)
-print("ا" + "ب", " ", "ب" > "ا", " ", 6 & 3, " ", 1 << 4)
-q = {"ا": 1}
-print(contains(q, "ب") or q["ا"] == 1)
+print("a" + "b", " ", "b" > "a", " ", 6 & 3, " ", 1 << 4)
+q = {"a": 1}
+print(contains(q, "b") or q["a"] == 1)
 ```
 
 ```output
@@ -27,34 +27,34 @@ true
 
 
 
-**التعبير على عدة أسطر** (منذ 0.11.0). ما دام قوس `(` أو `[` أو `{` مفتوحاً فنهاية السطر لا تُنهي الجملة إن كان السطر
-التالي تكملة: أعمق من السطر الذي فُتح فيه القوس، أو يبدأ بقوس إغلاق. ومسافة التكملة البادئة لا معنى لها، والتعليق في آخر
-السطر جائز. وسطر ليس تكملة بعد قوس مفتوح يعني قوساً منسيّاً: يُبلَّغ في سطره. وفي القائمة والقاموس فاصلة أخيرة قبل الإغلاق. قوس لم
-يُغلق حتى آخر الملف خطأ بموضعه (`E0434`).
+**An expression over several lines** (since 0.11.0). While a `(`, `[` or `{` is open, the end of a line does not end the statement if the next
+line is a continuation: deeper than the line the bracket was opened on, or starting with a closing bracket. The indentation of a continuation means nothing, and a comment at the end of
+a line is allowed. A line that is not a continuation after an open bracket means a forgotten bracket, reported on its line. A list or map may have a trailing comma before it closes. A bracket not
+closed by the end of the file is an error at its position (`E0434`).
 
 ```meem
 prices = {
-    "خبز": 2,      // بالريال
-    "تمر": 30,
+    "bread": 2,      // in dollars
+    "dates": 30,
 }
-print(prices["خبز"] + prices["تمر"],
-     " ريالاً")
+print(prices["bread"] + prices["dates"],
+     " dollars")
 ```
 
 ```output
 32 ريالاً
 ```
 
-**القيود المعروفة.** لا معامل أُسّ (`math.pow`). لا شرطي ثلاثي. المقارنة `1 < x < 3` خطأ ترجمة. ولا مقارنة
-مباشرة للحاويات، ولا للهيكل والاتحاد الموسوم بلا إعلان السمة.
-**ترتيب النصوص بنقاط الترميز** (`<` و`sort`) لا بالترتيب المعجمي العربي: الحروف بترتيب جدول Unicode، فالهمزات
-والتاء المربوطة والألف المقصورة ليست في مواضعها المعجمية، والحروف اللاتينية الكبيرة قبل الصغيرة. حدّ معروف مقصود قبل
-1.0؛ لترتيب آخر استعمل `sort_by` بمقارنك.
+**Known limits.** No power operator (`math.pow`). No ternary conditional. The comparison `1 < x < 3` is a compile error. And no direct comparison
+of containers, nor of a struct or a tagged union without declaring the trait.
+**Strings are ordered by code point** (`<` and `sort`), not by any language's dictionary order: letters follow the order of the Unicode table, so
+accented and other non-ASCII letters are not in their dictionary places, and capital Latin letters come before small ones. A known, deliberate limit before
+1.0; for another order use `sort_by` with your comparison.
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
-print("العمر " + 30)
+print("age " + 30)
 ```
 
 ```error

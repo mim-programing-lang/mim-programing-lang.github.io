@@ -1,18 +1,18 @@
-# ما يستطيعه برنامج ميم على جهازك
+# What a Meem program can do on your machine
 
-**القاعدة.** برنامج ميم يعمل **بصلاحيات من يشغّله كاملة، بلا عزل**، كأي برنامج. لا تشغّل برنامجاً لا تثق بمصدره.
-(السجلّ الكامل في [../../v1-readiness.md](../../v1-readiness.md)، القسم 5.)
+**The rule.** A Meem program runs **with the full permissions of whoever runs it, with no isolation**, like any program. Do not run a program whose source you do not trust.
+(The full record is in `v1-readiness.md` section 5 in the compiler repository.)
 
-| القدرة | عبر | ما يمنعها اليوم |
+| Capability | Through | What forbids it today |
 |---|---|---|
-| قراءة الملفات وكتابتها وحذفها، وإنشاء المجلدات وسردها | `fs` | `--no-system` (منذ 0.7.0) |
-| قراءة متغيرات البيئة والوسائط | `os` | `--no-system` (منذ 0.7.0) |
-| أي دالة C في أي مكتبة (شبكة، تشغيل أوامر...) | `extern` | `--no-ffi` (لبرنامج المستخدم) |
-| إفساد الذاكرة وسلوك غير معرَّف | `danger`، `unchecked` | `--no-unsafe` |
-| استهلاك المعالج والذاكرة بلا حد | حلقة | حدود نظام التشغيل وحدها |
-| كتابة رموز تحكم إلى الطرفية | `print` | لا شيء |
+| Reading, writing and deleting files, and creating and listing folders | `fs` | `--no-system` (since 0.7.0) |
+| Reading environment variables and arguments | `os` | `--no-system` (since 0.7.0) |
+| Any C function in any library (networking, running commands...) | `extern` | `--no-ffi` (for the user's program) |
+| Corrupting memory, and undefined behaviour | `danger`, `unchecked` | `--no-unsafe` |
+| Using the processor and memory without limit | a loop | the operating system's limits only |
+| Writing control codes to the terminal | `print` | nothing |
 
-`--no-ffi` و`--no-unsafe` يمنعان بخطأ ترجمة قبل أي تنفيذ:
+`--no-ffi` and `--no-unsafe` refuse with a compile error before anything runs:
 
 ```meem
 danger:
@@ -23,44 +23,44 @@ danger:
 ```
 
 
-المثال أعلاه يعمل بلا الخيارين ولا يطبع شيئاً. مع `--no-unsafe` يرفضه المجمّع برمز 2:
+The example above runs without the two options and prints nothing. With `--no-unsafe` the compiler refuses it with code 2:
 
 ```
-[خطأ دلالي] سطر 1:1 - المنطقة 'خطر' ممنوعة بالخيار --no-unsafe
+[semantic error E0415] line 1:1 - a 'danger' region is refused by the --no-unsafe option
 ```
 
-وتصريح `extern` مع `--no-ffi`:
+And an `extern` declaration with `--no-ffi`:
 
 ```
-[خطأ دلالي] سطر 1:1 - تصريح 'خارجي' ممنوع بالخيار --no-ffi
+[semantic error E0183] line 1:1 - an 'extern' declaration is refused by the --no-ffi option
 ```
 
-وتصريح `import fs` أو `import os` مع `--no-system`، في الملف الرئيسي أو في ملف يستورده:
+And `import fs` or `import os` with `--no-system`, in the main file or in a file it imports:
 
 ```
-[خطأ دلالي] myprogram.me:1:1 - الوحدة 'ملفات' ممنوعة بالخيار --no-system
+[semantic error E0170] myprogram.me:1:1 - the module 'fs' is refused by the --no-system option
 ```
 
-**القيود المعروفة.** الخيارات الثلاثة تخص برنامج المستخدم لا المكتبة القياسية. ولا شيء في المجمّع يحدّ المعالج والذاكرة:
-الملعب يحدّهما بالحاوية ([../../playground.md](../../playground.md)).
+**Known limits.** The three options apply to the user's program, not to the standard library. Nothing in the compiler limits the processor or memory:
+the playground limits them with its container.
 
-## في الملعب
+## In the playground
 
-الملعب يشغّل البرنامج على خادم بالمجمّع الحقيقي في حاوية جديدة لكل تشغيل. الحدود نهائية،
-وعقد الواجهة كله في [../../playground-api.md](../../playground-api.md):
+The playground runs the program on a server with the real compiler, in a new container for each run. The limits are final,
+and the whole interface contract is in `playground-api.md` in the compiler repository:
 
-| الحد | القيمة |
+| Limit | Value |
 |---|---|
-| خيارات المجمّع | `--no-unsafe --no-ffi --no-system --debug-mem` دائماً |
-| الوحدات | `math` و`random` وحدهما (`--no-system` يرفض `fs` و`os` بخطأ ترجمة)؛ برنامج من ملف واحد |
-| الزمن | 5 ثوانٍ معالجاً، و8 ثوانٍ حائطاً من بدء الحاوية (بدؤها والترجمة نحو نصف ثانية) |
-| الخرج | 64 ك.ب لكلٍّ من stdout و stderr؛ عنده يُقطع ويُوقف البرنامج |
-| الذاكرة | 512 م.ب بلا swap |
-| العمليات | 64 |
-| الشبكة | لا شيء |
-| حجم المصدر | 64 ك.ب (ما زاد يُرفض) |
-| جسم الطلب | 96 ك.ب (ما زاد 413) |
-| المعدل لكل عنوان | 5 تشغيلات متتالية، ثم 20 في الدقيقة (429) |
-| التزامن والطابور | عامّان للخدمة (الافتراضي 2 و8؛ على الخادم 4 و16)؛ ما زاد 503 |
+| Compiler options | `--no-unsafe --no-ffi --no-system --debug-mem`, always |
+| Modules | `math` and `random` only (`--no-system` refuses `fs` and `os` with a compile error); a program of one file |
+| Time | 5 seconds of processor, and 8 seconds of wall time from the container's start (starting it and compiling take about half a second) |
+| Output | 64 kB each for stdout and stderr; at that point it is cut and the program stopped |
+| Memory | 512 MB, with no swap |
+| Processes | 64 |
+| Network | none |
+| Source size | 64 kB (more is refused) |
+| Request body | 96 kB (more is 413) |
+| Rate per address | 5 runs in a row, then 20 a minute (429) |
+| Concurrency and queue | for the whole service (by default 2 and 8; on the server 4 and 16); more is 503 |
 
-بلا مدخل (stdin مغلق) ولا وسائط ولا متغيرات بيئة. **الحالة:** الخدمة منجزة ومختبرة ولم تُنشر بعد.
+No input (stdin closed), no arguments and no environment variables. **Status:** the service is done and tested and not published yet.

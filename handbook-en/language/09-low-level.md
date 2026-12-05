@@ -1,23 +1,23 @@
-# الطبقة المنخفضة: `danger` والشرائح والمؤشرات
+# The low-level layer: `danger`, slices and pointers
 
-**القاعدة (منذ 0.7.0).** عمليات الذاكرة الخام داخل `danger:` (كتلة) أو `danger func`، ويمنعها `--no-unsafe`. التفصيل وقرارات
-التصميم في [../../low-level.md](../../low-level.md).
+**The rule (since 0.7.0).** Raw memory operations go inside `danger:` (a block) or a `danger func`, and `--no-unsafe` forbids them. The details and the design
+decisions are in `low-level.md` in the compiler repository.
 
-| الصيغة | أين | ما تفعله |
+| Form | Where | What it does |
 |---|---|---|
-| `alloc(kind, count[, m])` | أي مكان | كتلة مصفَّرة **شريحة** `slice[kind]` بفحص حدود؛ `free(sh[, m])` |
-| `try_alloc(...)` | أي مكان | مثلها، لكنها `!slice[kind]`: عند الفشل `error.OutOfMemory` (منذ 0.7.0) |
-| `alloc_raw(kind, count[, m])` | `danger` | الكتلة مؤشراً `pointer[kind]`، فهرسته `m[f]` بلا فحص (يفحصها `--debug-mem`) |
-| `slice(m, len)` و`raw_slice(e, kind, len)` | `danger` | شريحة فوق مؤشر أو ذاكرة من C |
-| `chunk(sh, from, to)` | أي مكان | جزء من شريحة بفحص |
-| `convert(value, kind)` | `danger` | مؤشر إلى مؤشر، ومؤشر إلى `raw_pointer` وعكسه، وشريحة إلى شريحة |
-| `size_of(kind)` | أي مكان | بايتات العنصر |
-| `unchecked expression` | `danger` | فهرسة بلا فحص حدود، وتحويل عددي يقطع بلا فحص مدى (`unchecked u8(x)`) |
-| `new(value[, m])` و`deref(m)` و`free(m)` | أي مكان | خانة واحدة على الكومة |
+| `alloc(type, count[, m])` | Anywhere | A zeroed block as a **slice** `slice[type]`, with bounds checks; `free(s[, m])` |
+| `try_alloc(...)` | Anywhere | The same, but `!slice[type]`: on failure `error.OutOfMemory` (since 0.7.0) |
+| `alloc_raw(type, count[, m])` | `danger` | The block as a pointer `pointer[type]`, indexed `m[f]` with no check (`--debug-mem` checks it) |
+| `slice(m, len)` and `raw_slice(p, type, len)` | `danger` | A slice over a pointer or over memory from C |
+| `chunk(s, from, to)` | Anywhere | A part of a slice, checked |
+| `convert(value, type)` | `danger` | A pointer to a pointer, a pointer to `raw_pointer` and back, and a slice to a slice |
+| `size_of(type)` | Anywhere | The bytes of an element |
+| `unchecked expression` | `danger` | Indexing with no bounds check, and a numeric conversion that truncates with no range check (`unchecked u8(x)`) |
+| `new(value[, m])`, `deref(m)` and `free(m)` | Anywhere | One slot on the heap |
 
-الأعداد بأحجامها (`i8` إلى `u64`، `byte`، `f32`، `f64`) أنواع قيم كاملة منذ 0.12.0
-([02-types.md](02-types.md)): عنصر الكتلة من نوعها، والكتابة فيها بقيمة من نوعها أو من نوع يتوسّع إليه بأمان، والتضييق صريح
-(`i32(x)`) ويفحص المدى (خطأ تشغيل `E0328`) إلا داخل `unchecked` فيقطع. والحرفية خارج مدى النوع خطأ ترجمة (`E0457`).
+The sized numbers (`i8` to `u64`, `byte`, `f32`, `f64`) are full value types since 0.12.0
+([02-types.md](02-types.md)): a block's element has its type, writing into it takes a value of its type or of a type that widens to it safely, and narrowing is explicit
+(`i32(x)`) and checks the range (runtime error `E0328`), except inside `unchecked`, where it truncates. A literal outside the type's range is a compile error (`E0457`).
 
 ```meem
 sh = alloc(byte, 4)
@@ -37,10 +37,10 @@ free(sh)
 ```
 
 
-**القيود المعروفة.** لا حساب عناوين على المؤشر (`m + 1`). المؤشر لا يحمل طولاً: فهرسته خارج الكتلة سلوك غير معرَّف في
-التشغيل العادي. ذاكرة من C لا يفحص حدودها الكاشف.
+**Known limits.** No pointer arithmetic (`m + 1`). A pointer carries no length: indexing it outside the block is undefined behaviour in
+a normal run. The detector does not check the bounds of memory from C.
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 m = alloc_raw(i64, 2)

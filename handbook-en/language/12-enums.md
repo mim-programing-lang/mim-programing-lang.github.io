@@ -1,18 +1,18 @@
-# التعداد
+# Enums
 
-**القاعدة (منذ 0.7.0).** `enum name:` في المستوى الأعلى، ثم عضو في كل سطر. الاسم نوع، والعضو `name.aladw`، ورقمه موضعه
-من 0. القرار وتفصيله في [../../enums.md](../../enums.md).
+**The rule (since 0.7.0).** `enum Name:` at the top level, then one member per line. The name is a type, the member is `Name.member`, and its number is its position
+from 0. The decision and its details are in `enums.md` in the compiler repository.
 
-| العملية | ما تفعله |
+| Operation | What it does |
 |---|---|
-| `==` و`!=` | بين قيمتين من التعداد نفسه |
-| `print(l)` و`str(l)` | اسم العضو |
-| `i64(l)` | رقم العضو |
-| `color(n)` | العضو برقمه: `!color`، وخارج الأعضاء `error.OutOfRange` |
-| `match l:` | بلا `case _` يجب أن يُذكر كل عضو (خطأ ترجمة يسمّي الناقص)؛ ودالة كل فروع `match` المكتملة فيها `return` لا تُحذَّر |
-| `for l in color:` | الأعضاء بترتيب تعريفها (منذ 0.8.0) |
-| مفتاح قاموس | `map[color, i64]` و`{color.red: 1}` (منذ 0.8.0) |
-| في وحدة مستوردة | `color` وحده إن لم يتكرر في وحدتين، و`module.color.red` دائماً؛ و`private enum` لا يُصدَّر (منذ 0.8.0) |
+| `==` and `!=` | Between two values of the same enum |
+| `print(l)` and `str(l)` | The member's name |
+| `i64(l)` | The member's number |
+| `Color(n)` | The member by its number: `!Color`, and outside the members `error.OutOfRange` |
+| `match l:` | Without `case _` every member must be named (a compile error names the missing one); a function whose complete `match` branches all `return` gets no complaint |
+| `for l in Color:` | The members in their order of definition (since 0.8.0) |
+| A map key | `map[Color, i64]` and `{Color.red: 1}` (since 0.8.0) |
+| In an imported module | `Color` alone if it is not in two modules, and `module.Color.red` always; a `private enum` is not exported (since 0.8.0) |
 
 ```meem
 enum Signal:
@@ -44,18 +44,18 @@ print(Signal(1) iferr Signal.red, " ", Signal(9) iferr Signal.red)
 yellow red
 ```
 
-`for` على التعداد ومفتاح القاموس منه (منذ 0.8.0):
+`for` over an enum, and a map key of it (since 0.8.0):
 
 ```meem
-enum day:
-    sbt
-    one
-    two
+enum Day:
+    saturday
+    sunday
+    monday
 
-hours map[day, i64] = {}
-for i in day:
-    hours[i] = 8 - i64(i)
-print(hours, " ", hours[day.one])
+hours map[Day, i64] = {}
+for d in Day:
+    hours[d] = 8 - i64(d)
+print(hours, " ", hours[Day.sunday])
 ```
 
 ```output
@@ -64,20 +64,20 @@ print(hours, " ", hours[day.one])
 
 
 
-**قيم الأعضاء وعرض التعداد** (منذ 0.14.0). `enum name: u8` يحدد عرضه (نوع صحيح بحجمه؛ بلا عرض `i32`)، و`aladw = 5` قيمته (عدد صحيح حرفي، سالب أو سداسي)؛ والعضو بلا قيمة موضعه، أو السابق + 1 بعد عضو بقيمة (كـ C). التعداد يُخزَّن بقيمة عضوه: `i64(l)` القيمة، و`color(n)` بالقيمة، و`for` بترتيب التعريف، وهو حقل في `cstruct` (الملفات الثنائية وC).
+**Member values and the enum's width** (since 0.14.0). `enum Name: u8` sets its width (a sized integer type; with no width, `i32`), and `member = 5` its value (an integer literal, negative or hexadecimal); a member with no value takes its position, or the previous value + 1 after a member with a value (like C). An enum is stored as its member's value: `i64(l)` is the value, `Color(n)` goes by the value, and `for` goes in definition order; an enum can be a field in a `cstruct` (binary files and C).
 
 ```meem
-enum state: u16
-    done = 200
-    NotFound = 404
-    khta_alkhadm = 500
-enum dir: i8
+enum Status: u16
+    ok = 200
+    not_found = 404
+    server_error = 500
+enum Direction: i8
     left = -1
-    wst
+    middle
     right
-hh = state.NotFound
-print(hh, " ", i64(hh), " ", size_of(state), " ", state(500) iferr state.done)
-for a in dir:
+s = Status.not_found
+print(s, " ", i64(s), " ", size_of(Status), " ", Status(500) iferr Status.ok)
+for a in Direction:
     print(a, " = ", i64(a))
 ```
 
@@ -106,27 +106,27 @@ exit code: 2
 ```
 
 
-**الاتحاد الموسوم** (منذ 0.15.0). إن أضفت حقولاً بعد اسم العضو `adw(name kind, ...)` صار التعداد «موسوماً»: كل عضو يحمل بيانات مختلفة. البناء `enum.adw(value, ...)` والفك `case enum.adw(rabt, ...):`. الوسم i64 دائماً (عرض التعداد الموسوم لا يُحدَّد). العضو بلا حقول يُكتب في `case` بلا أقواس. التعداد الموسوم لا يُشير إلى نفسه بالقيمة (استخدم `pointer[...]`).
+**The tagged union** (since 0.15.0). If you add fields after a member's name, `member(name type, ...)`, the enum becomes «tagged»: each member carries different data. It is built with `Enum.member(value, ...)` and unpacked with `case Enum.member(binding, ...):`. The tag is always i64 (the width of a tagged enum cannot be set). A member with no fields is written in `case` with no parentheses. A tagged enum cannot refer to itself by value (use `pointer[...]`).
 
 ```meem
-enum shape:
-    circle(nq f64)
-    rect(z f64, t f64)
+enum Shape:
+    circle(radius f64)
+    rect(width f64, height f64)
     point_only
 
-func area(sh shape) f64:
-    match sh:
-        case shape.circle(nq):
-            return 3.14159 * nq * nq
-        case shape.rect(z, t):
-            return z * t
-        case shape.point_only:
+func area(s Shape) f64:
+    match s:
+        case Shape.circle(r):
+            return 3.14159 * r * r
+        case Shape.rect(w, h):
+            return w * h
+        case Shape.point_only:
             return 0.0
     return 0.0
 
-print(area(shape.circle(1.0)))
-print(area(shape.rect(3.0, 4.0)))
-print(area(shape.point_only))
+print(area(Shape.circle(1.0)))
+print(area(Shape.rect(3.0, 4.0)))
+print(area(Shape.point_only))
 ```
 
 ```output
@@ -135,7 +135,7 @@ print(area(shape.point_only))
 0.0
 ```
 
-الربط `_` يتجاهل الحقل دون إعلان متغير:
+The binding `_` ignores a field without declaring a variable:
 
 ```meem
 enum result:
@@ -145,12 +145,12 @@ enum result:
 func show(n result) void:
     match n:
         case result.passed(q):
-            print("نجح:", q)
+            print("passed:", q)
         case result.fail(_, code):
-            print("فشل:", code)
+            print("failed:", code)
 
 show(result.passed(42))
-show(result.fail("خطأ", 404))
+show(result.fail("error", 404))
 ```
 
 ```output
@@ -158,12 +158,12 @@ show(result.fail("خطأ", 404))
 فشل:404
 ```
 
-**القيود المعروفة.** لا ترتيب (`<`) بين الأعضاء بلا `impl Comparable`. و`==` بين قيمتين موسومتين تلزمها
-`impl Equatable` في تعريف التعداد (منذ 0.17.0، [14-generics.md](14-generics.md))؛ **وبلا إعلانها خطأ ترجمة**
-(`E0536` منذ 0.17.3) يذكر السمة — وكان يُقبل ويرجع `false` دائماً حتى 0.17.2. الأخطاء
-ليست تعداداً: مجموعتها مفتوحة عامة ([13-errors.md](13-errors.md)).
+**Known limits.** No ordering (`<`) between members without `impl Comparable`. `==` between two tagged values needs
+`impl Equatable` in the enum's definition (since 0.17.0, [14-generics.md](14-generics.md)); **without it, it is a compile error**
+(`E0536` since 0.17.3) that names the trait; it used to be accepted and always return `false` until 0.17.2. Errors
+are not an enum: their set is open and global ([13-errors.md](13-errors.md)).
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 enum Signal:
@@ -172,7 +172,7 @@ enum Signal:
 a = Signal.red
 match a:
     case Signal.red:
-        print("قف")
+        print("stop")
 ```
 
 ```error

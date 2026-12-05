@@ -1,44 +1,44 @@
-# الذاكرة: المخصصات و`closure`
+# Memory: allocators and `closure`
 
-**القاعدة (منذ 0.7.0).** لا عدّ مراجع ولا جامع قمامة. كل نص يُبنى وكل قائمة وقاموس يُحجز من **مخصص**: الافتراضي إن لم
-يُذكر غيره. ما لا يُحرَّر يعود للنظام عند خروج البرنامج. التفصيل في [../../memory.md](../../memory.md)
-و[../../allocators.md](../../allocators.md).
+**The rule (since 0.7.0).** No reference counting and no garbage collector. Every string built and every list and map is allocated from an **allocator**: the default one unless
+another is named. Whatever is not freed returns to the system when the program exits. The details are in `memory.md`
+and `allocators.md` in the compiler repository.
 
-**الوعد (منذ 0.13.0).** ميم تحرر ما تبنيه في وسط التعبير بنفسها، وتحذّرك من البرنامج الذي يضيّع حجزاً محلياً لم يُحرَّر ولم
-يخرج من دالته (وترفضه منذ 0.14.0)، ومما تعجز عن إثبات تحريره؛ وما بقي فعليك، والكاشف يدلّك عليه. وحدوده الست في
-[../../memory-safety.md](../../memory-safety.md) القسم 0: ما خرج (أُرجع، أو خُزّن، أو مُرّر إلى ما قد يحتفظ به، أو إلى
-`extern`) لا تحكم عليه اللغة؛ ولا تحليل للمؤشرات ولا لـ`danger` ولا لـ C؛ والحاويات لا تملك عناصرها؛ و«وسط التعبير» ما لا اسم
-له ويستهلكه ما لا يحتفظ به؛ وما بقي مرئياً حتى الخروج أو تركه خطأ تشغيل ليس تسريباً؛ والكاشف يرى ما يُنفَّذ وحده.
+**The promise (since 0.13.0).** Meem frees what you build in the middle of an expression by itself, and warns you about a program that loses a local allocation that was neither freed nor
+passed out of its function (and rejects it since 0.14.0), and about what it cannot prove is freed; the rest is up to you, and the detector points you to it. Its six limits are in
+`memory-safety.md` section 0 in the compiler repository: what leaves the function (returned, stored, or passed to something that may keep it, or to
+`extern`) is not judged by the language; there is no analysis of pointers, of `danger` or of C; containers do not own their elements; «the middle of an expression» is what has no name
+and is consumed by something that does not keep it; what stays visible until exit, or is left behind by a runtime error, is not a leak; and the detector sees only what runs.
 
-| الرسالة | متى |
+| Message | When |
 |---|---|
-| `E0472` (**خطأ ترجمة** منذ 0.14.0) | حجز يُسند إلى محلي في دالة، لا يخرج منها ولا يُذكر في أي `free`: يضيع في كل نداء |
-| `E0471` (خلف `--warn-unproven`، وخطأ مع `--strict-memory` منذ 0.17.0) | لا دليل على تحريره: يُحرَّر في بعض المسارات، أو قبل خروج مبكر، أو يُعاد إسناده في حلقة ولا يُحرَّر السابق |
-| `E0473` (خلف `--warn-unproven`، وخطأ مع `--strict-memory` منذ 0.17.0) | `free` على قائمة من `split` يعيد رأسها وتبقى أجزاؤها |
+| `E0472` (a **compile error** since 0.14.0) | An allocation assigned to a local in a function, which does not leave it and is not named in any `free`: it is lost on every call |
+| `E0471` (behind `--warn-unproven`, and an error with `--strict-memory`, since 0.17.0) | No proof it is freed: it is freed on some paths only, or before an early exit, or reassigned in a loop without freeing the previous one |
+| `E0473` (behind `--warn-unproven`, and an error with `--strict-memory`, since 0.17.0) | `free` on a list from `split` gives back its head, and its parts stay |
 
-والإصلاح في الغالب سطر واحد بعد الحجز: `closure free(x)`.
+The fix is usually one line after the allocation: `closure free(x)`.
 
-| الأداة | ما تفعله |
+| Tool | What it does |
 |---|---|
-| `free(x[, m])` | يعيد نصاً أو قائمة أو قاموساً أو خانة أو شريحة الآن، ويجعل `x` لاشيء. لا يتبع ما في الحاوية |
-| `closure sentence` | يؤجّل الجملة إلى الخروج من الكتلة (ومنه `return` و`stop` و`skip`)، بعكس الترتيب |
-| `arena(parent)` | مخصص يجمع ما يُحجز منه، و`reset(arena)` تعيده كله |
-| `tracker(parent)` | مخصص يبلّغ عمّا لم يُحرَّر منه عند `reset` أو النهاية |
-| `fixed_buffer(slice)` | مخصص فوق ذاكرة ثابتة؛ امتلاؤه خطأ تشغيل |
-| `list_of([...], m)` و`copy(x, m)` | تبني الحاوية في مخصص؛ و`copy(n[, m])` نص مستقل بمخزنه (منذ 0.13.0) |
-| `q = remove(map, key)` | يحذف ويرجع القيمة (منذ 0.13.0): لك أن تحررها |
-| آخر وسيط `allocator` في المدمجات والدوال | اختياري: ما تبنيه يُحجز منه |
-| الكاشف | افتراضي في التشغيل المباشر (0.10.0؛ `--release` يلغيه، و`build --debug` يبنيه): التحرير المزدوج والاستعمال بعد التحرير أخطاء تشغيل؛ و`--debug-mem` يضيف التقرير عند النهاية بسطر الحجز وسطر النداء، و`--debug-mem=fail` يُفشل التشغيل برمز 4 إن بقي شيء (0.13.0) |
-| `no_default` (ترويسة) و`--no-default-allocator` | كل حجز يذكر مخصصه صراحة |
+| `free(x[, m])` | Gives back a string, a list, a map, a slot or a slice now, and makes `x` nil. It does not follow what is inside a container |
+| `closure statement` | Defers the statement to the exit from the block (including `return`, `stop` and `skip`), in reverse order |
+| `arena(parent)` | An allocator that collects what is allocated from it; `reset(arena)` gives it all back |
+| `tracker(parent)` | An allocator that reports what was not freed from it at `reset` or at the end |
+| `fixed_buffer(slice)` | An allocator over fixed memory; filling it up is a runtime error |
+| `list_of([...], m)` and `copy(x, m)` | Build the container in an allocator; `copy(n[, m])` gives an independent string with its own buffer (since 0.13.0) |
+| `q = remove(map, key)` | Deletes and returns the value (since 0.13.0): yours to free |
+| The last `allocator` argument of builtins and functions | Optional: what they build is allocated from it |
+| The detector | On by default in a direct run (0.10.0; `--release` turns it off, and `build --debug` builds it in): a double free and use after free are runtime errors; `--debug-mem` adds the report at the end with the allocation line and the call line, and `--debug-mem=fail` fails the run with code 4 if anything is left (0.13.0) |
+| `no_default` (a header) and `--no-default-allocator` | Every allocation names its allocator explicitly |
 
 ```meem
 total = 0
 for round in range(0, 3):
-    arena = arena(default)
-    closure reset(arena)
-    words = split(concat("ا ب ج ", round, arena), " ", arena)
+    a = arena(default)
+    closure reset(a)
+    words = split(concat("a b c ", round, a), " ", a)
     total += len(words)
-n = "مرحبا " + str(1)
+n = "hello " + str(1)
 closure free(n)
 print(total, " ", n)
 ```
@@ -48,12 +48,12 @@ print(total, " ", n)
 ```
 
 
-**القيود المعروفة.** النص المسمّى في حلقة طويلة يبقى حتى الخروج إن لم يُحرَّر (`E0471` يذكره)؛ والمؤقت بلا اسم يُعاد منذ
-0.13.0. الاستعمال بعد التحرير عبر اسم آخر، وبعد `reset` لساحته، يكشفه الكاشف
-(افتراضي في التشغيل المباشر منذ 0.10.0)؛ وفي الملف المبني بلا كاشف سلوك غير معرَّف. ما تضمنه اللغة وما لا تضمنه في
-[../../memory-safety.md](../../memory-safety.md).
+**Known limits.** A named string in a long loop stays until exit if it is not freed (`E0471` mentions it); a temporary with no name is given back since
+0.13.0. Use after free through another name, and after `reset` on its arena, is caught by the detector
+(on by default in a direct run since 0.10.0); in a file built without the detector it is undefined behaviour. What the language guarantees and what it does not is in
+`memory-safety.md` in the compiler repository.
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 m = new(1)

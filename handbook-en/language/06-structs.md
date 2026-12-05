@@ -1,8 +1,8 @@
-# الهياكل
+# Structs
 
-**القاعدة.** `struct name:` ثم حقل في كل سطر: `الاسم النوع` أو `name type = value_default` (ذوات القيم الافتراضية في
-الآخر). الإنشاء `name(values baltrtyb)` أو بالأسماء `name(field = value)`. الهيكل **بالقيمة**: الإسناد والتمرير ينسخانه.
-والحقل `x.field` يُقرأ ويُسند إليه. `cstruct` هيكل بتخطيط C ([10-ffi.md](10-ffi.md)).
+**The rule.** `struct name:` then one field per line: `name type` or `name type = default_value` (the ones with default values come
+last). Construction is `name(values in order)`, or by name `name(field = value)`. A struct is **by value**: assignment and passing copy it.
+A field `x.field` is read and assigned to. `cstruct` is a struct with C layout ([10-ffi.md](10-ffi.md)).
 
 ```meem
 struct point:
@@ -21,13 +21,13 @@ point { x: 3, y: 4 } 10 point { x: 1, y: 7 } point { x: 5, y: 0 }
 ```
 
 
-**الهياكل المعمَّمة** (`struct pair[a, b]:`) و**إعلان `impl`** (السمات، واشتقاق `==` و`<`) في
-[14-generics.md](14-generics.md) (منذ 0.16.0 و0.17.0).
+**Generic structs** (`struct Pair[A, B]:`) and **the `impl` declaration** (traits, and derived `==` and `<`) are in
+[14-generics.md](14-generics.md) (since 0.16.0 and 0.17.0).
 
-**القيود المعروفة.** لا دوال داخل الهيكل (اكتب دوالاً تأخذه معاملاً؛ ودوال السمة دوال عادية). هيكل يحوي نفسه بالقيمة خطأ؛ عبر `pointer[...]` أو
-`list[...]` يصح. الحقل بلا نوع خطأ ترجمة (منذ 0.8.0؛ و`--fix` يكتب نوعه).
+**Known limits.** No functions inside a struct (write functions that take it as a parameter; a trait's functions are ordinary functions). A struct that contains itself by value is an error; through `pointer[...]` or
+`list[...]` it is fine. A field with no type is a compile error (since 0.8.0; `--fix` writes its type).
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 struct point:

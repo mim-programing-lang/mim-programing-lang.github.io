@@ -1,50 +1,50 @@
-# معالجة الأخطاء
+# Error handling
 
-**القاعدة (منذ 0.7.0).** دالة قد تفشل تكتب `!` قبل نوع إرجاعها (`!i64`، `!str`، `!void`)، وترجع `return error.name` عند الفشل.
-القيمة `!n` لا تُستعمل كأنها `n`: تُعالَج في موضعها، وإلا فخطأ ترجمة يقول ما يُكتب. القرار كاملاً في
-[../../errors-design.md](../../errors-design.md)، والترحيل في [../migration/errors.md](../migration/errors.md).
+**The rule (since 0.7.0).** A function that can fail writes `!` before its return type (`!i64`, `!str`, `!void`), and returns `return error.name` when it fails.
+A `!T` value is not used as a `T`: it is handled where it is, or it is a compile error that says what to write. The whole decision is in
+`errors-design.md` in the compiler repository, and the migration in [../migration/errors.md](../migration/errors.md).
 
-| الصيغة | ما تفعله |
+| Form | What it does |
 |---|---|
-| `try expression` | الناتج الناجح؛ وعند الفشل تخرج الدالة الحالية بالخطأ نفسه (وتُنفَّذ خاتماتها). في المستوى الأعلى: «خطأ لم يُعالَج» برمز 3 |
-| `expression iferr value` | الناتج، أو القيمة عند الفشل (تُقيَّم عند الفشل وحده) |
-| `expression iferr e:` ثم كتلة | الخطأ في `e`؛ وآخر سطر في كل مسار هو قيمة البديل، أو `return`/`stop`/`skip` |
-| `match e:` و`case error.name:` | معالجة كل خطأ بطريقته؛ و`case _` لما بقي |
-| `closure f() iferr e:` ثم كتلة، و`closure f() iferr _` | تنظيف قد يفشل (منذ 0.11.0): الكتلة تعالج فشله ولا يُخرج منها (`E0454`)، و`_` تهمله صراحةً |
-| `closure try f()` | في دالة `!m` (منذ 0.11.0): فشل التنظيف عند الخروج الناجح خطأ الدالة، وتُنفَّذ الخاتمات المعلنة قبله كمسار فشل؛ وفي خروج بخطأ يبقى الخطأ الأول |
-| `f() iferr _` | جملة وحدها: الفشل يُهمَل صراحةً (`E0455` حيث يُنتظر بديل) |
-| `err_closure sentence` | كـ`closure`، ولا تُنفَّذ إلا إن خرجت الدالة بخطأ؛ في مكدس واحد معها بعكس ترتيب الإعلان |
-| `errors:` ثم أسماء | أخطاء البرنامج، فوق المجموعة القياسية (`NotFound` `PermissionDenied` `AlreadyExists` `NotAFile` `NotADirectory` `NotText` `TooLarge` `InvalidFormat` `OutOfRange` `OutOfMemory` `SystemFailure`) |
-| `return error.name from e with values...` | خطأ بسياق (منذ 0.11.0): `from` تحفظ الخطأ السابق، و`with` رسالة من قيم مفردة كوسائط `print` |
-| `print(e)` و`str(e[, m])` | الخطأ كله (منذ 0.11.0): `name: the message (system number n: its description) ← the cause ...`؛ وبلا سياق الاسم وحده |
-| `error_name(e)`، `message(e[, m])`، `cause(e)`، `errno(e)` | الاسم وحده، ونسخة الرسالة، والخطأ السابق (`error?`)، و`errno` أو 0 |
+| `try expression` | The successful result; on failure the current function leaves with the same error (and its closures run). At the top level: «unhandled error» with code 3 |
+| `expression iferr value` | The result, or the value on failure (evaluated only on failure) |
+| `expression iferr e:` then a block | The error is in `e`; the last line of every path is the fallback value, or `return`/`stop`/`skip` |
+| `match e:` and `case error.name:` | Handling each error its own way; `case _` for the rest |
+| `closure f() iferr e:` then a block, and `closure f() iferr _` | Clean-up that can fail (since 0.11.0): the block handles its failure and does not leave it (`E0454`), and `_` ignores it explicitly |
+| `closure try f()` | In a `!T` function (since 0.11.0): the clean-up failing on a successful exit is the function's error, and the closures declared before it run as a failure path; on an exit with an error, the first error stays |
+| `f() iferr _` | A statement on its own: the failure is ignored explicitly (`E0455` where a fallback is expected) |
+| `err_closure statement` | Like `closure`, and only runs if the function leaves with an error; in one stack with them, in reverse order of declaration |
+| `errors:` then names | The program's errors, on top of the standard set (`NotFound` `PermissionDenied` `AlreadyExists` `NotAFile` `NotADirectory` `NotText` `TooLarge` `InvalidFormat` `OutOfRange` `OutOfMemory` `SystemFailure`) |
+| `return error.name from e with values...` | An error with context (since 0.11.0): `from` keeps the earlier error, and `with` builds a message from single values, like `print`'s arguments |
+| `print(e)` and `str(e[, m])` | The whole error (since 0.11.0): `name: the message (system number n: its description) ← the cause ...`; with no context, the name alone |
+| `error_name(e)`, `message(e[, m])`, `cause(e)`, `errno(e)` | The name alone, a copy of the message, the earlier error (`error?`), and `errno` or 0 |
 
 ```meem
 errors:
-    balance_not_kaf
+    InsufficientBalance
 
-func pop(balance i64, amount i64) !i64:
+func withdraw(balance i64, amount i64) !i64:
     if amount > balance:
-        return error.balance_not_kaf
+        return error.InsufficientBalance
     return balance - amount
 
-func shban(balance i64, amount i64) !i64:
-    err_closure print("أُلغيت العملية")
-    after_first = try pop(balance, amount)
-    return try pop(after_first, amount)
+func withdraw_twice(balance i64, amount i64) !i64:
+    err_closure print("the operation was cancelled")
+    after_first = try withdraw(balance, amount)
+    return try withdraw(after_first, amount)
 
-print(shban(100, 30) iferr -1)
-rest = shban(50, 30) iferr e:
+print(withdraw_twice(100, 30) iferr -1)
+rest = withdraw_twice(50, 30) iferr e:
     match e:
-        case error.balance_not_kaf:
-            print("الرصيد لا يكفي")
+        case error.InsufficientBalance:
+            print("the balance is not enough")
             0
         case _:
-            print("خطأ آخر: ", e)
+            print("another error: ", e)
             -1
 print(rest)
-n = parse("٤٢", i64) iferr 0
-print(n + 1, " ", parse("س", i64) iferr -1)
+n = parse("42", i64) iferr 0
+print(n + 1, " ", parse("x", i64) iferr -1)
 ```
 
 ```output
@@ -56,29 +56,29 @@ print(n + 1, " ", parse("س", i64) iferr -1)
 ```
 
 
-**تبقى أخطاء تشغيل** (أخطاء برمجة، رمز 3، لا تُعالَج): الفهرس خارج الحدود، والقسمة على صفر، والتجاوز، والمفتاح الغائب، وامتلاء
-المكدس، و`i64(f64)` خارج المدى، وما يكشفه الكاشف، ونفاد الذاكرة إلا في `try_alloc`. **وخطأ التشغيل لا ينفّذ `closure`
-ولا `err_closure`** (كـ`panic` في Zig): البرنامج ينتهي فوراً، فالملف المؤقت الذي كانت `closure` ستحذفه يبقى على القرص
-([../../memory-safety.md](../../memory-safety.md)، القسم 5). التنظيف الذي يجب أن يقع يلزمه خطأ متوقع (`!n`) لا خطأ برمجة.
+**Runtime errors remain** (programming mistakes, code 3, not handled): an index outside the bounds, division by zero, overflow, a missing key, a full
+stack, `i64(f64)` out of range, what the detector catches, and running out of memory except in `try_alloc`. **A runtime error runs neither `closure`
+nor `err_closure`** (like `panic` in Zig): the program ends at once, so the temporary file that a `closure` would have deleted stays on disk
+(`memory-safety.md` section 5 in the compiler repository). Clean-up that must happen needs an expected error (`!T`), not a programming mistake.
 
-**سياق الخطأ** (منذ 0.11.0). أخطاء `fs` تحمل المسار ورقم النظام، و`parse()` النص الفاسد (مقصوصاً إلى 60
-بايتاً)، و`try_alloc` العدد. والسياق في مخزن ثابت من 64 خطأً لا يُحرَّر ولا يحجز: خطأ خُزّن بعد 64 خطأً أحدث يبقى اسمه
-سليماً وسياقه «لم يعد متاحاً»؛ ومن أراده دائماً نسخ `message(e, m)` في وقتها. والرسالة 256 بايتاً تُقطع على حدّ حرف.
+**Error context** (since 0.11.0). Errors from `fs` carry the path and the system error number, `parse()` the bad text (cut to 60
+bytes), and `try_alloc` the count. The context sits in a fixed store of 64 errors that is never freed and never allocates: an error stored and then followed by 64 newer ones keeps its name
+intact, and its context becomes «no longer available»; to keep it for good, copy `message(e, m)` at the time. A message is 256 bytes, cut on a character boundary.
 
 ```meem
 import fs
 errors:
     SettingsUnavailable
 
-func hml() !str:
-    return fs.read_file("/لا/يوجد/اعداد.txt") iferr e:
-        return error.SettingsUnavailable from e with "تعذّر التحميل"
+func load() !str:
+    return fs.read_file("/no/such/settings.txt") iferr e:
+        return error.SettingsUnavailable from e with "could not load"
 
-n = hml() iferr e:
+n = load() iferr e:
     print(e)
     print(error_name(e), " | ", errno(cause(e) iferr e))
     ""
-print(parse("ثلاثة", i64) iferr 0)
+print(parse("three", i64) iferr 0)
 ```
 
 ```output
@@ -87,13 +87,13 @@ SettingsUnavailable | 2
 0
 ```
 
-**مجموعات الأخطاء** (منذ 0.11.0). المترجم يستنتج لكل دالة الأخطاء التي قد ترجعها (من `return error.name`، و`try`، و«خ» من
-`iferr e:` مضيَّقاً بفرع `match`)، و`match` على «خ» تُفحص بها:
-- **المجموعة معروفة:** كل اسم فيها يُذكر أو `case _` (`E0449`)؛ واسم لا تُرجعه خطأ (`E0451`)؛ و`case _` بعد كل الأسماء تنبيه خلف `--warn-unproven` (`E0452`، منذ 0.17.0)
-  (`E0452`). ولا تلزم `case _` حين تُذكر كلها، ولو في كتلة يُنتظر منها قيمة.
-- **المجموعة مفتوحة** (خطأ من معامل أو حقل أو مؤشر دالة): `case _` تلزم (`E0450`).
-- **مكتوبة في التوقيع** (اختيارية): `func f(...) !{NotFound, PermissionDenied} str:`، وما يُستنتج خارجها خطأ (`E0453`). وهي ما يراه
-  المستدعي.
+**Error sets** (since 0.11.0). The compiler infers for every function the errors it may return (from `return error.name`, `try`, and «e» from
+`iferr e:` narrowed by a `match` branch), and a `match` on «e» is checked against them:
+- **The set is known:** every name in it is named, or there is a `case _` (`E0449`); a name it does not return is an error (`E0451`); and a `case _` after all the names is a note behind `--warn-unproven` (`E0452`, since 0.17.0)
+  . `case _` is not needed when they are all named, even in a block that is expected to give a value.
+- **The set is open** (an error from a parameter, a field or a function pointer): `case _` is required (`E0450`).
+- **Written in the signature** (optional): `func f(...) !{NotFound, PermissionDenied} str:`, and an error inferred outside it is an error (`E0453`). It is what the
+  caller sees.
 
 ```meem
 errors:
@@ -104,7 +104,7 @@ func parse_number(n str) !{BadNumbers, InvalidFormat, OutOfRange} i64:
         return error.BadNumbers
     return try parse(n, i64)
 
-k = parse_number("س") iferr e:
+k = parse_number("x") iferr e:
     match e:
         case error.BadNumbers:
             0
@@ -117,22 +117,22 @@ print(k)
 -1
 ```
 
-**خطأ لم يُعالَج** (منذ 0.11.0). رسالة `E0353` بالخطأ كله، ثم «نشأ في» بموضع أول `return` أرجعه (في كل الأوضاع)، ثم «ثم» لكل
-`try` مرّره ولكل `return e` أعاده (وضع التطوير: التشغيل المباشر، و`build --debug`)؛ 16 موضعاً و«و ن غيرها» بعدها:
+**An unhandled error** (since 0.11.0). The message `E0353` with the whole error, then «raised in» with the place of the first `return` that returned it (in every mode), then «then» for each
+`try` that passed it on and each `return e` that returned it again (development mode: a direct run, and `build --debug`); 16 places, then «and n others»:
 
 ```
-[خطأ تشغيل E0353] سطر 13:1 - خطأ لم يُعالَج: اعداد_فاسد: النص فارغ
-  نشأ في: سطر 7 (ج)
-  ثم:     سطر 10 (ب)
-  ثم:     سطر 12 (ا)
-  ثم:     سطر 13
-  جرّب ا("")
+[runtime error E0353] line 13:1 - unhandled error: BadNumbers: the string is empty
+  raised in: line 7 (c)
+  then:      line 10 (b)
+  then:      line 12 (a)
+  then:      line 13
+  try a("")
 ```
 
-**القيود المعروفة.** `!n` لا تُخزَّن في متغير ولا تُمرَّر (ولن تُخزَّن: قرار المالك)؛ ومؤشر دالة ترجع `!n` غير مدعوم؛
-والمجموعة لا تظهر في تواقيع `--list-module` بعد.
+**Known limits.** `!T` is not stored in a variable or passed on (and it will not be: the owner's decision); a function pointer that returns `!T` is supported since 0.14.0;
+and the set does not show in the signatures printed by `--list-module` yet.
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 func half(n str) !i64:
@@ -156,7 +156,7 @@ exit code: 2
 func f() !i64:
     return 1
 k = f() iferr e:
-    print("فشل")
+    print("failed")
 ```
 
 ```error

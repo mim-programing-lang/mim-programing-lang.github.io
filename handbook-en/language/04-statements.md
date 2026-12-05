@@ -1,38 +1,38 @@
-# العبارات
+# Statements
 
-**القاعدة.** عبارة في كل سطر. الكتلة تبدأ بعد `:` بمسافة بادئة. **النطاق نطاق دالة**: `if` و`while` و`for` لا تنشئ
-نطاقاً ([../../semantics.md](../../semantics.md)).
+**The rule.** One statement per line. A block starts after `:` with indentation. **Scope is function scope**: `if`, `while` and `for` do not create
+a scope (`semantics.md` in the compiler repository).
 
-| العبارة | الصيغة |
+| Statement | Form |
 |---|---|
-| إسناد | `x = value`، وبنوع `x i64 = value`، ومركّب `+=` `-=` `*=` `/=` `%=` |
-| ثابت | `const limit = 10` (لا يُسند إليه بعد) |
-| شرط | `if ...:` ثم `elif ...:` ثم `else:` |
-| حلقة شرطية | `while ...:` |
-| حلقة على عناصر | `for z in range(from, to)` أو قائمة أو مصفوفة أو نص (رموزه) أو قاموس (مفاتيحه) أو شريحة |
-| الخروج والتخطي | `stop`، `skip` |
-| مطابقة | `match value:` ثم `case a:` أو `case a or b:` أو `case _:` |
-| تأجيل | `closure sentence`: تُنفَّذ عند الخروج من الكتلة، بعكس الترتيب |
-| متغير عام في دالة | `global x` قبل الإسناد إليه |
+| Assignment | `x = value`, with a type `x i64 = value`, and compound `+=` `-=` `*=` `/=` `%=` |
+| Constant | `const limit = 10` (never assigned again) |
+| Condition | `if ...:` then `elif ...:` then `else:` |
+| Conditional loop | `while ...:` |
+| Loop over items | `for i in range(from, to)`, or a list, an array, a string (its characters), a map (its keys) or a slice |
+| Leaving and skipping | `stop`, `skip` |
+| Matching | `match value:` then `case a:` or `case a or b:` or `case _:` |
+| Deferring | `closure statement`: runs on leaving the block, in reverse order |
+| A global variable inside a function | `global x` before assigning to it |
 
 ```meem
-mj = 0
-for z in range(1, 6):
-    if z == 3:
+total = 0
+for i in range(1, 6):
+    if i == 3:
         skip
-    mj += z
-match mj:
+    total += i
+match total:
     case 0:
-        print("صفر")
+        print("zero")
     case 12 or 13:
-        print("مج = ", mj)
+        print("total = ", total)
     case _:
-        print("غير ذلك")
-for key in {"ب": 2, "ا": 1}:
+        print("something else")
+for key in {"b": 2, "a": 1}:
     print(key)
 func count() void:
-    closure print("ثانياً")
-    print("أولاً")
+    closure print("second")
+    print("first")
 count()
 ```
 
@@ -45,10 +45,10 @@ count()
 ```
 
 
-**القيود المعروفة.** `range(end)` و`range(start, end)` و`range(start, end, step)` لا تشمل النهاية، وهي
-لـ`for` وحدها. لا `for` بفهرس وعنصر معاً.
+**Known limits.** `range(end)`, `range(start, end)` and `range(start, end, step)` do not include the end, and they are
+for `for` only. No `for` with an index and an element together.
 
-**أخطاء محتملة.**
+**Possible errors.**
 
 ```meem
 if true

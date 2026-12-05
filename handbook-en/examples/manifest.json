@@ -165,7 +165,7 @@
    "tags": [],
    "flags": [],
    "stdout": "",
-   "stderr": "\n[semantic error E0173] line 3:23 - argument number 2 to 'print' cannot be printed: the function 'sjl' is of type 'void' and returns no value\n   3 | print(\"the result: \", sjl())\n     |                       ^~~\n  hint: call it on a line of its own before this line, or change its return type if you want to print its result.\n",
+   "stderr": "\n[semantic error E0173] line 3:23 - argument number 2 to 'print' cannot be printed: the function 'log_line' is of type 'void' and returns no value\n   3 | print(\"the result: \", log_line())\n     |                       ^~~~~~~~\n  hint: call it on a line of its own before this line, or change its return type if you want to print its result.\n",
    "exit": 2,
    "version": "0.18.1"
   },
@@ -330,7 +330,7 @@
    "tags": [],
    "flags": [],
    "stdout": "",
-   "stderr": "\n[semantic error E0168] example.me:2:12 - the module 'math' does not hold 'jdhrr'\n   2 | print(math.jdhrr(4.0))\n     |            ^~~~~\n  hint: what it holds: sqrt, pow, abs, abs_int, floor, ceil, round, trunc, round_to, min, max, min_int, max_int, sin, cos, tan, asin, acos, atan, atan2, to_radians, to_degrees, log, log10, log2, exp, gcd, lcm, is_nan, is_inf, format_float, format_int, pi, e\n",
+   "stderr": "\n[semantic error E0168] example.me:2:12 - the module 'math' does not hold 'root'\n   2 | print(math.root(4.0))\n     |            ^~~~\n  hint: what it holds: sqrt, pow, abs, abs_int, floor, ceil, round, trunc, round_to, min, max, min_int, max_int, sin, cos, tan, asin, acos, atan, atan2, to_radians, to_degrees, log, log10, log2, exp, gcd, lcm, is_nan, is_inf, format_float, format_int, pi, e\n",
    "exit": 2,
    "version": "0.18.1"
   },
@@ -352,7 +352,7 @@
    "tags": [],
    "flags": [],
    "stdout": "",
-   "stderr": "\n[lexical error E0007] line 1:7 - an unclosed double quote\n   1 | print(\"mrhba)\n     |       ^~~~~~~\n  hint: add a \" at the end of the text.\n",
+   "stderr": "\n[lexical error E0007] line 1:7 - an unclosed double quote\n   1 | print(\"hello)\n     |       ^~~~~~~\n  hint: add a \" at the end of the text.\n",
    "exit": 2,
    "version": "0.18.1"
   },
@@ -1012,7 +1012,7 @@
    "tags": [],
    "flags": [],
    "stdout": "",
-   "stderr": "\n[semantic error E0179] line 7:12 - the argument for the parameter 'm' in the function 'sraa' must be of type 'struct mtr' but 'struct second' was passed\n   7 | print(sraa(second(8.0), mtr(100.0)))\n     |            ^\n  hint: 'mtr' and 'second' are two different structs even when their fields match: a struct's type is its name, not the shape of its fields. Build the value with mtr(...).\n",
+   "stderr": "\n[semantic error E0179] line 7:13 - the argument for the parameter 'm' in the function 'speed' must be of type 'struct metres' but 'struct second' was passed\n   7 | print(speed(second(8.0), metres(100.0)))\n     |             ^\n  hint: 'metres' and 'second' are two different structs even when their fields match: a struct's type is its name, not the shape of its fields. Build the value with metres(...).\n",
    "exit": 2,
    "version": "0.18.1"
   },

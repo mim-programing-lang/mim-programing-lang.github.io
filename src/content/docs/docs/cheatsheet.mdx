@@ -34,7 +34,7 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 | Logic | `and` · `or` · `!` |
 | Counting loop | `for z in range(1, 11):` (does not include 11) |
 | Over a list, dictionary or string | `for z in q:` |
-| While | `while shrt:` |
+| While | `while condition:` |
 | Break / continue | `stop` · `skip` |
 | Match | `match x:` then `case value:` and `case _:` |
 
@@ -82,7 +82,7 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 | On leaving the block | `closure free(x)` (in reverse order, on every exit) |
 | Arena | `x_ = arena(default)` · `closure reset(x_)` · `split(n, " ", x_)` |
 | Pointer | `m = new(point(1, 2))` · `deref(m).x` · `free(m)` |
-| Find what was not freed | `meem program.m --debug-mem` |
+| Find what was not freed | `meem program.me --debug-mem` |
 | A forgotten local allocation in a function | compile error `E0472`: `closure free(n)` or `return n` |
 
 ## Modules and C
@@ -91,7 +91,7 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 |---|---|
 | Standard module | `import math` then `math.sqrt(2.0)` |
 | Collections library | `import collections` · `stack_of([3, 1])` · `queue_of(...)` · `set_of(...)` |
-| A file next to yours | `import msaad` (loads `msaad.m`) |
+| A file next to yours | `import helpers` (loads `helpers.me`) |
 | A function from C | `extern func length_c(n str) u64 as "strlen"` |
 | Raw memory | `danger:` then `alloc_raw(i32, 4)` |
 
@@ -99,12 +99,12 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 
 | Purpose | Command |
 |---|---|
-| Run | `meem program.m` · with arguments: `meem program.m -- a b` |
-| Build a standalone file | `meem build program.m -o program` · dynamically: `--dynamic` |
-| Check without running | `meem --check program.m` · for tools: `--check --json` |
+| Run | `meem program.me` · with arguments: `meem program.me -- a b` |
+| Build a standalone file | `meem build program.me -o program` · dynamically: `--dynamic` |
+| Check without running | `meem --check program.me` · for tools: `--check --json` |
 | Strict | `--strict` (warnings become errors) · `--strict-memory` (whatever is not proven freed is an error) |
 | What the compiler cannot prove | `--warn-unproven` (out of the default mode since 0.17) |
-| Memory detector | on by default in `meem program.m` · without it: `--release` · in a built file: `build --debug` · with the leak report: `--debug-mem` |
+| Memory detector | on by default in `meem program.me` · without it: `--release` · in a built file: `build --debug` · with the leak report: `--debug-mem` |
 | Forbid the unsafe | `--no-unsafe` · `--no-ffi` · `--no-system` |
 | Version and self-test | `meem --version` · `meem --self-test` |
 

@@ -15,7 +15,7 @@ Meem is closer to Zig than to any teaching language: an allocator is a value tha
 | passing a `std.mem.Allocator` | the allocator as the last argument, which may be left out, and then `default` is passed |
 | `ArenaAllocator` | `arena(parent)` and `reset` |
 | `FixedBufferAllocator` | `fixed_buffer` |
-| `GeneralPurposeAllocator` in debugging | the detector, on by default in `meem program.m` and with `--debug` in `meem build`; `--debug-mem` adds the leak report |
+| `GeneralPurposeAllocator` in debugging | the detector, on by default in `meem program.me` and with `--debug` in `meem build`; `--debug-mem` adds the leak report |
 | `defer` / `errdefer` | `closure` / `err_closure` |
 | `!T`, `try`, `catch` | `!kind`, `try`, `iferr` |
 | `error{...}` | an `errors:` block, and an optional error set in the signature: `!{NotFound, PermissionDenied} str` (since 0.11.0) |

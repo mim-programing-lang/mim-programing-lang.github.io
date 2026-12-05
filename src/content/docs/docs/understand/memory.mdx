@@ -46,13 +46,13 @@ import Example from '../../../../components/Example.astro';
 
 <Example file="lessons/allocators_arena.me" title="An arena for each round" />
 
-5. **The detector** is an allocator that watches what is allocated and freed. It is on by default in a direct run (`meem program.m`) since 0.10.0, and `--debug-mem` adds a report at the end of the program listing every line that allocated and did not free:
+5. **The detector** is an allocator that watches what is allocated and freed. It is on by default in a direct run (`meem program.me`) since 0.10.0, and `--debug-mem` adds a report at the end of the program listing every line that allocated and did not free:
 
 <Example file="lessons/allocators_leak.me" title="A leak that --debug-mem reveals by line" />
 
 ## The two modes: development and release
 
-| | Direct run `meem program.m` | Built file `meem build` |
+| | Direct run `meem program.me` | Built file `meem build` |
 |---|---|---|
 | Default | **With the detector**, no report at the end | **Without the detector** |
 | The opposite option | `--release`: no detector | `--debug` or `--debug-mem`: with the detector |

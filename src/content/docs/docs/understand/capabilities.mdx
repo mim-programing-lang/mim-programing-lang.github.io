@@ -60,7 +60,7 @@ And what was thought to be missing but turned out to exist: `range` with a step,
 - **Indexing a string by character, `n[f]`,** goes through the string from its start: 20 thousand indexings in 2.2 s in 0.9.1 (and 1.74 s instead of 2.56 in the 0.11.0 measurement on a 20-thousand-character string), while `for hh in n` over the same string takes a fraction of a millisecond. Walk the string with `for` when you can.
 - **Memory:** `free` does not follow what is inside a container, growing with `+=` leaves old buffers behind (a bounded leak), and a built file without the detector does not catch use after free through another name. The detector that is on by default in a direct run is 0% to 32% slower. Details in [memory in Meem](/docs/understand/memory/).
 - **An error's context is a message, not typed data**, and «raised in» is not a full stack. Details in [dealing with errors](/docs/understand/errors/).
-- **A direct run** (`meem program.m`) loads the whole compiler: no less than about 95 MB for any program. A built file was between 8 and 76 MB in the examples.
+- **A direct run** (`meem program.me`) loads the whole compiler: no less than about 95 MB for any program. A built file was between 8 and 76 MB in the examples.
 
 ## Where it fits today
 

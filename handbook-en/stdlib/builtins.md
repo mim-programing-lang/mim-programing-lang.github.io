@@ -767,12 +767,12 @@ a slice over memory that came from a C library (inside danger; the length is the
 
 ```meem
 extern func copy(n str) raw_pointer as "strdup"
-extern func ahrr_c(m raw_pointer) void as "free"
+extern func free_c(m raw_pointer) void as "free"
 raw = copy("abc")
 danger:
     sh = raw_slice(raw, byte, 3)
     print(sh)
-ahrr_c(raw)
+free_c(raw)
 ```
 
 ```output

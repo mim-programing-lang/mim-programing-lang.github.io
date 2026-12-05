@@ -122,13 +122,13 @@ free(places)
 **A strong newtype** (no new feature): a struct with one field makes metres and seconds two types that do not mix, and the code generated for it is the same code as for `f64` (`design-types-survey.md`, experiment 7).
 
 ```meem
-struct mtr:
+struct metres:
     q f64
 struct second:
     q f64
-func sraa(m mtr, th second) f64:
-    return m.q / th.q
-print(sraa(mtr(100.0), second(8.0)))
+func speed(m metres, s second) f64:
+    return m.q / s.q
+print(speed(metres(100.0), second(8.0)))
 ```
 
 ```output
@@ -137,13 +137,13 @@ print(sraa(mtr(100.0), second(8.0)))
 
 
 ```meem
-struct mtr:
+struct metres:
     q f64
 struct second:
     q f64
-func sraa(m mtr, th second) f64:
-    return m.q / th.q
-print(sraa(second(8.0), mtr(100.0)))
+func speed(m metres, s second) f64:
+    return m.q / s.q
+print(speed(second(8.0), metres(100.0)))
 ```
 
 ```error
@@ -151,10 +151,10 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0179] line 7:12 - the argument for the parameter 'm' in the function 'sraa' must be of type 'struct mtr' but 'struct second' was passed
-   7 | print(sraa(second(8.0), mtr(100.0)))
-     |            ^
-  hint: 'mtr' and 'second' are two different structs even when their fields match: a struct's type is its name, not the shape of its fields. Build the value with mtr(...).
+[semantic error E0179] line 7:13 - the argument for the parameter 'm' in the function 'speed' must be of type 'struct metres' but 'struct second' was passed
+   7 | print(speed(second(8.0), metres(100.0)))
+     |             ^
+  hint: 'metres' and 'second' are two different structs even when their fields match: a struct's type is its name, not the shape of its fields. Build the value with metres(...).
 ```
 
 

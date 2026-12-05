@@ -33,7 +33,7 @@ Like C, Meem compiles to machine code (through LLVM), and its memory is manual. 
 
 ## What will surprise you (from writing real programs with 0.9.1, reviewed on 0.17.1)
 
-- **Two modes, as in Zig:** `meem program.m` runs the program with a memory detector that catches use after free and double free, naming both lines, while `meem build` builds without the detector, and in that file use after free through another name is undefined behaviour, as in C. Build with `--debug` to keep the detector.
+- **Two modes, as in Zig:** `meem program.me` runs the program with a memory detector that catches use after free and double free, naming both lines, while `meem build` builds without the detector, and in that file use after free through another name is undefined behaviour, as in C. Build with `--debug` to keep the detector.
 - **`free` does not follow:** freeing a list of lists leaves the inner lists, like `free` on an array of pointers.
 - **Characters before bytes:** `len` and `sub` work in characters; byte operations have explicit names (`byte_len`, `byte_slice`, `bytes`, since 0.14.0).
 - **Generics by copying:** `func max[n](...)` and `struct pair[a, b]:` are copied for each combination of types, and a constraint is a trait (`[n impl Comparable]`, since 0.17.0); there is no dynamic polymorphism.

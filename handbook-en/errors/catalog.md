@@ -394,9 +394,9 @@ exit code: 2
 ### A value that cannot be printed
 
 ```meem
-func sjl() void:
+func log_line() void:
     x = 1
-print("the result: ", sjl())
+print("the result: ", log_line())
 ```
 
 ```error
@@ -404,9 +404,9 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0173] line 3:23 - argument number 2 to 'print' cannot be printed: the function 'sjl' is of type 'void' and returns no value
-   3 | print("the result: ", sjl())
-     |                       ^~~
+[semantic error E0173] line 3:23 - argument number 2 to 'print' cannot be printed: the function 'log_line' is of type 'void' and returns no value
+   3 | print("the result: ", log_line())
+     |                       ^~~~~~~~
   hint: call it on a line of its own before this line, or change its return type if you want to print its result.
 ```
 
@@ -646,7 +646,7 @@ exit code: 2
 
 ```meem
 import math
-print(math.jdhrr(4.0))
+print(math.root(4.0))
 ```
 
 ```error
@@ -654,9 +654,9 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0168] example.me:2:12 - the module 'math' does not hold 'jdhrr'
-   2 | print(math.jdhrr(4.0))
-     |            ^~~~~
+[semantic error E0168] example.me:2:12 - the module 'math' does not hold 'root'
+   2 | print(math.root(4.0))
+     |            ^~~~
   hint: what it holds: sqrt, pow, abs, abs_int, floor, ceil, round, trunc, round_to, min, max, min_int, max_int, sin, cos, tan, asin, acos, atan, atan2, to_radians, to_degrees, log, log10, log2, exp, gcd, lcm, is_nan, is_inf, format_float, format_int, pi, e
 ```
 
@@ -680,7 +680,7 @@ exit code: 2
 ### An unclosed string
 
 ```meem
-print("mrhba)
+print("hello)
 ```
 
 ```error
@@ -689,7 +689,7 @@ exit code: 2
 --- stderr ---
 
 [lexical error E0007] line 1:7 - an unclosed double quote
-   1 | print("mrhba)
+   1 | print("hello)
      |       ^~~~~~~
   hint: add a " at the end of the text.
 ```

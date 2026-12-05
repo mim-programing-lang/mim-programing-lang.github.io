@@ -514,11 +514,11 @@ exit code: 2
 ```meem
 a = [1, 2]
 b = [1, 2]
-mtsawytan = len(a) == len(b)
+same = len(a) == len(b)
 for f in range(0, len(a)):
     if a[f] != b[f]:
-        mtsawytan = false
-print(mtsawytan)
+        same = false
+print(same)
 ```
 
 ```output

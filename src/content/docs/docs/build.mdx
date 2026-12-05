@@ -13,7 +13,7 @@ meem build program.me -o program
 ./program
 ```
 
-`meem build` compiles the program (and everything it imports) into **a single executable** that runs on a machine without Meem, Python or LLVM. It behaves exactly like `meem brnamjy.m`: the output, input from stdin, exit codes (0, and 3 for a runtime error), runtime error messages, `panic` (fatal error), and `extern`.
+`meem build` compiles the program (and everything it imports) into **a single executable** that runs on a machine without Meem, Python or LLVM. It behaves exactly like `meem program.me`: the output, input from stdin, exit codes (0, and 3 for a runtime error), runtime error messages, `panic` (fatal error), and `extern`.
 
 **Platforms:** Linux x86_64 only, which is what it was built and tested on. Windows and macOS are not available in 1.0, neither for running nor for building.
 
@@ -69,7 +69,7 @@ The bundled chain: the mold 2.34.1 linker and the static musl 1.2.5 library, bot
 
 ## The detector in a built file: `--debug` and `--debug-mem`
 
-A built file has **no memory detector** by default (since 0.10.0, while a direct run `meem b.m` has it). So use after free or a double free through another name in it is undefined behaviour: old output, garbage, or a crash. `meem build b.m --debug` builds the detector into the file: use after free and double free become runtime errors with the same messages ([E0429](/docs/errors/catalog/#E0429), [E0430](/docs/errors/catalog/#E0430), [E0431](/docs/errors/catalog/#E0431)...). `--debug-mem` does the same and adds a report of what was not freed, at the end, on stderr. A file with the detector is slower and larger.
+A built file has **no memory detector** by default (since 0.10.0, while a direct run `meem b.me` has it). So use after free or a double free through another name in it is undefined behaviour: old output, garbage, or a crash. `meem build b.me --debug` builds the detector into the file: use after free and double free become runtime errors with the same messages ([E0429](/docs/errors/catalog/#E0429), [E0430](/docs/errors/catalog/#E0430), [E0431](/docs/errors/catalog/#E0431)...). `--debug-mem` does the same and adds a report of what was not freed, at the end, on stderr. A file with the detector is slower and larger.
 
 ## The `--json` output
 

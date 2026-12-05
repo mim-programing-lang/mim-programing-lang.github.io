@@ -32,7 +32,7 @@ The example was run with the `--debug-mem` option, which prints at the end of th
 
 ## How the detector tells you
 
-`meem program.m` runs your program with the **memory detector**: it watches what you allocate and what you free. If you break the second rule, it stops the program with a message that names the line.
+`meem program.me` runs your program with the **memory detector**: it watches what you allocate and what you free. If you break the second rule, it stops the program with a message that names the line.
 
 Using a list after freeing it:
 
@@ -56,7 +56,7 @@ Line 1 allocated the list (two blocks: its header and its data), and line 2 allo
 
 <aside class="lesson-note">
 
-**Note:** the detector works when you run the program with `meem program.m`. A file you build with `meem build` (lesson [building a standalone executable](/learn/build/)) has no detector so that it is faster, and in it, use after free through another name is **undefined behaviour**: it may print something you do not expect, or crash the program. Try your program with a direct run first.
+**Note:** the detector works when you run the program with `meem program.me`. A file you build with `meem build` (lesson [building a standalone executable](/learn/build/)) has no detector so that it is faster, and in it, use after free through another name is **undefined behaviour**: it may print something you do not expect, or crash the program. Try your program with a direct run first.
 
 </aside>
 

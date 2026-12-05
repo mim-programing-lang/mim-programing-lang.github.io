@@ -1,7 +1,7 @@
 ---
 title: "15. Enums"
-description: "Define an enum of fixed names, go through it with «لكل», and handle all its members in «حالات»."
-keywords: ["enum", "enums", "match", "case", "member", "تعداد", "حالات"]
+description: "Define an enum of fixed names, go through it with `for`, and handle all its members in `match`."
+keywords: ["enum", "enums", "match", "case", "member"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -17,24 +17,24 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 ## Goal
 
-To define an enum for a known set of fixed values (seasons, directions, the states of a game), and to handle all its values with `match` (match).
+To define an enum for a known set of fixed values (seasons, directions, the states of a game), and to handle all its values with `match`.
 
 ## Explanation
 
-- `enum name:` (enum) at the top level, then one member per line. The name is a new type, and a member is written `name.aladw`.
-- A member's number is its position from 0, and `i64(aladw)` gives it.
+- `enum name:` at the top level, then one member per line. The name is a new type, and a member is written `Name.member`.
+- A member's number is its position from 0, and `i64(member)` gives it.
 - `for f in season:` goes through the members in order.
 - `match` on an enum must name every member, or add `case _:` for the rest. Forgetting a member is a compile error, so no case slips past you.
 
 <Example file="lessons/enums_seasons.me" title="The four seasons" />
 
-**Enums with a payload** (since 0.15.0): a member has fields in parentheses, so each member carries its own data, and `case shape.circle(nq):` in `match` unpacks them by name. Details in [enums](/docs/language/enums/):
+**Enums with a payload** (since 0.15.0): a member has fields in parentheses, so each member carries its own data, and `case Shape.circle(r):` in `match` unpacks them by name. Details in [enums](/docs/language/enums/):
 
 <HBExample id="language/12-enums.md#5" section="Enums" />
 
 ## Exercise
 
-A traffic light: an enum `ashara` (أحمر red, أصفر yellow, أخضر green), and a function `next` that gives the next light (red ← green ← yellow ← red). Print five steps starting from red.
+A traffic light: an enum `Light` (red, yellow, green), and a function `next` that gives the next light (red → green → yellow → red). Print five steps starting from red.
 
 <Solution file="lessons/enums_solution.me" title="Solution" />
 
@@ -48,6 +48,6 @@ The fix: add `case dir.jnwb:`, or add `case _:` for the rest.
 
 ## See also
 
-[Enums in the reference](/docs/language/enums/) · [Statements: حالات](/docs/language/statements/)
+[Enums in the reference](/docs/language/enums/) · [Statements: match](/docs/language/statements/)
 
 <NextLesson />

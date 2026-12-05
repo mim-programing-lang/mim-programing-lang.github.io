@@ -1,7 +1,7 @@
 ---
 title: "3. Input"
 description: "Read a line the user types and convert it to a number."
-keywords: ["input", "read", "reading", "conversion", "اقرأ"]
+keywords: ["input", "read", "reading", "conversion", "read_line", "parse"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -20,8 +20,8 @@ To read a line the user types, and convert it to a number.
 
 ## Explanation
 
-- `read_line("رسالة")` (read) shows the message, then reads a line the user types. Its result has the type `str?` (optional string): a string, or `nil` (nothing) at the end of input. So give it a fallback: `read_line("رسالة") iferr ""`.
-- `parse(text, i64)` (parse) converts a string to an integer. Its result has the type `!i64`, meaning the conversion may fail, so you handle the failure where it happens.
+- `read_line("message")` shows the message, then reads a line the user types. Its result has the type `str?` (optional string): a string, or `nil` at the end of input. So give it a fallback: `read_line("message") iferr ""`.
+- `parse(text, i64)` converts a string to an integer. Its result has the type `!i64`, meaning the conversion may fail, so you handle the failure where it happens.
 
 ## Example
 
@@ -39,7 +39,7 @@ The handbook's examples run with no input, so `read_line` returned `nil` here, a
 
 ## Exercise
 
-Read a number from the user and print twice its value; if what they typed is not a number, treat it as 0 with `iferr` (else). (In the solution, the user typed 21.)
+Read a number from the user and print twice its value; if what they typed is not a number, treat it as 0 with `iferr`. (In the solution, the user typed 21.)
 
 <Solution file="lessons/input_solution.me" title="Solution" />
 

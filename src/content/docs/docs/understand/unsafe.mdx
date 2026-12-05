@@ -1,31 +1,31 @@
 ---
-title: "What is «خطر»?"
-description: "«خطر» (unsafe) is a block where you write what the compiler does not check: raw memory, raw pointers, and switching checks off. When you need it, why a beginner does not, and how --no-unsafe forbids it."
-keywords: ["unsafe", "raw pointer", "no-unsafe", "unchecked", "خطر", "احجز_خام", "بلا_فحص"]
+title: "What is danger?"
+description: "danger is a block where you write what the compiler does not check: raw memory, raw pointers, and switching checks off. When you need it, why a beginner does not, and how --no-unsafe forbids it."
+keywords: ["unsafe", "raw pointer", "no-unsafe", "unchecked", "danger", "alloc_raw"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-**In short:** outside `danger`, the compiler checks bounds and overflow and forbids raw operations. Inside `danger:` you write what is not checked: raw memory, indexing a raw pointer without a length, converting between pointer types, and `unchecked` (unchecked) to switch off one particular check. A mistake there is your responsibility, but it is confined to a block you can see.
+**In short:** outside `danger`, the compiler checks bounds and overflow and forbids raw operations. Inside `danger:` you write what is not checked: raw memory, indexing a raw pointer without a length, converting between pointer types, and `unchecked` to switch off one particular check. A mistake there is your responsibility, but it is confined to a block you can see.
 
 ## When you need it
 
-- **Raw memory:** `alloc_raw(type, count)` (allocate raw) and indexing it, for a buffer you pass to C, for example.
+- **Raw memory:** `alloc_raw(type, count)` and indexing it, for a buffer you pass to C, for example.
 - **A raw pointer** (`raw_pointer`) coming from C, and reading what it points to.
 - **Working with C** when it needs memory Meem does not manage: a buffer a C function fills, or a C string without a terminating zero.
 - **Switching off one particular check** with `unchecked` in a loop you know is safe.
 
-`extern` (extern) itself, declaring a C function and calling it, does not need `danger` when the types are ordinary:
+`extern` itself, declaring a C function and calling it, does not need `danger` when the types are ordinary:
 
-<Example file="lessons/unsafe_extern.me" title="Two functions from C, without خطر" />
+<Example file="lessons/unsafe_extern.me" title="Two functions from C, without danger" />
 
-<Example file="lessons/unsafe_danger.me" title="Raw memory inside خطر" />
+<Example file="lessons/unsafe_danger.me" title="Raw memory inside danger" />
 
 ## And why a beginner does not need it
 
 Lists, dictionaries, structs and the standard modules are enough for most programs, and all of them are checked. A raw operation outside `danger` is a compile error:
 
-<Example file="lessons/unsafe_outside_danger.me" title="احجز_خام outside خطر" />
+<Example file="lessons/unsafe_outside_danger.me" title="alloc_raw outside danger" />
 
 ## It keeps the danger in a visible place
 
@@ -35,12 +35,12 @@ But note: **not every memory error is inside `danger`**. Using a list after `fre
 
 ## `--no-unsafe` forbids it
 
-To run code you do not trust (someone else's program, or a student's exercise), the option `--no-unsafe` rejects any `danger`, `--no-ffi` rejects `extern`, and `--no-system` rejects the two modules `fs` (files) and `os` (system):
+To run code you do not trust (someone else's program, or a student's exercise), the option `--no-unsafe` rejects any `danger`, `--no-ffi` rejects `extern`, and `--no-system` rejects the two modules `fs` and `os`:
 
-<Example file="guide/danger_forbidden.me" title="خطر with --no-unsafe" />
+<Example file="guide/danger_forbidden.me" title="danger with --no-unsafe" />
 
 These options restrict what can be written; they do not isolate the program: it runs with your full permissions.
 
 ## See also
 
-[Lesson 21: «خطر» and calling C](/learn/unsafe/) · [The low-level layer](/docs/language/low-level/) · [Calling C](/docs/language/ffi/) · [What a program can do on your machine](/docs/language/security/)
+[Lesson 21: danger and calling C](/learn/unsafe/) · [The low-level layer](/docs/language/low-level/) · [Calling C](/docs/language/ffi/) · [What a program can do on your machine](/docs/language/security/)

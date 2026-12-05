@@ -1,7 +1,7 @@
 ---
 title: "17. Tuples and multiple return values"
-description: "Return more than one value from a function with a tuple, unpack it into names, and go through a list of tuples with «لكل»."
-keywords: ["tuple", "tuples", "destructuring", "multiple return", "صف", "صفوف"]
+description: "Return more than one value from a function with a tuple, unpack it into names, and go through a list of tuples with `for`."
+keywords: ["tuple", "tuples", "destructuring", "multiple return"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -23,18 +23,18 @@ To write a function that returns more than one value in a single call, and to un
 
 - A **tuple** is a struct without a name: ordered values, each with a name and a type, such as `(min i64, max i64)` (smallest, largest), with two fields or more (since 0.14.0).
 - You write it as the function's return type, and return its value in parentheses: `return (y, k)`.
-- **Destructuring:** `y, k = bounds(grades)` puts each field into a name, in order, and `_` is for a field you do not want.
-- Or you keep the whole tuple under one name and read a field with a dot: `hh.max`. `print(hh)` prints the fields with their names.
+- **Destructuring:** `low, high = bounds(grades)` puts each field into a name, in order, and `_` is for a field you do not want.
+- Or you keep the whole tuple under one name and read a field with a dot: `b.high`. `print(hh)` prints the fields with their names.
 
 <Example file="lessons/tuples_bounds.me" title="The smallest and the largest mark" />
 
-A tuple can also be a list element, and `for` (for each) unpacks it on every round:
+A tuple can also be a list element, and `for` unpacks it on every round:
 
 <Example file="lessons/tuples_places.me" title="A list of tuples" />
 
 ## Exercise
 
-Write a function `summary` (summary) that takes a list of ages and returns a tuple with their total (`i64`) and their average (`f64`), then print both.
+Write a function `summary` that takes a list of ages and returns a tuple with their total (`i64`) and their average (`f64`), then print both.
 
 <Solution file="lessons/tuples_solution.me" title="Solution" />
 

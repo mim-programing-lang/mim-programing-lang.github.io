@@ -12,13 +12,13 @@ import hb from '../../../generated/handbook.json';
 
 The complete reference for the Meem language. Its only source is the **reference handbook** in the compiler repository (`docs/handbook/`, commit <code dir="ltr">{hb.source.commit.slice(0, 7)}</code>). To learn from scratch, start with [Learn Meem](/learn/).
 
-The handbook is written in Arabic. The pages generated from it are shown in Arabic on this English site, with a notice, until they are translated; the pages written for the site itself (understanding Meem, coming from another language, the quick references) are in English.
+The compiler's handbook is written in Arabic prose around English code. The pages here are its English translation, and their examples were run with the compiler when the site was built; the pages written for the site itself (understanding Meem, coming from another language, the quick references) sit beside them.
 
 ## Sections
 
 | Section | What it holds |
 |---|---|
-| [Understand Meem](/docs/understand/capabilities/) | What Meem can and cannot do, memory, errors, «خطر», and the comparison with C and Zig: short pages with examples that were run |
+| [Understand Meem](/docs/understand/capabilities/) | What Meem can and cannot do, memory, errors, `danger`, and the comparison with C and Zig: short pages with examples that were run |
 | [Coming from another language](/docs/from/c/) | What corresponds to the concepts of [C](/docs/from/c/), [Python](/docs/from/python/) and [Zig](/docs/from/zig/) in Meem |
 | [Quick references](/docs/reference/) | [The reference index](/docs/reference/) (keywords, types, builtins and modules), the [cheat sheet](/docs/cheatsheet/), and [allocation and performance](/docs/stdlib/allocation/) |
 | [The language](/docs/language/lexicon/) | Lexicon, types, expressions, statements, functions, structs, modules, the low-level layer, calling C, what a program can do, enums, error handling, generics and traits |
@@ -31,7 +31,7 @@ The handbook is written in Arabic. The pages generated from it are shown in Arab
 
 ## Releases
 
-The handbook describes release 0.17.3: sized numbers, the optional type, tuples, enums with a payload, generics and traits, the `collections` (collections) library, line-by-line reading and writing, the confirmed leak `E0472` as a compile error, and the new warning policy. Everything added is marked with its release («منذ 0.12.0», since 0.12.0, for example), and what is not implemented yet is marked «مخطط» (planned). The current download on this site is 0.17.3, and what changed after 0.10.0, release by release, is in [the migration pages](/docs/migration/to-0-17/).
+The handbook describes release 0.18.1, the first in English (`.me` files, `//` and `/* */` comments, English keywords), and before it sized numbers, the optional type, tuples, enums with a payload, generics and traits, the `collections` library, line-by-line reading and writing, the confirmed leak `E0472` as a compile error, and the new warning policy. Everything added is marked with its release («since 0.12.0», for example), and what is not implemented yet is marked «planned». The current download on this site is 0.18.1, and what changed after 0.10.0, release by release, is in [the migration pages](/docs/migration/to-0-18/).
 
 ## Pages from outside the handbook
 

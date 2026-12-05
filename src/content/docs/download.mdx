@@ -30,9 +30,9 @@ Meem 0.17.3 is the beta before 1.0, and Meem editor 0.5.0 includes the same 0.17
 Unpack the archive in any folder, then run `meem` from inside it. It needs no installation and no administrator rights:
 
 ```sh
-tar -xJf meem-0.17.3-linux-x86_64.tar.xz
-meem-0.17.3-linux-x86_64/meem --version
-meem-0.17.3-linux-x86_64/meem برنامج.م
+tar -xJf meem-0.18.1-linux-x86_64.tar.xz
+meem-0.18.1-linux-x86_64/meem --version
+meem-0.18.1-linux-x86_64/meem program.me
 ```
 
 The folder can be moved as it is, and nothing is written into it when it runs. It holds the licence text: `LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en` (its English translation, for guidance), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
@@ -42,26 +42,26 @@ The folder can be moved as it is, and nothing is written into it when it runs. I
 For Ubuntu and Debian:
 
 ```sh
-sudo apt install ./meem-editor_0.5.0_amd64.deb
+sudo apt install ./meem-editor_0.6.0_amd64.deb
 ```
 
-Then open «محرر ميم» (Meem editor) from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor file.m`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
+Then open «Meem editor» from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor file.me`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
 
 ### Meem editor (AppImage)
 
 For any distribution with glibc 2.35 or newer and the interface libraries:
 
 ```sh
-chmod +x meem-editor_0.5.0_amd64.AppImage
-./meem-editor_0.5.0_amd64.AppImage
+chmod +x meem-editor_0.6.0_amd64.AppImage
+./meem-editor_0.6.0_amd64.AppImage
 ```
 
-If the message «Cannot mount AppImage» appears, install `libfuse2`, or run it with `./meem-editor_0.5.0_amd64.AppImage --appimage-extract-and-run`.
+If the message «Cannot mount AppImage» appears, install `libfuse2`, or run it with `./meem-editor_0.6.0_amd64.AppImage --appimage-extract-and-run`.
 
 ## Known issues
 
 - **The AppImage does not register the `.me` file type with the system:** no icon for these files, and no association with the editor. That comes with the deb package only.
-- **The detector makes a direct run slower** (0% to 32% on the benchmark programs) and heavier on memory. For measurements, run with `--release`, or with the «تشغيل سريع (--release)» (fast run) button in the editor.
+- **The detector makes a direct run slower** and heavier on memory. For measurements, run with `--release`, or build the program with `meem build`.
 
 ## Licence
 

@@ -1,7 +1,7 @@
 ---
 title: "8. Functions"
 description: "Write a function with parameters and a return type, and call it after defining it."
-keywords: ["function", "functions", "parameter", "parameters", "return", "داله"]
+keywords: ["function", "functions", "parameter", "parameters", "return", "func"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -21,8 +21,8 @@ To write a function with parameters and a return type, and to call it after defi
 ## Explanation
 
 - A **function** is a named group of instructions. It starts with a line such as `func area(t f64, z f64) f64:`, followed by its body indented underneath.
-- Between the parentheses are the **parameters**: the name and type of each value the function takes. After the parentheses comes the **return type**: the type of what it returns. A function that returns no value has the return type `void` (void).
-- `return` (return) ends the function and returns the value written after it.
+- Between the parentheses are the **parameters**: the name and type of each value the function takes. After the parentheses comes the **return type**: the type of what it returns. A function that returns no value has the return type `void`.
+- `return` ends the function and returns the value written after it.
 - A function is called **after** its definition in the file.
 
 ## Example
@@ -45,7 +45,7 @@ And a function with a path that ends without `return`:
 
 ## Exercise
 
-Write a function `awly(n i64) bool` that returns `true` (true) if `n` is prime, and use it to print the primes up to 30.
+Write a function `is_prime(n i64) bool` that returns `true` if `n` is prime, and use it to print the primes up to 30.
 
 <Solution file="lessons/functions_solution.me" title="Solution" />
 

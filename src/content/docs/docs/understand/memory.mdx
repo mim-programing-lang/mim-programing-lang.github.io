@@ -1,23 +1,23 @@
 ---
 title: "Memory in Meem"
-description: "Memory in Meem is manual, in the style of Zig: no reference counting and no garbage collector, but allocators, arenas and خاتمه. What the compiler guarantees and what it does not in 0.17.1, and the detector that is on by default in a direct run, with examples that were run."
+description: "Memory in Meem is manual, in the style of Zig: no reference counting and no garbage collector, but allocators, arenas and closure. What the compiler guarantees and what it does not in 0.17.1, and the detector that is on by default in a direct run, with examples that were run."
 keywords: ["memory", "memory management", "allocator", "arena", "defer", "free", "leak", "debug-mem", "release", "detector", "zig", "garbage collector"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-**In short:** memory in Meem is manual, close to Zig's model. There is no reference counting and no garbage collector (reference counting was removed in 0.7.0). Memory is allocated from an **allocator**; you give it back with `free` (free), or all at once with an **arena**, and `closure` (defer) postpones giving it back until the block exits. Whatever you do not give back returns to the system when the program exits.
+**In short:** memory in Meem is manual, close to Zig's model. There is no reference counting and no garbage collector (reference counting was removed in 0.7.0). Memory is allocated from an **allocator**; you give it back with `free`, or all at once with an **arena**, and `closure` (defer) postpones giving it back until the block exits. Whatever you do not give back returns to the system when the program exits.
 
 <figure class="diagram">
-<svg viewBox="0 0 640 230" role="img" aria-label="Diagram: the program allocates from the default allocator and frees each block with حرر, or allocates from an arena that gives all its blocks back at once with اعد" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="inherit" font-size="15">
+<svg viewBox="0 0 640 230" role="img" aria-label="Diagram: the program allocates from the default allocator and frees each block with free, or allocates from an arena that gives all its blocks back at once with reset" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="inherit" font-size="15">
   <rect x="440" y="20" width="180" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
   <text x="530" y="54" text-anchor="middle" fill="currentColor">Your program</text>
   <rect x="240" y="20" width="170" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
   <text x="325" y="45" text-anchor="middle" fill="currentColor">Default allocator</text>
-  <text x="325" y="66" text-anchor="middle" fill="currentColor" font-size="12">Block by block: حرر(س)</text>
+  <text x="325" y="66" text-anchor="middle" fill="currentColor" font-size="12">Block by block: free(x)</text>
   <rect x="240" y="140" width="170" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
   <text x="325" y="165" text-anchor="middle" fill="currentColor">Arena</text>
-  <text x="325" y="186" text-anchor="middle" fill="currentColor" font-size="12">All at once: اعد(ساحه)</text>
+  <text x="325" y="186" text-anchor="middle" fill="currentColor" font-size="12">All at once: reset(arena)</text>
   <line x1="440" y1="48" x2="414" y2="48" stroke="currentColor" stroke-width="2"/>
   <polygon points="414,43 404,48 414,53" fill="currentColor"/>
   <line x1="470" y1="76" x2="410" y2="150" stroke="currentColor" stroke-width="2"/>
@@ -36,13 +36,13 @@ import Example from '../../../../components/Example.astro';
 
 ## The tools, in order
 
-1. **The allocator.** Every string you build and every list and dictionary is allocated from an allocator. Builtins that build something take it as their last argument; if you leave it out, it comes from `default` (the default). The built-in allocators include `system` (the system), `default`, `arena` (arena), `tracker` (detector) and `fixed_buffer` (fixed buffer). `no_default` (no default) at the top of a module forbids allocating from the default allocator in it.
-2. **`free(x)`** gives back what was allocated for `x` immediately, and makes `x` `nil` (nothing). It does not follow what is inside: freeing a list of lists leaves the inner lists.
-3. **`closure sentence`** defers the statement until the block exits, **on every exit**: the last line, an early `return` (return), or a failing `try` (try). Deferred statements run in the reverse order of writing:
+1. **The allocator.** Every string you build and every list and dictionary is allocated from an allocator. Builtins that build something take it as their last argument; if you leave it out, it comes from `default`. The built-in allocators include `system`, `default`, `arena`, `tracker` (detector) and `fixed_buffer`. `no_default` at the top of a module forbids allocating from the default allocator in it.
+2. **`free(x)`** gives back what was allocated for `x` immediately, and makes `x` `nil`. It does not follow what is inside: freeing a list of lists leaves the inner lists.
+3. **`closure sentence`** defers the statement until the block exits, **on every exit**: the last line, an early `return`, or a failing `try`. Deferred statements run in the reverse order of writing:
 
-<Example file="guide/closure.me" title="خاتمه on every exit, in reverse order" />
+<Example file="guide/closure.me" title="closure on every exit, in reverse order" />
 
-4. **An arena** collects what is allocated from it, and `reset` (reset) gives it all back at once. It suits a phase in which you build a lot and then finish with all of it:
+4. **An arena** collects what is allocated from it, and `reset` gives it all back at once. It suits a phase in which you build a lot and then finish with all of it:
 
 <Example file="lessons/allocators_arena.me" title="An arena for each round" />
 
@@ -62,13 +62,13 @@ So development with a direct run is protected, and the built file is fast, like 
 
 ## What the compiler guarantees in every mode
 
-Outside `danger` (unsafe) and `unchecked` (unchecked), with or without the detector:
+Outside `danger` and `unchecked`, with or without the detector:
 
 **Arithmetic and indexing.** Overflowing the type's width (`i64` and the others), an index outside a list or string, division by zero, and unwrapping `nil` are all orderly runtime errors with code 3, an ID and a line, not undefined behaviour:
 
 <Example file="guide/index_out_of_range.me" title="Index out of bounds" />
 
-<Example file="guide/overflow.me" title="Overflowing عدد64" />
+<Example file="guide/overflow.me" title="Overflowing i64" />
 
 **A list or dictionary used through the same name after `free`.** `free(q)` makes `q` `nil`, and using it afterwards is error [E0428](/docs/errors/catalog/#E0428), in a direct run and in a built file alike (in 0.9.1 it was a crash with SIGSEGV):
 
@@ -78,11 +78,11 @@ Outside `danger` (unsafe) and `unchecked` (unchecked), with or without the detec
 
 <Example file="guide/no_copies.me" title="Operations on a view do not allocate" />
 
-The only exception: growing a string with `n += dhyl` (see «what it does not guarantee» below).
+The only exception: growing a string with `s += tail` (see «what it does not guarantee» below).
 
 ## What the compiler rejects or warns about before running (since 0.13.0)
 
-**The promise**, in the words of the [memory reference](/docs/memory/reference/): «ميم تحرر ما تبنيه في وسط التعبير بنفسها، وتحذّرك من البرنامج الذي يضيّع حجزاً محلياً لم يُحرَّر ولم يخرج من دالته (وترفضه منذ 0.14.0)، ومما تعجز عن إثبات تحريره؛ وما بقي فعليك، والكاشف يدلّك عليه.» (Meem frees what you build in the middle of an expression by itself, warns you about a program that loses a local allocation that was neither freed nor passed out of its function, and rejects it since 0.14.0, and about what it cannot prove is freed; the rest is up to you, and the detector points you to it.)
+**The promise**, in the words of the [memory reference](/docs/memory/reference/): «Meem frees what you build in the middle of an expression by itself, warns you about a program that loses a local allocation that was neither freed nor passed out of its function, and rejects it since 0.14.0, and about what it cannot prove is freed; the rest is up to you, and the detector points you to it.»
 
 | Message | When | Mode |
 |---|---|---|
@@ -104,7 +104,7 @@ A list held by two names, freed through one and used through the other ([E0429](
 
 A list from an arena used after `reset` on its arena (E0429 as well):
 
-<Example file="guide/arena_after_reset.me" title="An arena after اعد" />
+<Example file="guide/arena_after_reset.me" title="An arena after reset" />
 
 A view onto a string whose original was freed ([E0430](/docs/errors/catalog/#E0430)):
 
@@ -128,4 +128,4 @@ In detector mode, freed memory is filled with the byte `0xDF`, so a read the det
 
 ## See also
 
-[Lesson 20: allocators and arenas](/learn/allocators/) · [Memory reference](/docs/memory/reference/) · [What is خطر?](/docs/understand/unsafe/) · [Meem compared with C and Zig](/docs/understand/compare/)
+[Lesson 20: allocators and arenas](/learn/allocators/) · [Memory reference](/docs/memory/reference/) · [What is danger?](/docs/understand/unsafe/) · [Meem compared with C and Zig](/docs/understand/compare/)

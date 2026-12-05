@@ -1,7 +1,7 @@
 ---
 title: "11. More about strings"
 description: "Split a string, search it, and trim the spaces from both ends."
-keywords: ["string", "strings", "split", "trim", "contains", "تقسيم"]
+keywords: ["string", "strings", "split", "trim", "contains"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -20,13 +20,13 @@ To split a string, search it, and trim the spaces from both ends.
 
 ## Explanation
 
-- `split(n, sep)` (split) splits the string into a list of strings at every place the separator appears.
-- `trim(n)` (trim) returns the string without spaces at its start and end.
-- `contains(n, sub)` (contains) answers: does the part appear in the string? And `starts_with(n, prefix)` (starts with) answers: does the string start with it?
+- `split(n, sep)` splits the string into a list of strings at every place the separator appears.
+- `trim(n)` returns the string without spaces at its start and end.
+- `contains(n, sub)` answers: does the part appear in the string? And `starts_with(n, prefix)` answers: does the string start with it?
 
 <aside class="lesson-note">
 
-**Note:** `sub` (slice) and `trim` return a «view» onto the original string without copying, and `len`, comparison and indexing on a view allocate nothing (since 0.10.0). But a view lives as long as its original string: do not free the original while you still use the view. `split`, on the other hand, allocates the list and a string for each piece. Details in [allocation and performance of builtins](/docs/stdlib/allocation/).
+**Note:** `sub` and `trim` return a «view» onto the original string without copying, and `len`, comparison and indexing on a view allocate nothing (since 0.10.0). But a view lives as long as its original string: do not free the original while you still use the view. `split`, on the other hand, allocates the list and a string for each piece. Details in [allocation and performance of builtins](/docs/stdlib/allocation/).
 
 </aside>
 
@@ -36,11 +36,11 @@ To split a string, search it, and trim the spaces from both ends.
 
 ## Common mistakes
 
-Thinking that `len` (length) counts bytes: it counts code points, and diacritics count too. A **code point** is the counting unit for strings ([glossary](/docs/glossary/)).
+Thinking that `len` counts bytes: it counts code points, and diacritics count too. A **code point** is the counting unit for strings ([glossary](/docs/glossary/)).
 
 ## Exercise
 
-Trim the spaces from both ends of «  ميم لغة عربية صغيرة  », split it into words, and print how many there are and the words that start with the letter «ع».
+Trim the spaces from both ends of «  Meem is a small systems language  », split it into words, and print how many there are and the words that start with the letter «s».
 
 <Solution file="lessons/strings_solution.me" title="Solution" />
 

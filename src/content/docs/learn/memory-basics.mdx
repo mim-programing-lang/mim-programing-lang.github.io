@@ -1,7 +1,7 @@
 ---
 title: "10. Memory for beginners: three rules"
-description: "Three rules are enough for a beginner in Meem's memory: what you build is allocated, free it once when you are done with it, and «خاتمه» frees it on exit. And how the detector tells you the line."
-keywords: ["memory", "free", "allocation", "detector", "beginner", "debug-mem", "حرر", "خاتمه"]
+description: "Three rules are enough for a beginner in Meem's memory: what you build is allocated, free it once when you are done with it, and `closure` frees it on exit. And how the detector tells you the line."
+keywords: ["memory", "free", "allocation", "detector", "beginner", "debug-mem", "closure"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -23,8 +23,8 @@ To know three rules for memory in Meem, and to read the detector's message when 
 Meem has no garbage collector: the memory your program takes, you give back, or it all returns when the program exits. Three rules are enough for now:
 
 1. **Allocate:** what you build takes a place in memory: a list `[...]`, a dictionary `{...}`, and a string you build with `+` or `str(...)`. A string written between quotes as it is is not allocated.
-2. **Free:** when you are done with something you built, give it back with `free(name)` (free), **once**, and **do not use it afterwards**.
-3. **خاتمه:** you write `closure free(name)` (defer free) next to the allocating line, and the thing is freed on its own when the block exits (the end of the program, or the end of each round of a loop). That way you do not forget it.
+2. **Free:** when you are done with something you built, give it back with `free(name)`, **once**, and **do not use it afterwards**.
+3. **closure:** you write `closure free(name)` next to the allocating line, and the thing is freed on its own when the block exits (the end of the program, or the end of each round of a loop). That way you do not forget it.
 
 <Example file="lessons/memory_basics_rules.me" title="The three rules" />
 
@@ -52,7 +52,7 @@ If you forget to free at the top level of the file, there is no error: everythin
 
 Line 1 allocated the list (two blocks: its header and its data), and line 2 allocated the string.
 
-**Inside a function**, though, forgetting is a compile error (since 0.14.0): a string or list you build in a local variable, and neither free nor return nor pass out of the function, is lost on every call, so the compiler rejects it with error [E0472](/docs/errors/catalog/#E0472), and its hint says what to write: `closure free(n)` after the allocation, or `return n` (return) if the caller should own it.
+**Inside a function**, though, forgetting is a compile error (since 0.14.0): a string or list you build in a local variable, and neither free nor return nor pass out of the function, is lost on every call, so the compiler rejects it with error [E0472](/docs/errors/catalog/#E0472), and its hint says what to write: `closure free(n)` after the allocation, or `return n` if the caller should own it.
 
 <aside class="lesson-note">
 
@@ -69,9 +69,9 @@ Fix the program «forgetting to free» above so that `--debug-mem` prints nothin
 ## Common mistakes
 
 - Using something after `free`: runtime error [E0428](/docs/errors/catalog/#E0428) through the same name, and [E0429](/docs/errors/catalog/#E0429) through another name. Move `free` after the last use, or use `closure free`.
-- Freeing the same thing twice: through the same name, [E0347](/docs/errors/catalog/#E0347) «تحرير حاوية قيمتها لاشيء» (freeing a container whose value is nothing), and through two names a «تحرير مزدوج» (double free) ([E0350](/docs/errors/catalog/#E0350) for a list or dictionary, and [E0431](/docs/errors/catalog/#E0431) for a string).
+- Freeing the same thing twice: through the same name, [E0347](/docs/errors/catalog/#E0347) «freeing a container whose value is nil», and through two names «a double free» ([E0350](/docs/errors/catalog/#E0350) for a list or dictionary, and [E0431](/docs/errors/catalog/#E0431) for a string).
 - Building a string or a container in a local variable inside a function and then forgetting it: compile error [E0472](/docs/errors/catalog/#E0472). Write `closure free(name)` next to the allocation, or return it.
-- Thinking that `b = a` copies the list: for an independent copy use `copy(a)` (copy), and free each of them.
+- Thinking that `b = a` copies the list: for an independent copy use `copy(a)`, and free each of them.
 
 ## See also
 

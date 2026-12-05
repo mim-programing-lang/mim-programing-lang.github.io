@@ -1,7 +1,7 @@
 ---
 title: "16. Error handling"
-description: "A function that can fail returns «!نوع», and you handle its failure on the spot with «والا» or pass it on with «جرّب»."
-keywords: ["error", "errors", "error handling", "try", "else", "جرب", "والا", "خاتمه_عند_خطأ"]
+description: "A function that can fail returns `!T`, and you handle its failure on the spot with `iferr` or pass it on with `try`."
+keywords: ["error", "errors", "error handling", "try", "else", "iferr", "err_closure"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,22 +21,22 @@ To write a function that can fail, and to handle its failure: with a fallback va
 ## Explanation
 
 - A function that can fail writes `!` before its return type: `!i64`. When it fails, it returns `error.name` (error.name).
-- You define the names of your errors in an `errors:` (errors) block at the top of the file.
+- You define the names of your errors in an `errors:` block at the top of the file.
 - `n = f() iferr 0`: if it fails, the value is 0. And `iferr e:` followed by a block: inside it, `e` is the error's name, and the last line of the block is the fallback value.
-- `try f()` (try) inside a `!kind` function: if `f` fails, your function exits with the same error.
+- `try f()` inside a `!kind` function: if `f` fails, your function exits with the same error.
 - Forgetting to handle it is a **compile error**: your program never reaches run time with a failure you have not decided what to do with.
 
 <Example file="lessons/errors_values.me" title="An error you define, handled in two ways" />
 
 `try` passes the first failure to whoever called the function:
 
-<Example file="lessons/errors_try.me" title="جرّب" />
+<Example file="lessons/errors_try.me" title="try" />
 
-**An error has context** (since 0.11.0): the library's errors carry what happened, so `print(e)` prints for example «صيغة_خاطئة: «ثلاثون» ليس عدداً» (wrong format: «ثلاثون» is not a number), or the path and the system error number for a file error; `return error.name with values` attaches a message to your error, and `from e` (because of) the error that came before it. A signature may list its errors: `!{NotFound, PermissionDenied} str`. Details in [error handling](/docs/language/errors/). Runtime errors, such as division by zero or an index outside the list, are not of this kind: they cannot be handled, and they end the program with code 3. Details in [dealing with errors](/docs/understand/errors/).
+**An error has context** (since 0.11.0): the library's errors carry what happened, so `print(e)` prints for example `InvalidFormat: «thirty' is not a number`, or the path and the system error number for a file error; `return error.name with values` attaches a message to your error, and `from e` (because of) the error that came before it. A signature may list its errors: `!{NotFound, PermissionDenied} str`. Details in [error handling](/docs/language/errors/). Runtime errors, such as division by zero or an index outside the list, are not of this kind: they cannot be handled, and they end the program with code 3. Details in [dealing with errors](/docs/understand/errors/).
 
 ## Exercise
 
-A function `aqra_age(n str) !i64` converts the string to a number with `try`, and returns your error `age_not_maqwl` (unreasonable age) if the age is below 0 or above 150. Try it on «30», «ثلاثون» and «200», and for each case print the reason for the failure with `match`.
+A function `read_age(text str) !i64` converts the string to a number with `try`, and returns your error `UnreasonableAge` if the age is below 0 or above 150. Try it on «30», «thirty» and «200», and for each case print the reason for the failure with `match`.
 
 <Solution file="lessons/errors_solution.me" title="Solution" />
 
@@ -46,7 +46,7 @@ Using the result of `!i64` as if it were `i64`, without `try` or `iferr`:
 
 <Example file="lessons/errors_unhandled.me" title="Causes the error" />
 
-The fix: `print(half("8") iferr 0)`, or `try` inside a function that returns `!kind`.
+The fix: `print(half("8") iferr 0)`, or `try` inside a function that returns `!T`.
 
 ## See also
 

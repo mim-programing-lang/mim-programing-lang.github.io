@@ -11,20 +11,20 @@ import DataFiles from '../../../../components/DataFiles.astro';
 
 ## The data
 
-A «وثائق» (documents) folder with a subfolder, text files with different extensions, a file with no extension, and a binary file:
+A `docs` folder with a subfolder, text files with different extensions, a file with no extension, and a binary file:
 
-<DataFiles dir="projects/عداد_اسطر.files" />
+<DataFiles dir="projects/linecount.files" />
 
 ## The program
 
-<Example file="projects/linecount.me" title="عداد_اسطر.م" />
+<Example file="projects/linecount.me" title="linecount.me" />
 
 ## Step by step
 
-1. **Walking:** `amsh` (walk) reads the folder's names with `fs.list_dir` (list folder). If that returns the error `NotADirectory` (not a folder), the path is a file, so `ad_file` counts it. And `match e` tells `PermissionDenied` (forbidden) apart from other errors.
-2. **The file:** `fs.read_file` rejects anything that is not UTF-8 with the error `NotText` (not text), so the file is counted as binary. Lines are counted by going through the file's characters.
-3. **The extension:** `path.extension(path) iferr ""` (extension; it returns `str?` since 0.12.0), then `sjl` (record) stores it in the table **as a copy** with `substr(ext, 0)`.
-4. **The totals:** a `hsyla` (totals) struct is allocated with `new`, and changed through `deref(hh)` in every function.
+1. **Walking:** `walk` reads the folder's names with `fs.list_dir`. If that returns the error `NotADirectory`, the path is a file, so `count_file` counts it. And `match e` tells `PermissionDenied` apart from other errors.
+2. **The file:** `fs.read_file` rejects anything that is not UTF-8 with the error `NotText`, so the file is counted as binary. Lines are counted by going through the file's characters.
+3. **The extension:** `path.extension(file) iferr ""` (it returns `str?` since 0.12.0), then `record` stores it in the table **as a copy** with `substr(ext, 0)`.
+4. **The totals:** a `Totals` struct is allocated with `new`, and changed through `deref(t)` in every function.
 
 ## What was hard
 
@@ -35,5 +35,5 @@ A «وثائق» (documents) folder with a subfolder, text files with different 
 
 ## What we learned
 
-- Handling errors with `match e` turns «folder or file, allowed or forbidden, text or binary» into clear branches.
+- Handling errors with `match e` turns «folder or file, allowed or denied, text or binary» into clear branches.
 - Everything that `path.extension`, `dir_name`, `file_name`, `sub` and `trim` return is a view: if it must live longer than its original string, copy it.

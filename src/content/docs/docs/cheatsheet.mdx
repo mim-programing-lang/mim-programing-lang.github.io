@@ -9,29 +9,29 @@ import Example from '../../../components/Example.astro';
 
 <div class="cheatsheet">
 
-A summary of the syntax without explanations; the explanations are in [Learn Meem](/learn/) and the [reference index](/docs/reference/). Print it from your browser: it prints without the menus. The code is Meem's own, so it is in Arabic.
+A summary of the syntax without explanations; the explanations are in [Learn Meem](/learn/) and the [reference index](/docs/reference/). Print it from your browser: it prints without the menus.
 
 ## The basics
 
 | Purpose | Syntax |
 |---|---|
-| Print | `print("س = ", x)` (no separator between the values) |
+| Print | `print("x = ", x)` (no separator between the values) |
 | Comment | `# to the end of the line` |
 | Variable and its type | `x = 5` · `x i64 = 5` (the type is fixed by the first value) |
 | Constant | `const limit = 100` |
-| Types | `i64` (64-bit integer; also `i8` `i16` `i32`) · `u8` .. `u64` and `byte` (unsigned) · `f64` (64-bit float; also `f32`) · `str` (string) · `char` (character) · `bool` (boolean: `true`/`false`) |
-| Optional | `n?`: a value or `nil` (nothing) · `if x != nil:` · `x iferr fallback` |
+| Types | `i64` (64-bit integer; also `i8` `i16` `i32`) · `u8` .. `u64` and `byte` (unsigned) · `f64` (64-bit float; also `f32`) · `str` · `char` (character) · `bool` (boolean: `true`/`false`) |
+| Optional | `n?`: a value or `nil` · `if x != nil:` · `x iferr fallback` |
 | Tuple | `func section(a i64, b i64) (outside i64, rest i64):` · `e, b = section(17, 5)` · `n.outside` |
-| Conversion | `str(5)` · `parse("5", i64) iferr 0` (parse) · `f64(7)` · checked narrowing: `i8(n)` |
+| Conversion | `str(5)` · `parse("5", i64) iferr 0` · `f64(7)` · checked narrowing: `i8(n)` |
 | Division | `7 / 2` = 3 (integer) · `f64(n) / 2` (an integer and a float do not mix without a conversion) · `7 % 2` = 1 |
-| Input | `x = read_line("رسالة: ") iferr ""` (`nil` at the end of input) |
+| Input | `x = read_line("message: ") iferr ""` (`nil` at the end of input) |
 
 ## Control flow
 
 | Purpose | Syntax |
 |---|---|
-| Condition | `if ...:` (if) · `elif ...:` (else if) · `else:` (else) |
-| Logic | `and` (and) · `or` (or) · `!` (not) |
+| Condition | `if ...:` · `elif ...:` · `else:` |
+| Logic | `and` · `or` · `!` |
 | Counting loop | `for z in range(1, 11):` (does not include 11) |
 | Over a list, dictionary or string | `for z in q:` |
 | While | `while shrt:` |
@@ -45,9 +45,9 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 | List | `q = [1, 2, 3]` · `q list[str] = []` |
 | Add / length / search | `append(q, 4)` · `len(q)` · `find(q, 2) iferr -1` (`nil` if not found) |
 | Sort | `sort(q)` · `sort_by(q, fn_before)` |
-| Dictionary | `d = {"ا": 1}` · `d["ب"] = 2` · `has(d, "ا")` · `remove(d, "ا")` (returns what it removed) |
+| Dictionary | `d = {"a": 1}` · `d["b"] = 2` · `has(d, "a")` · `remove(d, "a")` (returns what it removed) |
 | Fixed array | `m array[i64, 4] = [0, 0, 0, 0]` |
-| Strings | `split(n, " ")` · `trim(n)` · `sub(n, 0, 3)` · `contains(n, "س")` · `concat(a, b)` |
+| Strings | `split(n, " ")` · `trim(n)` · `sub(n, 0, 3)` · `contains(n, "x")` · `concat(a, b)` |
 
 ## Functions, structs and enums
 
@@ -90,7 +90,7 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 | Purpose | Syntax |
 |---|---|
 | Standard module | `import math` then `math.sqrt(2.0)` |
-| Collections library | `import collections` · `stack_of([3, 1])` (heap) · `queue_of(...)` (queue) · `set_of(...)` (set) |
+| Collections library | `import collections` · `stack_of([3, 1])` · `queue_of(...)` · `set_of(...)` |
 | A file next to yours | `import msaad` (loads `msaad.m`) |
 | A function from C | `extern func length_c(n str) u64 as "strlen"` |
 | Raw memory | `danger:` then `alloc_raw(i32, 4)` |
@@ -112,4 +112,4 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 
 </div>
 
-<Example file="guide/cheatsheet.me" title="ورقة_غش.م" />
+<Example file="guide/cheatsheet.me" title="cheatsheet.me" />

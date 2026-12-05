@@ -1,35 +1,35 @@
 ---
 title: "Project: summarising a CSV file"
 description: "A Meem program that reads a CSV sales file, totals the revenue per region and per month, and counts the bad lines without stopping."
-keywords: ["csv", "sales", "split", "file", "errors", "project", "مبيعات"]
+keywords: ["csv", "sales", "split", "file", "errors", "project"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import DataFiles from '../../../../components/DataFiles.astro';
 
-**The idea:** `mbyaat <file.csv>` totals, for each region, the number of lines, the quantity and the revenue, and finds the best month. Bad lines are counted and do not stop the program.
+**The idea:** `sales <file.csv>` totals, for each region, the number of lines, the quantity and the revenue, and finds the best month. Bad lines are counted and do not stop the program.
 
 ## The data
 
 The file has two deliberately bad lines: a line with missing fields (9), and a line whose quantity is a word, not a number (10).
 
-<DataFiles dir="projects/مبيعات.files" />
+<DataFiles dir="projects/sales.files" />
 
 ## The program
 
-<Example file="projects/sales.me" title="مبيعات.م" />
+<Example file="projects/sales.me" title="sales.me" />
 
 ## Step by step
 
-1. **Parsing a line:** `hll_line` (parse line) returns `!record` (it used to be called `parse`, which became the name of a builtin in 0.12.0). It splits the line with `split(line, ",")`, and returns its error `hqwl_missing` (missing fields) if there are not five fields. Converting the numbers with `try parse(field, i64)` (and `f64` for the price) passes on `InvalidFormat` (wrong format) if a field is not a number.
-2. **A bad line does not stop the program:** `parse(line) iferr e:` counts the bad line, keeps a description of the first one, then `skip` (continue) moves to the next line.
-3. **Totalling:** the dictionary `mnatq` keeps each region's position in the list `table`, and a fixed array `ashhr` of 13 slots totals the revenue for each month.
+1. **Parsing a line:** `parse_line` returns `!Record` (it used to be called `parse`, which became the name of a builtin in 0.12.0). It splits the line with `split(line, ",")`, and returns its error `MissingFields` if there are not five fields. Converting the numbers with `try parse(field, i64)` (and `f64` for the price) passes on `InvalidFormat` if a field is not a number.
+2. **A bad line does not stop the program:** `parse_line(line) iferr e:` counts the bad line, keeps a description of the first one, then `skip` moves to the next line.
+3. **Totalling:** the map `regions` keeps each region's position in the list `table`, and a fixed array `months` of 13 slots totals the revenue for each month.
 4. **Sorting and printing:** `sort_by` by revenue, and `math.format_float` to two decimal places.
 
 ## What was hard
 
-- **Changing an element of a list:** the report's author wrote `q = table[m]` then `table[m] = q`, thinking that changing a field of a list element was not possible. Then they found that `table[m].kmya += x.kmya` works directly. What was missing was in the documentation, not in the language.
-- **The parts of `split`:** `closure free(hh)` gives back the list alone, and the strings of its parts stay. The compiler does not mention this by default; with `--warn-unproven` it warns with [E0473](/docs/errors/catalog/#E0473) on the two `split` lines, and its hint is to build them in an arena and give it back after the line.
+- **Changing an element of a list:** the report's author wrote `q = table[m]` then `table[m] = q`, thinking that changing a field of a list element was not possible. Then they found that `table[m].quantity += x.quantity` works directly. What was missing was in the documentation, not in the language.
+- **The parts of `split`:** `closure free(fields)` gives back the list alone, and the strings of its parts stay. The compiler does not mention this by default; with `--warn-unproven` it warns with [E0473](/docs/errors/catalog/#E0473) on the two `split` lines, and its hint is to build them in an arena and give it back after the line.
 - **Memory and time:** on 200 thousand lines: 0.64 s built statically (0.48 dynamically) and 76.1 MB, against 0.54 s and 10.9 MB for Python.
 
 ## What we learned

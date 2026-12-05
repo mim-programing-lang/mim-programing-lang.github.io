@@ -1,7 +1,7 @@
 ---
 title: "13. Files"
 description: "Write a file and read its lines."
-keywords: ["file", "files", "write", "read lines", "ملفات"]
+keywords: ["file", "files", "write", "read lines", "fs"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -20,10 +20,10 @@ To write a file and read its lines.
 
 ## Explanation
 
-- After `import fs` (import files), `fs.write_file(path, str)` (write file) writes the text to the file: it creates the file if it does not exist, replaces its whole content if it does, and does not add a newline at the end.
-- `fs.read_lines(path)` (read lines) returns a list of the file's lines, so it reads the whole file into memory.
-- For a large file, read it line by line (since 0.14.0): `q = try fs.open_read(path)` (open for reading) then `closure fs.close(q)` (close), and `fs.read_line(q)` (read line) returns the next line or `nil` (nothing) at the end of the file. For writing there are `fs.open_write` and `fs.write_line`, and for binary files `read_file_bytes` and `write_file_bytes`. Details in [the files module](/docs/stdlib/files/).
-- The functions of `fs` can fail (the file does not exist, or there is no permission), so write `try` (try) before them.
+- After `import fs`, `fs.write_file(path, str)` writes the text to the file: it creates the file if it does not exist, replaces its whole content if it does, and does not add a newline at the end.
+- `fs.read_lines(path)` returns a list of the file's lines, so it reads the whole file into memory.
+- For a large file, read it line by line (since 0.14.0): `q = try fs.open_read(path)` then `closure fs.close(q)`, and `fs.read_line(q)` returns the next line or `nil` at the end of the file. For writing there are `fs.open_write` and `fs.write_line`, and for binary files `read_file_bytes` and `write_file_bytes`. Details in [the files module](/docs/stdlib/files/).
+- The functions of `fs` can fail (the file does not exist, or there is no permission), so write `try` before them.
 - The `fs` module is **experimental**.
 
 ## Example
@@ -40,7 +40,7 @@ Forgetting `try` or `iferr` with a function that can fail: this is a compile err
 
 ## Exercise
 
-Write three tasks to the file «مهام.txt», one line per task, then read them back and print how many there are and the longest one.
+Write three tasks to the file «tasks.txt», one line per task, then read them back and print how many there are and the longest one.
 
 <Solution file="lessons/files_solution.me" title="Solution" />
 

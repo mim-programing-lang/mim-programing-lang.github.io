@@ -21,8 +21,8 @@ To add to a list, sort it, and search it.
 ## Explanation
 
 - A **list** holds elements of one type between square brackets, and grows as you add to it: `[70, 95, 82]`.
-- `append(q, value)` (add) appends the value at the end. `sort(q)` (sort) sorts it ascending in place. `len(q)` (length) is the number of its elements.
-- `find(q, value)` (search) returns the **index** of the first element equal to the value, or `nil` (nothing) if it is not found (its type is `i64?`), so write `find(q, value) iferr -1` if you always want a number. The index is the element's position number, starting from 0.
+- `append(q, value)` appends the value at the end. `sort(q)` sorts it ascending in place. `len(q)` is the number of its elements.
+- `find(q, value)` returns the **index** of the first element equal to the value, or `nil` if it is not found (its type is `i64?`), so write `find(q, value) iferr -1` if you always want a number. The index is the element's position number, starting from 0.
 - A list is a **reference**: after `b = q`, `b` and `q` are two names for the same list, and nothing is copied.
 
 ## Example

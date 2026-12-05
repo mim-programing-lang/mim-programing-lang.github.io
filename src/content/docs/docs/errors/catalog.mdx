@@ -13,7 +13,7 @@ import CatalogTop from '../../../../components/CatalogTop.astro';
 
 <HBSource file="errors/catalog.md" />
 
-This catalog was generated in the reference handbook from the compiler's sources. The messages are printed by the compiler in Arabic, so they are shown here as the compiler prints them, with their phase names; the sign `…` marks a variable part of a message.
+This catalog was generated in the reference handbook from the compiler's sources. Since 0.18.0 the messages are English, and they are shown here as the compiler prints them, with their phase names; the sign `…` marks a variable part of a message.
 
 - **The ID** has been stable since 0.8.0: the compiler prints it in the message tag (`[error semantic E0123]`) and in `--check --json` (the `id` field). It does not change when a message's wording is improved, and the ID of a removed message is never reused. Every message here has a link by its ID, such as `/en/docs/errors/catalog/#E0123`. A message the program writes itself (`panic` in your code) has no ID.
 - **Exit code:** 2 for compile errors (nothing runs), 3 for runtime errors, 1 for the command line, 0 for a warning (it becomes 2 with `--strict`, except an advisory one).

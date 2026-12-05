@@ -38,20 +38,20 @@ The second command prints a single line saying that the self-test passed, or nam
 Write this in a file named `mrhba.m` (Meem source files end in `.me`):
 
 ```meem
-print("مرحبا يا عالم")
+print("hello, world")
 ```
 
-It prints «مرحبا يا عالم», which is Arabic for «hello, world». Then:
+It prints «hello, world». Then:
 
 ```sh
-meem مرحبا.م
+meem hello.me
 ```
 
 ## 4. Build a file that runs on its own
 
 ```sh
-meem build مرحبا.م -o مرحبا
-./مرحبا
+meem build hello.me -o hello
+./hello
 ```
 
 The result is a standalone executable that needs neither Meem nor Python. Details on the [building](/docs/build/) page.

@@ -11,12 +11,12 @@ Meem **0.17.3** is **the beta before 1.0**, together with the Meem editor 0.5.0 
 
 ## What changed since 0.10.0
 
-- **0.11:** a string cannot be `nil` (nothing); absence is an optional type `n?`, checked before use; and an error has context («نشأ في», originated in, a cause and a message). [Migration](/docs/migration/to-0-11/)
+- **0.11:** a string cannot be `nil`; absence is an optional type `n?`, checked before use; and an error has context («raised in», a cause and a message). [Migration](/docs/migration/to-0-11/)
 - **0.12 (breaking):** sized numbers: `count` and `float` were removed, you write `i64` and `f64`, and conversion is explicit (`parse(n, i64)`). [Migration](/docs/migration/to-0-12/)
 - **0.13:** the compiler frees temporaries by itself, and `--debug-mem=fail`. [Migration](/docs/migration/to-0-13/)
 - **0.14:** tuples and destructuring, enum values and widths, line-by-line reading, binary files and byte strings, and **the confirmed leak `E0472` is a compile error**. [Migration](/docs/migration/to-0-14/)
 - **0.15 and 0.16:** enums with a payload, and generic functions, structs and enums. [Migration](/docs/migration/to-0-15/)
-- **0.17 (breaking):** traits and constraints (`trait` and `impl` are reserved words), the `collections` (collections) library, and `--strict-memory`; and the warning policy: thirteen warnings became compile errors, and what the compiler cannot prove is behind `--warn-unproven`. [Migration](/docs/migration/to-0-17/)
+- **0.17 (breaking):** traits and constraints (`trait` and `impl` are reserved words), the `collections` library, and `--strict-memory`; and the warning policy: thirteen warnings became compile errors, and what the compiler cannot prove is behind `--warn-unproven`. [Migration](/docs/migration/to-0-17/)
 - **0.17.1 to 0.17.3:** handbook corrections, free functions in `collections`, and `==` on an enum with a payload that does not implement `Equatable` is now a compile error (`E0536`) instead of a silent wrong result.
 
 Every change is in [the changelog](/docs/changelog/), and the new lessons: [tuples](/learn/tuples/), [generics and traits](/learn/generics/), and [the collections library](/learn/collections/).
@@ -37,7 +37,7 @@ Not needed: precise performance, and behaviour inside `danger` (which is undefin
 
 ## How to report a bug
 
-Reports go in the [meem-feedback](https://github.com/mim-programing-lang/meem-feedback) repository on GitHub (you need a GitHub account), one report per bug. It has a «بلاغ خلل» (bug report) form with the same fields as the template below, and a «اقتراح» (suggestion) form; the forms are in Arabic. Before you write: search the open reports, and «what is already known» at the bottom of this page.
+Reports go in the [meem-feedback](https://github.com/mim-programing-lang/meem-feedback) repository on GitHub (you need a GitHub account), one report per bug. It has a «bug report» form with the same fields as the template below, and a «suggestion» form; the forms are in Arabic, and a report in English is welcome. Before you write: search the open reports, and «what is already known» at the bottom of this page.
 
 <IssuesLink />
 
@@ -46,7 +46,7 @@ Reports go in the [meem-feedback](https://github.com/mim-programing-lang/meem-fe
 Copy it as it is into the body of the report, and fill in every section (write «not applicable» rather than deleting a section):
 
 ````markdown
-**Title:** [category] a short description (example: [سقوط] meem build crashes on a list of dictionaries)
+**Title:** [category] a short description (example: [crash] meem build crashes on a list of maps)
 
 ### Version and system
 - `meem --version`:
@@ -62,7 +62,7 @@ print("...")
 
 ### The command
 ```sh
-meem برنامج.م
+meem program.me
 ```
 
 ### What happened
@@ -89,16 +89,16 @@ The output of `meem --check --json program.m`:
 | stderr and the exit code | The most important part is the message's ID (`E0123` in `[error semantic E0123]`), explained in the [error catalog](/docs/errors/catalog/) |
 | `--check --json` | The full diagnosis with its position and ID |
 
-**Report categories**, by what you see (the category tag goes in the title, in Arabic):
+**Report categories**, by what you see (the category tag goes in the title):
 
 | What you see | Category (in the title) | Priority |
 |---|---|---|
-| «خطأ داخلي في المجمّع» (internal compiler error) or a Python traceback | [داخلي] (internal) | Top |
-| The program crashes with a signal (SIGSEGV, code 139) outside `danger` | [سقوط] (crash) | Top |
-| Output that contradicts the handbook, or a correct program rejected | [ناتج] (output) | High |
-| `meem build` gives output different from a direct run | [بناء] (build) | High |
-| A message that cannot be understood, or a hint that leads to another error | [رسالة] (message) | Medium |
-| Something hard to write in Meem | [لغة] (language) | Collected for the 1.0 decision |
+| «internal compiler error» or a Python traceback | [internal] | Top |
+| The program crashes with a signal (SIGSEGV, code 139) outside `danger` | [crash] | Top |
+| Output that contradicts the handbook, or a correct program rejected | [output] | High |
+| `meem build` gives output different from a direct run | [build] | High |
+| A message that cannot be understood, or a hint that leads to another error | [message] | Medium |
+| Something hard to write in Meem | [language] | Collected for the 1.0 decision |
 
 **Privacy:** the compiler sends nothing anywhere. But a report on GitHub is **public**, so remove from the program and the output whatever you do not want published: paths with your name in them, secrets in environment variables, and real data.
 
@@ -110,19 +110,19 @@ The output of `meem --check --json program.m`:
 | The licence | The [Meem License](/license/) (version 1.0), and its text is inside the package: in the compiler's folder since 0.9.1 (`LICENSE` and `LICENSE.en`), and in both editor packages since 0.4.0 (`/usr/share/doc/meem-editor/`) and the «About» window |
 | The AppImage does not register the file type with the system | No icon for `.me` files and no association with the editor, except with the deb package |
 | Strings are sorted by code point | No Arabic dictionary order |
-| No untagged `union` (union), no pointer arithmetic, and no dynamic polymorphism | After 1.0 (generics and enums with a payload exist since 0.15–0.16) |
+| No untagged `union`, no pointer arithmetic, and no dynamic polymorphism | After 1.0 (generics and enums with a payload exist since 0.15–0.16) |
 | No JSON, networking or running commands in the library | Not before 1.0, and `extern` to C is available |
 | A named string in a long loop stays until exit if it is not freed | A temporary without a name is freed by itself since 0.13.0; a named one is mentioned by `--warn-unproven` (`E0471`), and `closure free(n)` gives it back ([memory in long loops](/learn/memory/)) |
 | A built file without the detector | Use after free through another name is undefined behaviour in it (old output or garbage), and a double free through another name crashes it. A direct run and `meem build --debug` catch both |
 | Growing with `n += dhyl` leaves the old buffer behind | A documented, bounded leak: about the base-2 logarithm of the length in buffers, totalling about twice the final length |
 | `free` does not follow what is inside a container | A list of lists, or a list of strings from `split`: use an arena for nested structures |
 | The detector is slower | A direct run is 0% to 32% slower than `--release` on the benchmark programs, and memory freed in its mode is not returned to the system |
-| A call chain deeper than 2000 to 3000 consecutive functions | Compile error `E0385` «أعقد مما يدعمه المجمّع» (more complex than the compiler supports), not a crash; a documented limit that stays |
+| A call chain deeper than 2000 to 3000 consecutive functions | Compile error `E0385` «the program is deeper than the compiler supports», not a crash; a documented limit that stays |
 | A huge file is slow to compile | 50 thousand lines (5000 functions): `--check` in 8 s, and running or building in 66 s with 1.4 GB of memory |
 | No CPU or memory limit in the compiler | A program runs with the user's full permissions ([what a program can do on your machine](/docs/language/security/)); the options `--no-system`, `--no-ffi` and `--no-unsafe` restrict it |
 | Fixed in 0.11 to 0.17.3 | Line-by-line reading and binary files (0.14); double-clicking a `.me` file in GIO-based file managers (GNOME) is recognised as `text/x-meem` since Meem editor 0.5.0; and `==` on an enum with a payload without `impl Equatable` used to return `false` silently and is now `E0536` (0.17.3) |
 | Fixed in 0.10.0 | The crash from using a list or dictionary after `free` (now `E0428`), and the hidden copies from views |
-| Fixed after 0.8.0 | A string too big for memory used to crash the program (now «نفدت الذاكرة», out of memory, `E0427`), and a very deep call chain used to be an «internal error» |
+| Fixed after 0.8.0 | A string too big for memory used to crash the program (now «out of memory», `E0427`), and a very deep call chain used to be an «internal error» |
 
 ## When 1.0 comes
 

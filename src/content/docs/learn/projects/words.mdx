@@ -1,35 +1,35 @@
 ---
 title: "Project: most frequent words"
-description: "A Meem command-line tool that reads a text file, counts its words and prints the most frequent ones: a dictionary, رتب_ب, and error handling."
-keywords: ["frequency", "words", "word count", "dictionary", "project", "رتب_ب"]
+description: "A Meem command-line tool that reads a text file, counts its words and prints the most frequent ones: a dictionary, sort_by, and error handling."
+keywords: ["frequency", "words", "word count", "dictionary", "project", "sort_by"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import DataFiles from '../../../../components/DataFiles.astro';
 
-**The idea:** `tkrar <file> [count_alawayl]` counts the words in the file, prints how many there are and how many are distinct, then the most frequent ones.
+**The idea:** `words <file> [how_many]` counts the words in the file, prints how many there are and how many are distinct, then the most frequent ones.
 
 ## The data
 
-<DataFiles dir="projects/تكرار.files" />
+<DataFiles dir="projects/words.files" />
 
 ## The program
 
-<Example file="projects/words.me" title="تكرار.م" />
+<Example file="projects/words.me" title="words.me" />
 
-We changed two things from the report's version: we removed the «internal time» line because its output changes on every run, and we corrected the comment on `nzf` (clean), which said «a view, with no allocation».
+We changed two things from the report's version: we removed the «internal time» line because its output changes on every run, and we corrected the comment on `clean`, which said «a view, with no allocation».
 
 ## Step by step
 
-1. **Arguments:** `aqra_alwsayt` returns `!list[str]`, and its error is `use_wrong` (wrong usage) from the `errors:` block. `main` (main) handles it with `iferr e:` and prints how to use the program.
+1. **Arguments:** `read_args` returns `!list[str]`, and its error is `WrongUsage` from the `errors:` block. `main` handles it with `iferr e:` and prints how to use the program.
 2. **Reading:** `try fs.read_lines(path)` reads the whole file as lines, and the `closure free(lines)` next to it gives the list back on exit.
-3. **Counting:** each line is split into pieces with `split`, `nzf` removes punctuation from the end of a word with `sub`, and the dictionary `counter` counts.
-4. **Sorting:** `sort_by(mdkhlat, before)` with a comparison function: the most frequent first, then alphabetical order.
+3. **Counting:** each line is split into pieces with `split`, `clean` removes punctuation from the end of a word with `sub`, and the map `counts` counts.
+4. **Sorting:** `sort_by(entries, before)` with a comparison function: the most frequent first, then alphabetical order.
 5. **Printing:** `math.format_int` aligns the columns to a fixed width.
 
 ## What was hard
 
-- **The hidden cost (in 0.9.1):** `nzf` uses `sub` because it is a «view» with no copying. But in 0.9.1, `len(n)` on the view inside the loop allocated a small copy every time, never given back and not visible in the code, and that only showed up with `--debug-mem`. **In 0.10.0**, operations on a view allocate nothing.
+- **The hidden cost (in 0.9.1):** `clean` uses `sub` because it is a «view» with no copying. But in 0.9.1, `len(n)` on the view inside the loop allocated a small copy every time, never given back and not visible in the code, and that only showed up with `--debug-mem`. **In 0.10.0**, operations on a view allocate nothing.
 - **Memory:** on a 9 MB file, the built program's peak was 69.6 MB, against 10.7 for the equivalent Python program: Meem reads the whole file and its lines into memory (there was no line-by-line reading before 0.14.0), and on top of that came the hidden copies in 0.9.1. This measurement has not been redone since 0.9.1.
 - **Time:** 0.70 s built statically, 0.56 s built with `--dynamic`, and Python 0.74 s.
 

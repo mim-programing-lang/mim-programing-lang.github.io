@@ -1,7 +1,7 @@
 ---
 title: "18. Generics and traits"
-description: "Write one function or struct for every type with a type parameter, and constrain it with a trait such as «قابل_للمقارنة» (comparable)."
-keywords: ["generic", "generics", "trait", "traits", "constraint", "معمم", "سمة", "يحقق"]
+description: "Write one function or struct for every type with a type parameter, and constrain it with a trait such as `Comparable`."
+keywords: ["generic", "generics", "trait", "traits", "constraint", "impl", "Comparable"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,12 +21,12 @@ To write a function or a struct once so that it works with many types, and to re
 
 ## Explanation
 
-- A **type parameter** is a name in square brackets after the function's name: `func first_aw[n](items list[n], fallback n) n:` (first or a fallback). `n` stands for some type (since 0.15.0).
+- A **type parameter** is a name in square brackets after the function's name: `func first_or[T](items list[T], fallback T) T:`. `T` stands for some type (since 0.15.0).
 - You do not write the type at the call: the compiler **infers** it from the arguments, and copies the function for each type it is called with, so there is no run-time cost.
 
 <Example file="lessons/generics_first_or.me" title="One function for every type" />
 
-- A **generic struct** (since 0.16.0): `struct pair[a, b]:` (pair) with fields of types `a` and `b`. Construction infers them from the values, or you write them explicitly: `pair[str, f64](...)`.
+- A **generic struct** (since 0.16.0): `struct Pair[A, B]:` with fields of types `A` and `B`. Construction infers them from the values, or you write them explicitly: `Pair[str, f64](...)`.
 
 <Example file="lessons/generics_pair.me" title="A pair of any two types" />
 
@@ -38,7 +38,7 @@ To write a function or a struct once so that it works with many types, and to re
 
 ## Exercise
 
-Write a generic function `ad_times` (count occurrences) that counts how many times a value appears in a list, for any type that implements `Equatable`, and try it on numbers, strings and booleans.
+Write a generic function `count_of` that counts how many times a value appears in a list, for any type that implements `Equatable`, and try it on numbers, strings and booleans.
 
 <Solution file="lessons/generics_solution.me" title="Solution" />
 

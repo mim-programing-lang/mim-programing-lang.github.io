@@ -1,7 +1,7 @@
 ---
 title: "19. The collections library"
-description: "Use the standard module «مجموعات» (collections), the stack, the queue and the set: add, take out, and check membership."
-keywords: ["collections", "set", "stack", "queue", "مجموعات", "كومة", "طابور"]
+description: "Use the standard module `collections`: the stack, the queue and the set: add, take out, and check membership."
+keywords: ["collections", "set", "stack", "queue", "push", "pop"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,12 +21,12 @@ To choose the structure that fits what you are doing: the stack for the last thi
 
 ## Explanation
 
-- After `import collections` (import collections), you build the structure from a list: `stack_of` (stack from), `queue_of` (queue from) and `set_of` (set from). The element type is inferred from the list, because they are generic structs written in Meem (since 0.17.0).
-- What only reads takes the structure itself (`top` top, `stack_len` stack length, `set_has` contains), and what changes it takes a **pointer** to it (`push` push, `pop` pop, `set_add` add). That is why it is built with `new(...)` (new) and read with `deref(...)` (contents).
-- Taking from an empty structure returns `nil` (nothing), so the result of `pop` and `top` has the type `n?`: give it a fallback with `iferr` (else).
+- After `import collections`, you build the structure from a list: `stack_of`, `queue_of` and `set_of`. The element type is inferred from the list, because they are generic structs written in Meem (since 0.17.0).
+- What only reads takes the structure itself (`top`, `stack_len`, `set_has`), and what changes it takes a **pointer** to it (`push`, `pop`, `set_add`). That is why it is built with `new(...)` and read with `deref(...)`.
+- Taking from an empty structure returns `nil`, so the result of `pop` and `top` has the type `n?`: give it a fallback with `iferr`.
 - **Freeing** (since 0.17.2): `free_stack`, `free_queue` and `free_set` give the structure's memory back, so it is not used afterwards. For one allocated with `new`, free its contents and then the slot: write `closure free(k)` and then `closure collections.free_stack(deref(k))` next to the line that builds it; `closure` runs in reverse order.
 
-The examples here were run with the `--debug-mem` option, and the line «كل الخانات حُرّرت» (all slots were freed) at their end says that nothing was left.
+The examples here were run with the `--debug-mem` option, and the line «[memory] every slot was freed» at their end says that nothing was left.
 
 **The stack:** the last thing in is the first thing out.
 
@@ -42,7 +42,7 @@ The examples here were run with the `--debug-mem` option, and the line «كل ا
 
 ## Exercise
 
-Count the different words in a sentence with `split` (split) and then `set_of`. Then keep the squares a player passed through on a board in a set of a struct `square` (square) that implements `Hashable`, and ask whether the player passed through a given square. Free everything you built, so that `--debug-mem` prints no report (the parts from `split` go in an arena, given back at once).
+Count the different words in a sentence with `split` and then `set_of`. Then keep the squares a player passed through on a board in a set of a struct `Square` that implements `Hashable`, and ask whether the player passed through a given square. Free everything you built, so that `--debug-mem` prints no report (the parts from `split` go in an arena, given back at once).
 
 <Solution file="lessons/collections_solution.me" title="Solution" />
 

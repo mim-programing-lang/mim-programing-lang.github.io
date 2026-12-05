@@ -1,7 +1,7 @@
 ---
 title: "Allocation and performance of builtins"
 description: "What each kind of operation allocates in Meem (measured on 0.10.0), who frees it, what is left with nobody to free it (growing with +=), and notes on performance, from measurements in the compiler repository."
-keywords: ["allocation", "memory", "performance", "view", "split", "keys", "free", "جزء", "تقسيم"]
+keywords: ["allocation", "memory", "performance", "view", "split", "keys", "free", "sub"]
 ---
 
 import AllocationNotes from '../../../../components/AllocationNotes.astro';
@@ -12,23 +12,23 @@ This page comes from the «allocation without naming an allocator» table in the
 
 | Operation | Blocks | Who frees |
 |---|---|---|
-| `x = "ا" + str(z)` | 1 | You (`free(x)` or an arena). Forbidden in a `no_default` module |
+| `x = "a" + str(z)` | 1 | You (`free(x)` or an arena). Forbidden in a `no_default` module |
 | Joining two strings passed straight to `print` or a comparison | 0 | Freed on its own |
 | `str(z)`, `concat`, `substr`, `replace`, `upper`, `math.format_float`, `read_line()`, `read_file` | 1 | You |
 | A literal list `[z, z]`, and `copy(q)` | 2 (header and data) | You |
-| A literal dictionary `{"ك": z}` | 4 | You |
+| A literal dictionary `{"k": z}` | 4 | You |
 | A list of lists `[[z], [z]]` | 6, and `free` on the outer list leaves 4 | You, deeply, by hand |
-| `split("ا,ب,ج", ",")` | 5 (the list and 3 strings) | You, and `free(the list)` does not free its strings |
+| `split("a,b,c", ",")` | 5 (the list and 3 strings) | You, and `free(the list)` does not free its strings |
 | `keys(d)` | a list and a copy of each key | You |
 | `values(d)`, `os.args()` | 2 | You |
 | Inserting a new string key into a dictionary | a copy of the key | The dictionary, on `remove` or `free` |
-| Repeated `n += "ب"` | grows by doubling | **Nobody:** the old buffer stays (a hundred appends left 4 buffers) |
-| `d["ا"] = [z]` over an earlier list | 2 | You, before the assignment (otherwise the earlier one leaks) |
+| Repeated `s += "b"` | grows by doubling | **Nobody:** the old buffer stays (a hundred appends left 4 buffers) |
+| `d["a"] = [z]` over an earlier list | 2 | You, before the assignment (otherwise the earlier one leaks) |
 | A view passed to `len`, `==`, `<`, indexing, `for`, a dictionary key, `has`, `count()`, `float()`, `contains`, `find`, `starts_with` | 0 | — |
 
 A «view» is the result of `sub`, `trim`, `path.extension`, `path.dir_name` and `path.file_name`: a string on the bytes of another string, with no copying, living as long as its original string. **In 0.9.1**, passing a view to the operations in the last row allocated a copy that was never given back, every time (one line in [tic-tac-toe](/learn/projects/tictactoe/) kept 1.1 million blocks until exit). That was removed in 0.10.0: the same measurement gives 0 blocks.
 
-**This measurement has not been redone on 0.17.1.** What changed after 0.10.0, in the words of the release notes: since 0.13.0 the compiler frees temporaries (anything without a name) wherever it is safe, and `remove` (delete) on a dictionary returns the removed value; since 0.14.0 a local allocation in a function that is neither freed nor passed out of it is compile error [E0472](/docs/errors/catalog/#E0472). `count()` and `float()` in the table became `parse(n, i64)` and `parse(n, f64)` in 0.12.0, and were not measured on a view.
+**This measurement has not been redone on 0.17.1.** What changed after 0.10.0, in the words of the release notes: since 0.13.0 the compiler frees temporaries (anything without a name) wherever it is safe, and `remove` on a dictionary returns the removed value; since 0.14.0 a local allocation in a function that is neither freed nor passed out of it is compile error [E0472](/docs/errors/catalog/#E0472). `count()` and `float()` in the table became `parse(n, i64)` and `parse(n, f64)` in 0.12.0, and were not measured on a view.
 
 **How to tell:** `--debug-mem` names the line and the number of blocks, not the operation.
 

@@ -18,23 +18,23 @@ Meem is closer to Zig than to any teaching language: an allocator is a value tha
 | `GeneralPurposeAllocator` in debugging | the detector, on by default in `meem program.m` and with `--debug` in `meem build`; `--debug-mem` adds the leak report |
 | `defer` / `errdefer` | `closure` / `err_closure` |
 | `!T`, `try`, `catch` | `!kind`, `try`, `iferr` |
-| `error{...}` | an `errors:` (errors) block, and an optional error set in the signature: `!{NotFound, PermissionDenied} str` (since 0.11.0) |
-| `?T` | `n?` (since 0.11.0), with `iferr` (else) for a fallback |
+| `error{...}` | an `errors:` block, and an optional error set in the signature: `!{NotFound, PermissionDenied} str` (since 0.11.0) |
+| `?T` | `n?` (since 0.11.0), with `iferr` for a fallback |
 | `fn max(comptime T: type, ...)` | `func max[n](a n, b n) n:`, inferred from the arguments (since 0.15.0) |
 | Debug / ReleaseFast | a direct run with the detector / `meem build` or `--release` without it. Bounds and overflow are checked in both modes, and `unchecked` inside `danger` switches that off locally |
 
-<Example file="guide/closure.me" title="خاتمه, like defer" />
+<Example file="guide/closure.me" title="closure, like defer" />
 
-<Example file="guide/err_closure.me" title="خاتمه_عند_خطأ, like errdefer" />
+<Example file="guide/err_closure.me" title="err_closure, like errdefer" />
 
 ## Where Meem departs from Zig's model (0.17.1)
 
-- **«No hidden allocation» is the rule since 0.10.0, with one exception:** growing with `n += dhyl` leaves the old buffer behind (a bounded leak of about twice the final length). In 0.9.1, operations on a «view» allocated copies that were never given back.
+- **«No hidden allocation» is the rule since 0.10.0, with one exception:** growing with `s += tail` leaves the old buffer behind (a bounded leak of about twice the final length). In 0.9.1, operations on a «view» allocated copies that were never given back.
 - **Slices and strings:** a string is `{pointer, length, owner}`, and a view is a string on the bytes of another string, living as long as it does.
 - **No `comptime`:** generics use type parameters copied for each combination, and a constraint is a trait (`trait` and `impl`, since 0.17.0), not code run at compile time.
 - **No user-written allocators**, and no `resize` or alignment.
 - **The detector works at run time, not compile time,** it does not see C memory, and `free` does not follow what is inside a container (no deep `deinit`).
-- **No full error trace:** «نشأ في» (originated in) with the line of the first `return` that returned it, and a «ثم» (then) line for each `try` it passed through in a direct run (since 0.11.0); Zig has a full error return trace in debug builds.
+- **No full error trace:** «raised in» with the line of the first `return` that returned it, and a «then» line for each `try` it passed through in a direct run (since 0.11.0); Zig has a full error return trace in debug builds.
 
 ## See also
 

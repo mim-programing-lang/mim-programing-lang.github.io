@@ -1,11 +1,11 @@
-# الوحدة `os`
+# The module `os`
 
-**مولَّدة** من تعليقات الشرح في `stdlib/os.me` (`meem --list-module os --json`). تُستورد بـ`import os`
-وتُستدعى دوالها `os.fn(...)`. الشرح الأطول وأمثلته في [../../stdlib.md](../../stdlib.md).
+**Generated** from the doc comments in `stdlib/os.me` (`meem --list-module os --json`). It is imported with `import os`
+and its functions are called as `os.fn(...)`. The longer explanation and its examples are in `stdlib.md` in the compiler repository.
 
 ## `args`
 
-**التوقيع:** `args(a allocator)` ← `list[str]`
+**Signature:** `args(a allocator)` ← `list[str]`
 
 The command-line arguments given to the program, without the program's name. An empty list when
 nothing was given.
@@ -14,7 +14,7 @@ the allocator `a` if passed, otherwise from the default.
 In a direct run they are what follows "--":  meem program.meem -- a b   and in a built file:
 ./program a b
 
-المخصص الأخير اختياري: إن تُرك فالافتراضي.
+The last allocator argument is optional: when it is left out, the default one is used.
 
 ```meem
 import os
@@ -27,7 +27,7 @@ print(len(args()))
 
 ## `env`
 
-**التوقيع:** `env(name str)` ← `str?`
+**Signature:** `env(name str)` ← `str?`
 
 The value of an environment variable, or nil when it is not defined. A variable defined with an
 empty value gives an empty string, not nil.
@@ -44,7 +44,7 @@ true
 
 ## `exit`
 
-**التوقيع:** `exit(code i64)` ← `void`
+**Signature:** `exit(code i64)` ← `void`
 
 Ends the program at once with the given exit code (0 is success). The code is between 0 and 255;
 anything else is a runtime error.
@@ -53,21 +53,21 @@ usage: exit(2)
 
 ```meem
 import os
-print("قبل الإنهاء")
+print("before exiting")
 os.exit(4)
-print("لا يُطبع")
+print("not printed")
 ```
 
 ```error
 exit code: 4
 --- stdout ---
-قبل الإنهاء
+before exiting
 --- stderr ---
 ```
 
 ## `time`
 
-**التوقيع:** `time()` ← `f64`
+**Signature:** `time()` ← `f64`
 
 The time now: the seconds since the start of 1970 (UTC) with their fraction. A wall clock: it may
 be adjusted and jump, so to measure a duration use monotonic.
@@ -83,7 +83,7 @@ true
 
 ## `monotonic`
 
-**التوقيع:** `monotonic()` ← `f64`
+**Signature:** `monotonic()` ← `f64`
 
 A steady clock in seconds for measuring durations: it never goes backwards and is not affected by
 adjusting the system clock. Its value alone means nothing; the meaning is in the difference
@@ -100,7 +100,7 @@ true
 
 ## `now`
 
-**التوقيع:** `now()` ← `DateTime`
+**Signature:** `now()` ← `DateTime`
 
 The date now in the machine's local time (the zone from the TZ environment variable, otherwise
 from the system setting). The Gregorian calendar.
@@ -116,13 +116,13 @@ true
 
 ## `format_date`
 
-**التوقيع:** `format_date(d DateTime, a allocator)` ← `str`
+**Signature:** `format_date(d DateTime, a allocator)` ← `str`
 
 The date as text in local ISO 8601 with no time zone: year-month-day then T and
 hour:minute:second, two digits for every part after the year (since 0.8.0). The text comes from
 the allocator `a` if passed, otherwise from the default.
 
-المخصص الأخير اختياري: إن تُرك فالافتراضي.
+The last allocator argument is optional: when it is left out, the default one is used.
 
 ```meem
 import os
@@ -135,7 +135,7 @@ print(os.format_date(DateTime(2026, 3, 7, 9, 5, 0)))
 
 ## `sleep`
 
-**التوقيع:** `sleep(milliseconds i64)` ← `void`
+**Signature:** `sleep(milliseconds i64)` ← `void`
 
 Waits for a duration in milliseconds and then the program carries on (since 0.8.0). 0 does not
 wait; a negative duration is a runtime error. A signal that interrupts the wait does not shorten
@@ -155,7 +155,7 @@ true
 
 ## `last_error`
 
-**التوقيع:** `last_error()` ← `error`
+**Signature:** `last_error()` ← `error`
 
 The standard error matching the last error from a C function (errno), with the system's number
 and its description (read with errno(e)), since 0.14.0:
@@ -166,7 +166,7 @@ usage: f = fopen(path, "r")  then  if f == nil: return os.last_error() with "fop
 
 ## `DateTime` (struct)
 
-`year i64`، `month i64`، `day i64`، `hour i64`، `minute i64`، `second i64`
+`year i64`, `month i64`, `day i64`, `hour i64`, `minute i64`, `second i64`
 
 The local date and time in parts: the year (2026), the month (1 to 12), the day (1 to 31), the
 hour (0 to 23), the minute (0 to 59), and the second (0 to 60, sixty for a leap second).

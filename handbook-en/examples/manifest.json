@@ -1755,7 +1755,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#1",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1766,7 +1766,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#10",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1777,18 +1777,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#11",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "س = 3، ص = 4.5\n",
+   "stdout": "x = 3, y = 4.5\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#12",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1799,7 +1799,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#13",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1810,7 +1810,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#14",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1821,18 +1821,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#15",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "نص\n",
+   "stdout": "text\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#16",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1843,18 +1843,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#17",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "اسطر: 0\n",
+   "stdout": "lines: 0\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#18",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1865,7 +1865,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#19",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1876,7 +1876,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#2",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1887,7 +1887,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#20",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1898,7 +1898,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#21",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1909,7 +1909,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#22",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1920,7 +1920,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#23",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1931,7 +1931,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#24",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1942,7 +1942,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#25",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1953,7 +1953,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#26",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1964,7 +1964,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#27",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1975,7 +1975,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#28",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -1986,18 +1986,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#29",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "ا - ب - ج\n",
+   "stdout": "a - b - c\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#3",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2008,18 +2008,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#30",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[ا, ب]\n",
+   "stdout": "[a, b]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#31",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2030,7 +2030,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#32",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2041,7 +2041,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#33",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2052,7 +2052,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#34",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2063,18 +2063,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#35",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "قبل\n",
-   "stderr": "[runtime error] line 2:1 - توقف هنا\n  panic(\"توقف هنا\")\n",
+   "stdout": "before\n",
+   "stderr": "[runtime error] line 2:1 - stop here\n  panic(\"stop here\")\n",
    "exit": 3,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#36",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2085,18 +2085,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#37",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "س = 3 [1, 2] true\n",
+   "stdout": "x = 3 [1, 2] true\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#38",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2107,7 +2107,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#39",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2118,18 +2118,18 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#4",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[ا, ب, ج]\n",
+   "stdout": "[a, b, c]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#40",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2140,29 +2140,29 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#41",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "{ب: 2} [10, 30]\n",
+   "stdout": "{b: 2} [10, 30]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#42",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "كلب وكلب\n",
+   "stdout": "dog and dog\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#43",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2173,7 +2173,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#44",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2184,7 +2184,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#45",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2195,7 +2195,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#46",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2206,40 +2206,40 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#47",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[1, 2, 3] [ا, ب]\n",
+   "stdout": "[1, 2, 3] [a, b]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#48",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "منى 25\nعلي 30\nسارة 30\n",
+   "stdout": "Mona 25\nAli 30\nSara 30\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#49",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[ا, ب, , ج]\n",
+   "stdout": "[a, b, , c]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#5",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2250,7 +2250,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#50",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2261,7 +2261,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#51",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2272,7 +2272,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#52",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2283,51 +2283,51 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#53",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "بالعالم|مرحبا\n",
+   "stdout": "world|hello\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#54",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "مرحبا|حبا\n",
+   "stdout": "hello|llo\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#55",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "لا تسريب\n",
+   "stdout": "no leak\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#56",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[نص]\n",
+   "stdout": "[text]\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#57",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2338,7 +2338,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#58",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2349,7 +2349,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#59",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2360,7 +2360,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#6",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2371,7 +2371,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#60",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2382,7 +2382,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#61",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2393,7 +2393,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#62",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2404,7 +2404,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#63",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2415,7 +2415,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#64",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2426,7 +2426,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#65",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2437,7 +2437,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#66",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2448,7 +2448,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#67",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2459,7 +2459,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#7",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2470,7 +2470,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#8",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2481,7 +2481,7 @@
   },
   {
    "path": "docs/handbook/stdlib/builtins.md#9",
-   "title": "المدمجات",
+   "title": "Builtins",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2492,7 +2492,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#1",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2503,7 +2503,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#2",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2514,7 +2514,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#3",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2525,7 +2525,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#4",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2536,7 +2536,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#5",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2547,7 +2547,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#6",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2558,7 +2558,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#7",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2569,7 +2569,7 @@
   },
   {
    "path": "docs/handbook/stdlib/collections.md#8",
-   "title": "الوحدة collections",
+   "title": "The module collections",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2580,40 +2580,40 @@
   },
   {
    "path": "docs/handbook/stdlib/fs.md#1",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "16 حرفاً\nتعذّرت القراءة: NotFound: غائب.txt (system number 2: no file or directory by this name)\n",
+   "stdout": "23 characters\ncould not read: NotFound: missing.txt (system number 2: no file or directory by this name)\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#2",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "بديل\nتعذّرت الكتابة: NotFound: لا_مجلد/ناتج.txt (system number 2: no file or directory by this name)\n",
+   "stdout": "replacement\ncould not write: NotFound: no_folder/out.txt (system number 2: no file or directory by this name)\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#3",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "حدث اول\nحدث ثان\n\n",
+   "stdout": "first event\nsecond event\n\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#4",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2624,7 +2624,7 @@
   },
   {
    "path": "docs/handbook/stdlib/fs.md#5",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2635,51 +2635,51 @@
   },
   {
    "path": "docs/handbook/stdlib/fs.md#6",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "- خبز\n- حليب\n- تمر\n",
+   "stdout": "- bread\n- milk\n- dates\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#7",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "[ا.png, ب.png]\nليس مجلداً: NotADirectory: صور/ا.png (system number 20: not a directory)\n",
+   "stdout": "[a.png, b.png]\nnot a folder: NotADirectory: images/a.png (system number 20: not a directory)\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#8",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "مرة ثانية: AlreadyExists: ناتج (system number 17: it already exists)\nبلا الأب: NotFound: لا/فرعي (system number 2: no file or directory by this name)\n",
+   "stdout": "a second time: AlreadyExists: output (system number 17: it already exists)\nwithout the parent: NotFound: no/sub (system number 2: no file or directory by this name)\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/fs.md#9",
-   "title": "الوحدة fs",
+   "title": "The module fs",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "false\nمرة ثانية: NotFound: مؤقت.txt (system number 2: no file or directory by this name)\n",
+   "stdout": "false\na second time: NotFound: temp.txt (system number 2: no file or directory by this name)\n",
    "stderr": "",
    "exit": 0,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/math.md#1",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2690,7 +2690,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#10",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2701,7 +2701,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#11",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2712,7 +2712,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#12",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2723,7 +2723,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#13",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2734,7 +2734,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#14",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2745,7 +2745,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#15",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2756,7 +2756,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#16",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2767,7 +2767,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#17",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2778,7 +2778,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#18",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2789,7 +2789,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#19",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2800,7 +2800,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#2",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2811,7 +2811,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#20",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2822,7 +2822,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#21",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2833,7 +2833,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#22",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2844,7 +2844,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#23",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2855,7 +2855,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#24",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2866,7 +2866,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#25",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2877,7 +2877,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#26",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2888,7 +2888,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#27",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2899,7 +2899,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#28",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2910,7 +2910,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#29",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2921,7 +2921,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#3",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2932,7 +2932,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#30",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2943,7 +2943,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#31",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2954,7 +2954,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#32",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2965,7 +2965,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#33",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2976,7 +2976,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#34",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2987,7 +2987,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#35",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -2998,7 +2998,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#36",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3009,7 +3009,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#37",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3020,7 +3020,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#38",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3031,7 +3031,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#39",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3042,7 +3042,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#4",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3053,7 +3053,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#40",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3064,7 +3064,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#41",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3075,7 +3075,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#42",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3086,7 +3086,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#43",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3097,7 +3097,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#44",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3108,7 +3108,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#45",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3119,7 +3119,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#46",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3130,7 +3130,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#47",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3141,7 +3141,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#48",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3152,7 +3152,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#49",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3163,7 +3163,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#5",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3174,7 +3174,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#50",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3185,7 +3185,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#51",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3196,7 +3196,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#6",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3207,7 +3207,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#7",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3218,7 +3218,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#8",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3229,7 +3229,7 @@
   },
   {
    "path": "docs/handbook/stdlib/math.md#9",
-   "title": "الوحدة math",
+   "title": "The module math",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3240,7 +3240,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#1",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3251,7 +3251,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#2",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3262,18 +3262,18 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#3",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
-   "stdout": "قبل الإنهاء\n",
+   "stdout": "before exiting\n",
    "stderr": "",
    "exit": 4,
    "version": "0.18.1"
   },
   {
    "path": "docs/handbook/stdlib/os.md#4",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3284,7 +3284,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#5",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3295,7 +3295,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#6",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3306,7 +3306,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#7",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3317,7 +3317,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#8",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3328,7 +3328,7 @@
   },
   {
    "path": "docs/handbook/stdlib/os.md#9",
-   "title": "الوحدة os",
+   "title": "The module os",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3339,7 +3339,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#1",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3350,7 +3350,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#10",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3361,7 +3361,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#11",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3372,7 +3372,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#12",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3383,7 +3383,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#2",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3394,7 +3394,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#3",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3405,7 +3405,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#4",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3416,7 +3416,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#5",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3427,7 +3427,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#6",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3438,7 +3438,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#7",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3449,7 +3449,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#8",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3460,7 +3460,7 @@
   },
   {
    "path": "docs/handbook/stdlib/path.md#9",
-   "title": "الوحدة path",
+   "title": "The module path",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3471,7 +3471,7 @@
   },
   {
    "path": "docs/handbook/stdlib/random.md#1",
-   "title": "الوحدة random",
+   "title": "The module random",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3482,7 +3482,7 @@
   },
   {
    "path": "docs/handbook/stdlib/random.md#2",
-   "title": "الوحدة random",
+   "title": "The module random",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3493,7 +3493,7 @@
   },
   {
    "path": "docs/handbook/stdlib/random.md#3",
-   "title": "الوحدة random",
+   "title": "The module random",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3504,7 +3504,7 @@
   },
   {
    "path": "docs/handbook/stdlib/README.md#1",
-   "title": "المكتبة القياسية",
+   "title": "The standard library",
    "topic": "stdlib",
    "tags": [],
    "flags": [],
@@ -3515,7 +3515,7 @@
   },
   {
    "path": "docs/handbook/stdlib/README.md#2",
-   "title": "المكتبة القياسية",
+   "title": "The standard library",
    "topic": "stdlib",
    "tags": [],
    "flags": [],

@@ -11,7 +11,7 @@ import { betaLabelEn } from '../../../site.config.mjs';
 <Downloads />
 
 :::note[0.17.3 is a beta release]
-Meem 0.17.3 is the beta before 1.0, and Meem editor 0.5.0 includes the same 0.17.3 compiler. Between it and 0.10.0 there are changes that **break** 0.10 programs: sized numbers (`عدد64` instead of `عدد`), the optional type, and the warning policy. What changed is in [the changelog](/docs/changelog/) and the [migration](/docs/migration/to-0-17/) pages. What we ask you to test, and how to report a bug: [{betaLabelEn}](/beta/).
+Meem 0.17.3 is the beta before 1.0, and Meem editor 0.5.0 includes the same 0.17.3 compiler. Between it and 0.10.0 there are changes that **break** 0.10 programs: sized numbers (`i64` instead of `count`), the optional type, and the warning policy. What changed is in [the changelog](/docs/changelog/) and the [migration](/docs/migration/to-0-17/) pages. What we ask you to test, and how to report a bug: [{betaLabelEn}](/beta/).
 :::
 
 ## Requirements
@@ -45,7 +45,7 @@ For Ubuntu and Debian:
 sudo apt install ./meem-editor_0.5.0_amd64.deb
 ```
 
-Then open «محرر ميم» (Meem editor) from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor ملف.م`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
+Then open «محرر ميم» (Meem editor) from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor file.m`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
 
 ### Meem editor (AppImage)
 
@@ -60,7 +60,7 @@ If the message «Cannot mount AppImage» appears, install `libfuse2`, or run it 
 
 ## Known issues
 
-- **The AppImage does not register the `.م` file type with the system:** no icon for these files, and no association with the editor. That comes with the deb package only.
+- **The AppImage does not register the `.me` file type with the system:** no icon for these files, and no association with the editor. That comes with the deb package only.
 - **The detector makes a direct run slower** (0% to 32% on the benchmark programs) and heavier on memory. For measurements, run with `--release`, or with the «تشغيل سريع (--release)» (fast run) button in the editor.
 
 ## Licence

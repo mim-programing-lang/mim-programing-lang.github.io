@@ -17,34 +17,34 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 ## Goal
 
-To define an enum for a known set of fixed values (seasons, directions, the states of a game), and to handle all its values with `حالات` (match).
+To define an enum for a known set of fixed values (seasons, directions, the states of a game), and to handle all its values with `match` (match).
 
 ## Explanation
 
-- `تعداد الاسم:` (enum) at the top level, then one member per line. The name is a new type, and a member is written `الاسم.العضو`.
-- A member's number is its position from 0, and `عدد64(العضو)` gives it.
-- `لكل ف في فصل:` goes through the members in order.
-- `حالات` on an enum must name every member, or add `حاله _:` for the rest. Forgetting a member is a compile error, so no case slips past you.
+- `enum name:` (enum) at the top level, then one member per line. The name is a new type, and a member is written `name.aladw`.
+- A member's number is its position from 0, and `i64(aladw)` gives it.
+- `for f in season:` goes through the members in order.
+- `match` on an enum must name every member, or add `case _:` for the rest. Forgetting a member is a compile error, so no case slips past you.
 
-<Example file="lessons/14_تعداد.م" title="The four seasons" />
+<Example file="lessons/enums_seasons.me" title="The four seasons" />
 
-**Enums with a payload** (since 0.15.0): a member has fields in parentheses, so each member carries its own data, and `حاله شكل.دائرة(نق):` in `حالات` unpacks them by name. Details in [enums](/docs/language/enums/):
+**Enums with a payload** (since 0.15.0): a member has fields in parentheses, so each member carries its own data, and `case shape.circle(nq):` in `match` unpacks them by name. Details in [enums](/docs/language/enums/):
 
-<HBExample id="language/12-enums.md#5" section="التعداد" />
+<HBExample id="language/12-enums.md#5" section="Enums" />
 
 ## Exercise
 
-A traffic light: an enum `اشارة` (أحمر red, أصفر yellow, أخضر green), and a function `التالية` that gives the next light (red ← green ← yellow ← red). Print five steps starting from red.
+A traffic light: an enum `ashara` (أحمر red, أصفر yellow, أخضر green), and a function `next` that gives the next light (red ← green ← yellow ← red). Print five steps starting from red.
 
-<Solution file="lessons/14_حل.م" title="Solution" />
+<Solution file="lessons/enums_solution.me" title="Solution" />
 
 ## Common mistakes
 
-A `حالات` that does not name every member:
+A `match` that does not name every member:
 
-<Example file="lessons/14_ناقصة.م" title="Causes the error" />
+<Example file="lessons/enums_missing_case.me" title="Causes the error" />
 
-The fix: add `حاله اتجاه.جنوب:`, or add `حاله _:` for the rest.
+The fix: add `case dir.jnwb:`, or add `case _:` for the rest.
 
 ## See also
 

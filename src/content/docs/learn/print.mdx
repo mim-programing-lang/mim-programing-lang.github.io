@@ -16,14 +16,14 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 ## Goal
 
-To print text and numbers, and to know that `اطبع` (print) accepts more than one value.
+To print text and numbers, and to know that `print` (print) accepts more than one value.
 
 ## Explanation
 
-- A **program** is a text file with the extension `.م` that holds instructions. The **compiler** `meem` reads it and runs it ([glossary](/docs/glossary/)).
-- `اطبع(...)` writes what is between the parentheses to the screen, then moves to a new line.
+- A **program** is a text file with the extension `.me` that holds instructions. The **compiler** `meem` reads it and runs it ([glossary](/docs/glossary/)).
+- `print(...)` writes what is between the parentheses to the screen, then moves to a new line.
 - A **string** is text between double quotes: `"مرحبا"`.
-- `اطبع` accepts several values separated by commas, and prints them next to each other with no space. If you want a space between the values, write it yourself inside the string.
+- `print` accepts several values separated by commas, and prints them next to each other with no space. If you want a space between the values, write it yourself inside the string.
 
 ## Example
 
@@ -33,20 +33,20 @@ To print text and numbers, and to know that `اطبع` (print) accepts more than
 
 Two common mistakes: a string without quotes, and `+` between a string and a number. The `+` sign joins a string to a string only; a string with a number is an error the compiler catches before the program runs:
 
-<HBExample id="errors/common.md#1" label="Causes the error" section="نص مع عدد بـ`+`" />
+<HBExample id="errors/common.md#1" label="Causes the error" section="A string with a number in `+`" />
 
-The fix: convert the number to a string, or separate the values with commas inside `اطبع`:
+The fix: convert the number to a string, or separate the values with commas inside `print`:
 
-<HBExample id="errors/common.md#2" label="Fixes it" section="نص مع عدد بـ`+`" />
+<HBExample id="errors/common.md#2" label="Fixes it" section="A string with a number in `+`" />
 
 ## Exercise
 
-Print your name and your age on one line using several values in `اطبع`, then your age in five years.
+Print your name and your age on one line using several values in `print`, then your age in five years.
 
-<Solution file="lessons/01_حل.م" title="Solution" />
+<Solution file="lessons/print_solution.me" title="Solution" />
 
 ## See also
 
-[Expressions](/docs/language/expressions/) · [The builtin `اطبع`](/docs/stdlib/builtins/) · [Common errors](/docs/errors/common/)
+[Expressions](/docs/language/expressions/) · [The builtin `print`](/docs/stdlib/builtins/) · [Common errors](/docs/errors/common/)
 
 <NextLesson />

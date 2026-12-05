@@ -43,12 +43,12 @@ const printedIds = [...new Set([...`${ex.stderr}${ex.stdout}`.matchAll(/\[[^\]\n
     {ex.stdin && (
       <div class="meem-stdin">
         <span class="meem-label">{en ? 'Input' : 'الإدخال'}</span>
-        <pre dir="rtl">{lines(ex.stdin).map((l) => <span class="line">{l || '​'}</span>)}</pre>
+        <pre dir="ltr">{lines(ex.stdin).map((l) => <span class="line">{l || '​'}</span>)}</pre>
       </div>
     )}
     <output>
-      {ex.stdout && <pre dir="rtl" class="meem-stdout">{lines(ex.stdout).map((l) => <span class="line">{l || '​'}</span>)}</pre>}
-      {ex.stderr && <pre dir="rtl" class="meem-stderr">{lines(ex.stderr).map((l) => <span class="line">{l || '​'}</span>)}</pre>}
+      {ex.stdout && <pre dir="ltr" class="meem-stdout">{lines(ex.stdout).map((l) => <span class="line">{l || '​'}</span>)}</pre>}
+      {ex.stderr && <pre dir="ltr" class="meem-stderr">{lines(ex.stderr).map((l) => <span class="line">{l || '​'}</span>)}</pre>}
       {!ex.stdout && !ex.stderr && <p class="meem-empty">{en ? 'No output.' : 'لا مخرجات.'}</p>}
     </output>
     {ex.exit !== 0 && <p class="meem-exit">{en ? 'Exit code:' : 'رمز الخروج:'} <bdi>{ex.exit}</bdi></p>}

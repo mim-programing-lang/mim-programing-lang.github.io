@@ -21,34 +21,34 @@ To write a function or a struct once so that it works with many types, and to re
 
 ## Explanation
 
-- A **type parameter** is a name in square brackets after the function's name: `داله اول_او[ن](عناصر قائمة[ن], بديل ن) ن:` (first or a fallback). `ن` stands for some type (since 0.15.0).
+- A **type parameter** is a name in square brackets after the function's name: `func first_aw[n](items list[n], fallback n) n:` (first or a fallback). `n` stands for some type (since 0.15.0).
 - You do not write the type at the call: the compiler **infers** it from the arguments, and copies the function for each type it is called with, so there is no run-time cost.
 
-<Example file="lessons/معمم_اول.م" title="One function for every type" />
+<Example file="lessons/generics_first_or.me" title="One function for every type" />
 
-- A **generic struct** (since 0.16.0): `هيكل زوج[ا, ب]:` (pair) with fields of types `ا` and `ب`. Construction infers them from the values, or you write them explicitly: `زوج[نص, كسر64](...)`.
+- A **generic struct** (since 0.16.0): `struct pair[a, b]:` (pair) with fields of types `a` and `b`. Construction infers them from the values, or you write them explicitly: `pair[str, f64](...)`.
 
-<Example file="lessons/معمم_زوج.م" title="A pair of any two types" />
+<Example file="lessons/generics_pair.me" title="A pair of any two types" />
 
-- A **trait** (since 0.17.0) is an ability a type implements, such as `قابل_للمساواة` (equatable, `==`), `قابل_للمقارنة` (comparable, `<` and `>`) and `قابل_للتجزئة` (hashable, a dictionary key). Numbers and strings implement them.
-- The **constraint** `[ن يحقق قابل_للمقارنة]` says that the function accepts only types that implement the trait.
-- Your struct implements it by declaring it in its definition: `هيكل نسخة يحقق قابل_للمقارنة:`. If you do not write its functions, the compiler derives them field by field, in field order.
+- A **trait** (since 0.17.0) is an ability a type implements, such as `Equatable` (equatable, `==`), `Comparable` (comparable, `<` and `>`) and `Hashable` (hashable, a dictionary key). Numbers and strings implement them.
+- The **constraint** `[n impl Comparable]` says that the function accepts only types that implement the trait.
+- Your struct implements it by declaring it in its definition: `struct copy impl Comparable:`. If you do not write its functions, the compiler derives them field by field, in field order.
 
-<Example file="lessons/معمم_سمة.م" title="The constraint and a derived trait" />
+<Example file="lessons/generics_trait.me" title="The constraint and a derived trait" />
 
 ## Exercise
 
-Write a generic function `عد_مرات` (count occurrences) that counts how many times a value appears in a list, for any type that implements `قابل_للمساواة`, and try it on numbers, strings and booleans.
+Write a generic function `ad_times` (count occurrences) that counts how many times a value appears in a list, for any type that implements `Equatable`, and try it on numbers, strings and booleans.
 
-<Solution file="lessons/معمم_حل.م" title="Solution" />
+<Solution file="lessons/generics_solution.me" title="Solution" />
 
 ## Common mistakes
 
 Passing a type that does not implement the trait the constraint asks for ([E0521](/docs/errors/catalog/#E0521)):
 
-<Example file="lessons/معمم_خطأ.م" title="Causes the error" />
+<Example file="lessons/generics_mistake.me" title="Causes the error" />
 
-The fix, as the hint says: `هيكل نقطة يحقق قابل_للمقارنة:`.
+The fix, as the hint says: `struct point impl Comparable:`.
 
 ## See also
 

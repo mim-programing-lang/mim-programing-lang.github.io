@@ -17,8 +17,8 @@ const forms = (data as { deprecated: Form[] } | null)?.deprecated ?? null;
           <h2 id={f.id}><code dir="ltr">{f.id}</code></h2>
           <dl>
             <dt>الوصف</dt><dd>{f.title}</dd>
-            <dt>القديمة</dt><dd><pre dir="rtl">{f.old}</pre></dd>
-            <dt>الحالية</dt><dd><pre dir="rtl">{f.new}</pre></dd>
+            <dt>القديمة</dt><dd><pre dir="ltr">{f.old}</pre></dd>
+            <dt>الحالية</dt><dd><pre dir="ltr">{f.new}</pre></dd>
             <dt>يصلحها <code dir="ltr">--fix</code></dt><dd>{f.fix ? 'نعم' : 'لا'}</dd>
           </dl>
         </section>

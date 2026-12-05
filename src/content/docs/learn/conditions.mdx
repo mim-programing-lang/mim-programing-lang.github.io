@@ -16,13 +16,13 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 ## Goal
 
-To choose between two paths with `اذا` (if) and `غير ذلك` (else).
+To choose between two paths with `if` (if) and `else` (else).
 
 ## Explanation
 
-- A **condition** is a question whose answer is `صواب` (true) or `خطاء` (false).
-- An `اذا` line ends with a colon `:`. The lines indented under it form the **block**, which runs if the condition holds. Each indentation level is 4 spaces.
-- `غير ذلك اذا` (else if) is an alternative condition, and `غير ذلك` covers everything left.
+- A **condition** is a question whose answer is `true` (true) or `false` (false).
+- An `if` line ends with a colon `:`. The lines indented under it form the **block**, which runs if the condition holds. Each indentation level is 4 spaces.
+- `elif` (else if) is an alternative condition, and `else` covers everything left.
 
 ## Example
 
@@ -32,21 +32,21 @@ To choose between two paths with `اذا` (if) and `غير ذلك` (else).
 
 Forgetting the `:`:
 
-<HBExample id="errors/common.md#3" label="Causes the error" section="نسيان `:` بعد الشرط" />
+<HBExample id="errors/common.md#3" label="Causes the error" section="Forgetting `:` after the condition" />
 
-<HBExample id="errors/common.md#4" label="Fixes it" section="نسيان `:` بعد الشرط" />
+<HBExample id="errors/common.md#4" label="Fixes it" section="Forgetting `:` after the condition" />
 
 Or uneven indentation:
 
-<HBExample id="errors/common.md#5" label="Causes the error" section="مسافة بادئة لا تطابق" />
+<HBExample id="errors/common.md#5" label="Causes the error" section="Indentation that does not match" />
 
-<HBExample id="errors/common.md#6" label="Fixes it" section="مسافة بادئة لا تطابق" />
+<HBExample id="errors/common.md#6" label="Fixes it" section="Indentation that does not match" />
 
 ## Exercise
 
 Turn a grade (85) into a rating: 90 or more is «ممتاز» (excellent), 75 or more «جيد جداً» (very good), 50 or more «ناجح» (pass), and anything below «راسب» (fail).
 
-<Solution file="lessons/04_حل.م" title="Solution" />
+<Solution file="lessons/conditions_solution.me" title="Solution" />
 
 ## See also
 

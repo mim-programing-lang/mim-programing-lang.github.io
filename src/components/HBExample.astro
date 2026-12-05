@@ -38,8 +38,8 @@ const tryable = pageSlug(Astro).startsWith('learn/') && (pg.examples as { id: st
       <span class="meem-output-meta"><bdi dir="ltr">{command}</bdi> · <bdi dir="ltr">{ex.version}</bdi></span>
     </figcaption>
     <output>
-      {ex.stdout && <pre dir="rtl" class="meem-stdout" data-stream="stdout">{lines(ex.stdout).map((l: string) => <span class="line">{l || '​'}</span>)}</pre>}
-      {ex.stderr && <pre dir="rtl" class="meem-stderr" data-stream="stderr">{lines(ex.stderr).map((l: string) => <span class="line">{l || '​'}</span>)}</pre>}
+      {ex.stdout && <pre dir="ltr" class="meem-stdout" data-stream="stdout">{lines(ex.stdout).map((l: string) => <span class="line">{l || '​'}</span>)}</pre>}
+      {ex.stderr && <pre dir="ltr" class="meem-stderr" data-stream="stderr">{lines(ex.stderr).map((l: string) => <span class="line">{l || '​'}</span>)}</pre>}
       {!ex.stdout && !ex.stderr && <p class="meem-empty">{en ? 'No output.' : 'لا مخرجات.'}</p>}
     </output>
     {ex.exit !== 0 && <p class="meem-exit" data-exit={ex.exit}>{en ? 'Exit code:' : 'رمز الخروج:'} <bdi>{ex.exit}</bdi></p>}

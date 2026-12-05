@@ -22,41 +22,41 @@ To know three rules for memory in Meem, and to read the detector's message when 
 
 Meem has no garbage collector: the memory your program takes, you give back, or it all returns when the program exits. Three rules are enough for now:
 
-1. **Allocate:** what you build takes a place in memory: a list `[...]`, a dictionary `{...}`, and a string you build with `+` or `نص(...)`. A string written between quotes as it is is not allocated.
-2. **Free:** when you are done with something you built, give it back with `حرر(الاسم)` (free), **once**, and **do not use it afterwards**.
-3. **خاتمه:** you write `خاتمه حرر(الاسم)` (defer free) next to the allocating line, and the thing is freed on its own when the block exits (the end of the program, or the end of each round of a loop). That way you do not forget it.
+1. **Allocate:** what you build takes a place in memory: a list `[...]`, a dictionary `{...}`, and a string you build with `+` or `str(...)`. A string written between quotes as it is is not allocated.
+2. **Free:** when you are done with something you built, give it back with `free(name)` (free), **once**, and **do not use it afterwards**.
+3. **خاتمه:** you write `closure free(name)` (defer free) next to the allocating line, and the thing is freed on its own when the block exits (the end of the program, or the end of each round of a loop). That way you do not forget it.
 
-<Example file="lessons/10ب_قواعد.م" title="The three rules" />
+<Example file="lessons/memory_basics_rules.me" title="The three rules" />
 
 The example was run with the `--debug-mem` option, which prints at the end of the program everything that was allocated and not freed. It printed nothing, so everything allocated came back.
 
 ## How the detector tells you
 
-`meem برنامج.م` runs your program with the **memory detector**: it watches what you allocate and what you free. If you break the second rule, it stops the program with a message that names the line.
+`meem program.m` runs your program with the **memory detector**: it watches what you allocate and what you free. If you break the second rule, it stops the program with a message that names the line.
 
 Using a list after freeing it:
 
-<Example file="lessons/10ب_بعد_حرر.م" title="Use after free" />
+<Example file="lessons/memory_basics_after_free.me" title="Use after free" />
 
-`سطر 3:10` means line 3, character 10. `E0428` is the error's ID, explained in the [error catalog](/docs/errors/catalog/#E0428).
+`line 3:10` means line 3, character 10. `E0428` is the error's ID, explained in the [error catalog](/docs/errors/catalog/#E0428).
 
 If you reach the same list through another name, the detector also says where it was created and where it was freed:
 
-<Example file="lessons/10ب_اسم_آخر.م" title="The other name sees the freed list" />
+<Example file="lessons/memory_basics_other_name.me" title="The other name sees the freed list" />
 
-`نسخة = درجات` does not copy the list: the two names are for one list, so when it was freed on line 3, nothing was left for `نسخة`. ([E0429](/docs/errors/catalog/#E0429))
+`copy = grades` does not copy the list: the two names are for one list, so when it was freed on line 3, nothing was left for `copy`. ([E0429](/docs/errors/catalog/#E0429))
 
 If you forget to free at the top level of the file, there is no error: everything returns on exit. But `--debug-mem` tells you what was left and its line:
 
-<Example file="lessons/10ب_نسيان.م" title="Forgetting to free" />
+<Example file="lessons/memory_basics_forgot.me" title="Forgetting to free" />
 
 Line 1 allocated the list (two blocks: its header and its data), and line 2 allocated the string.
 
-**Inside a function**, though, forgetting is a compile error (since 0.14.0): a string or list you build in a local variable, and neither free nor return nor pass out of the function, is lost on every call, so the compiler rejects it with error [E0472](/docs/errors/catalog/#E0472), and its hint says what to write: `خاتمه حرر(ن)` after the allocation, or `ارجع ن` (return) if the caller should own it.
+**Inside a function**, though, forgetting is a compile error (since 0.14.0): a string or list you build in a local variable, and neither free nor return nor pass out of the function, is lost on every call, so the compiler rejects it with error [E0472](/docs/errors/catalog/#E0472), and its hint says what to write: `closure free(n)` after the allocation, or `return n` (return) if the caller should own it.
 
 <aside class="lesson-note">
 
-**Note:** the detector works when you run the program with `meem برنامج.م`. A file you build with `meem build` (lesson [building a standalone executable](/learn/build/)) has no detector so that it is faster, and in it, use after free through another name is **undefined behaviour**: it may print something you do not expect, or crash the program. Try your program with a direct run first.
+**Note:** the detector works when you run the program with `meem program.m`. A file you build with `meem build` (lesson [building a standalone executable](/learn/build/)) has no detector so that it is faster, and in it, use after free through another name is **undefined behaviour**: it may print something you do not expect, or crash the program. Try your program with a direct run first.
 
 </aside>
 
@@ -64,14 +64,14 @@ Line 1 allocated the list (two blocks: its header and its data), and line 2 allo
 
 Fix the program «forgetting to free» above so that `--debug-mem` prints nothing, using the third rule.
 
-<Solution file="lessons/10ب_حل.م" title="Solution" />
+<Solution file="lessons/memory_basics_solution.me" title="Solution" />
 
 ## Common mistakes
 
-- Using something after `حرر`: runtime error [E0428](/docs/errors/catalog/#E0428) through the same name, and [E0429](/docs/errors/catalog/#E0429) through another name. Move `حرر` after the last use, or use `خاتمه حرر`.
+- Using something after `free`: runtime error [E0428](/docs/errors/catalog/#E0428) through the same name, and [E0429](/docs/errors/catalog/#E0429) through another name. Move `free` after the last use, or use `closure free`.
 - Freeing the same thing twice: through the same name, [E0347](/docs/errors/catalog/#E0347) «تحرير حاوية قيمتها لاشيء» (freeing a container whose value is nothing), and through two names a «تحرير مزدوج» (double free) ([E0350](/docs/errors/catalog/#E0350) for a list or dictionary, and [E0431](/docs/errors/catalog/#E0431) for a string).
-- Building a string or a container in a local variable inside a function and then forgetting it: compile error [E0472](/docs/errors/catalog/#E0472). Write `خاتمه حرر(الاسم)` next to the allocation, or return it.
-- Thinking that `ب = ا` copies the list: for an independent copy use `نسخ(ا)` (copy), and free each of them.
+- Building a string or a container in a local variable inside a function and then forgetting it: compile error [E0472](/docs/errors/catalog/#E0472). Write `closure free(name)` next to the allocation, or return it.
+- Thinking that `b = a` copies the list: for an independent copy use `copy(a)` (copy), and free each of them.
 
 ## See also
 

@@ -16,15 +16,15 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 ## Goal
 
-To repeat with `لكل` (for), `مدى` (range) and `طالما` (while), and to stop a loop with `توقف` (break).
+To repeat with `for` (for), `range` (range) and `while` (while), and to stop a loop with `stop` (break).
 
 ## Explanation
 
 - A **loop** repeats a block of lines.
-- `لكل ع في مدى(1, 11):` goes through the numbers from 1 up to, but not including, 11.
-- `طالما شرط:` repeats as long as the condition is true.
-- `توقف` (break) leaves the loop, and `تجاوز` (continue) moves to the next round.
-- `مج += ع` is short for `مج = مج + ع`.
+- `for z in range(1, 11):` goes through the numbers from 1 up to, but not including, 11.
+- `while shrt:` repeats as long as the condition is true.
+- `stop` (break) leaves the loop, and `skip` (continue) moves to the next round.
+- `mj += z` is short for `mj = mj + z`.
 
 ## Example
 
@@ -32,16 +32,16 @@ To repeat with `لكل` (for), `مدى` (range) and `طالما` (while), and to
 
 ## Common mistakes
 
-`مدى(1, 10)` does not include 10: its last number is 9.
+`range(1, 10)` does not include 10: its last number is 9.
 
 ## Exercise
 
 Print the sum of the even numbers from 1 to 20, then the 3 times table from 1 to 5.
 
-<Solution file="lessons/05_حل.م" title="Solution" />
+<Solution file="lessons/loops_solution.me" title="Solution" />
 
 ## See also
 
-[Statements](/docs/language/statements/) · [The builtin `مدى`](/docs/stdlib/builtins/)
+[Statements](/docs/language/statements/) · [The builtin `range`](/docs/stdlib/builtins/)
 
 <NextLesson />

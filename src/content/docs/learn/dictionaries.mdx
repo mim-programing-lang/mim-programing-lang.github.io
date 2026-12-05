@@ -20,9 +20,9 @@ To map a key to a value, and to go through the keys in the order they were inser
 
 ## Explanation
 
-- A **dictionary** maps each **key** to a value: `{"سارة": 30}`. You reach the value through its key: `اعمار["سارة"]`.
+- A **dictionary** maps each **key** to a value: `{"سارة": 30}`. You reach the value through its key: `ages["سارة"]`.
 - Assigning a value to a new key adds it to the dictionary.
-- `لكل اسم في اعمار:` goes through the keys in insertion order. `مفاتيح(ق)` (keys) returns them as a list in the same order.
+- `for name in ages:` goes through the keys in insertion order. `keys(q)` (keys) returns them as a list in the same order.
 
 ## Example
 
@@ -30,20 +30,20 @@ To map a key to a value, and to go through the keys in the order they were inser
 
 ## Common mistakes
 
-Reading a key that does not exist is a runtime error. Check it with `يحوي` (contains) first:
+Reading a key that does not exist is a runtime error. Check it with `contains` (contains) first:
 
-<HBExample id="errors/common.md#15" label="Causes the error" section="مفتاح غائب من القاموس" />
+<HBExample id="errors/common.md#15" label="Causes the error" section="A key missing from the map" />
 
-<HBExample id="errors/common.md#16" label="Fixes it" section="مفتاح غائب من القاموس" />
+<HBExample id="errors/common.md#16" label="Fixes it" section="A key missing from the map" />
 
 ## Exercise
 
 Count how often each letter appears in «مرحبا بالعالم», ignoring the space, and print the count for each letter in the order it first appears.
 
-<Solution file="lessons/07_حل.م" title="Solution" />
+<Solution file="lessons/maps_solution.me" title="Solution" />
 
 ## See also
 
-[Types](/docs/language/types/) · [Builtins: `مفاتيح` and `يحوي`](/docs/stdlib/builtins/)
+[Types](/docs/language/types/) · [Builtins: `keys` and `contains`](/docs/stdlib/builtins/)
 
 <NextLesson />

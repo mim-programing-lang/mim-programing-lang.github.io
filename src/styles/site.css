@@ -1,10 +1,11 @@
-/* كود ميم: السطر من اليمين، وكل قطعة معزولة عن جاراتها (انظر src/lib/ec-bidi.mjs). */
+/* Meem code: left to right since the language became English (0.18). Each token is isolated from its neighbours, so a
+   string holding right-to-left text (Arabic, Hebrew...) does not reorder the code around it (see src/lib/ec-bidi.mjs). */
 .expressive-code pre[data-language='meem'],
 .expressive-code pre[data-language='meem'] .ec-line {
-  direction: rtl;
+  direction: ltr;
 }
 .expressive-code pre[data-language='meem'] .ec-line .code {
-  text-align: right;
+  text-align: left;
 }
 .expressive-code pre[data-language='meem'] .ec-line .code span {
   unicode-bidi: isolate;
@@ -12,7 +13,7 @@
 .expressive-code pre[data-language='meem'] .ec-line .code span.meem-ltr {
   direction: ltr;
 }
-/* بقية الكتل (أوامر الطرفية، JSON) يسارية، وقطعها معزولة كذلك: اسم ملف عربي في أمر لا يقلب ترتيب ما حوله. */
+/* The other blocks (terminal commands, JSON) are left to right, and their tokens are isolated too. */
 .expressive-code pre:not([data-language='meem']) .ec-line .code span {
   unicode-bidi: isolate;
   direction: ltr;
@@ -24,7 +25,7 @@
   text-align: left;
 }
 
-/* الكود داخل النص: اتجاهه من أول حرف فيه، ومعزول عما حوله. */
+/* Inline code: isolated from the text around it. */
 .sl-markdown-content :not(pre) > code,
 .meem-inline-code {
   unicode-bidi: plaintext;

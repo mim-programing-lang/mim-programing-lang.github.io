@@ -21,9 +21,9 @@ To add to a list, sort it, and search it.
 ## Explanation
 
 - A **list** holds elements of one type between square brackets, and grows as you add to it: `[70, 95, 82]`.
-- `اضف(ق, قيمة)` (add) appends the value at the end. `رتب(ق)` (sort) sorts it ascending in place. `طول(ق)` (length) is the number of its elements.
-- `بحث(ق, قيمة)` (search) returns the **index** of the first element equal to the value, or `لاشيء` (nothing) if it is not found (its type is `عدد64؟`), so write `بحث(ق, قيمة) والا -1` if you always want a number. The index is the element's position number, starting from 0.
-- A list is a **reference**: after `ب = ق`, `ب` and `ق` are two names for the same list, and nothing is copied.
+- `append(q, value)` (add) appends the value at the end. `sort(q)` (sort) sorts it ascending in place. `len(q)` (length) is the number of its elements.
+- `find(q, value)` (search) returns the **index** of the first element equal to the value, or `nil` (nothing) if it is not found (its type is `i64?`), so write `find(q, value) iferr -1` if you always want a number. The index is the element's position number, starting from 0.
+- A list is a **reference**: after `b = q`, `b` and `q` are two names for the same list, and nothing is copied.
 
 ## Example
 
@@ -33,17 +33,17 @@ To add to a list, sort it, and search it.
 
 An index outside the list:
 
-<HBExample id="errors/common.md#13" label="Causes the error" section="فهرس خارج القائمة" />
+<HBExample id="errors/common.md#13" label="Causes the error" section="An index outside the list" />
 
-<HBExample id="errors/common.md#14" label="Fixes it" section="فهرس خارج القائمة" />
+<HBExample id="errors/common.md#14" label="Fixes it" section="An index outside the list" />
 
-Another mistake is thinking that `ب = ق` copies the list: it does not, because a list is a reference.
+Another mistake is thinking that `b = q` copies the list: it does not, because a list is a reference.
 
 ## Exercise
 
-In the list `[70, 95, 82, 64, 95]`, find the highest grade with a loop (without `رتب`), then its first position with `بحث`.
+In the list `[70, 95, 82, 64, 95]`, find the highest grade with a loop (without `sort`), then its first position with `find`.
 
-<Solution file="lessons/06_حل.م" title="Solution" />
+<Solution file="lessons/lists_solution.me" title="Solution" />
 
 ## See also
 

@@ -5,18 +5,18 @@
 export const SITE_URL = process.env.SITE_URL || 'https://meemlang.org';
 
 export const site = {
-  name: 'ميم',
+  name: 'Meem',
   command: 'meem',
-  // التعريف في الرئيسية وفي وصف الموقع، والشعار تحته.
-  tagline: 'ميم: لغة برمجة عربية الكلمات والاتجاه، تُترجم إلى برامج تنفيذية مستقلة',
-  slogan: 'لا حدود لتقنية مع ميم',
-  status: 'بيتا',
+  // The line on the home page and in the site description, and the slogan under it.
+  tagline: 'A safe, fast systems language with manual memory, compiled to standalone executables',
+  slogan: 'No limits to technology with Meem',
+  status: 'beta',
 };
 
 // الإصدار التجريبي الذي تدعو إليه صفحة /beta/: مصدر نص الزر «جرّب … معنا» في التذييل وصفحة الدعم.
-export const betaVersion = '0.17.3';
-export const betaLabel = `جرّب ${betaVersion} معنا`;
-export const betaLabelEn = `Try ${betaVersion} with us`;
+export const betaVersion = '0.18.1';
+export const betaLabel = `Try ${betaVersion} with us`;
+export const betaLabelEn = betaLabel;
 
 // رابط التبرع عبر PayPal (صفحة «دعم»): متغير البناء PUBLIC_PAYPAL_DONATE_URL، إعداد عام لا سر. رابط عادي يُفتح في
 // تبويب جديد، لا سكربت PayPal. فارغاً: الصفحة «قريباً» والزر معطّل ولا رابط PayPal في الموقع. غير ذلك يفشل البناء.

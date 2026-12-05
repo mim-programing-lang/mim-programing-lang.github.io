@@ -20,31 +20,31 @@ To read a line the user types, and convert it to a number.
 
 ## Explanation
 
-- `اقرأ("رسالة")` (read) shows the message, then reads a line the user types. Its result has the type `نص؟` (optional string): a string, or `لاشيء` (nothing) at the end of input. So give it a fallback: `اقرأ("رسالة") والا ""`.
-- `حلل(النص, عدد64)` (parse) converts a string to an integer. Its result has the type `!عدد64`, meaning the conversion may fail, so you handle the failure where it happens.
+- `read_line("رسالة")` (read) shows the message, then reads a line the user types. Its result has the type `str?` (optional string): a string, or `nil` (nothing) at the end of input. So give it a fallback: `read_line("رسالة") iferr ""`.
+- `parse(text, i64)` (parse) converts a string to an integer. Its result has the type `!i64`, meaning the conversion may fail, so you handle the failure where it happens.
 
 ## Example
 
-The handbook's examples run with no input, so `اقرأ` returned `لاشيء` here, and `والا ""` gave an empty string:
+The handbook's examples run with no input, so `read_line` returned `nil` here, and `iferr ""` gave an empty string:
 
 <HBExample id="learn/README.md#3" />
 
 ## Common mistakes
 
-`حلل(النص, عدد64)` has the type `!عدد64`, because what the user types may not be a number. So give a fallback value for the failure: `حلل(اقرأ() والا "", عدد64) والا 0`.
+`parse(text, i64)` has the type `!i64`, because what the user types may not be a number. So give a fallback value for the failure: `parse(read_line() iferr "", i64) iferr 0`.
 
-<HBExample id="errors/common.md#21" label="Causes the error" section="تحويل نص إلى عدد بلا معالجة الفشل" />
+<HBExample id="errors/common.md#21" label="Causes the error" section="Converting a string to a number without handling the failure" />
 
-<HBExample id="errors/common.md#22" label="Fixes it" section="تحويل نص إلى عدد بلا معالجة الفشل" />
+<HBExample id="errors/common.md#22" label="Fixes it" section="Converting a string to a number without handling the failure" />
 
 ## Exercise
 
-Read a number from the user and print twice its value; if what they typed is not a number, treat it as 0 with `والا` (else). (In the solution, the user typed 21.)
+Read a number from the user and print twice its value; if what they typed is not a number, treat it as 0 with `iferr` (else). (In the solution, the user typed 21.)
 
-<Solution file="lessons/03_حل.م" title="Solution" />
+<Solution file="lessons/input_solution.me" title="Solution" />
 
 ## See also
 
-[Builtins: `اقرأ` and `حلل`](/docs/stdlib/builtins/) · [Error handling](/docs/language/errors/)
+[Builtins: `read_line` and `parse`](/docs/stdlib/builtins/) · [Error handling](/docs/language/errors/)
 
 <NextLesson />

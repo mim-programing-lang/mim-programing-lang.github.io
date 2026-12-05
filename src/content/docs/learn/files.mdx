@@ -20,11 +20,11 @@ To write a file and read its lines.
 
 ## Explanation
 
-- After `استورد ملفات` (import files), `ملفات.اكتب_ملف(مسار, نص)` (write file) writes the text to the file: it creates the file if it does not exist, replaces its whole content if it does, and does not add a newline at the end.
-- `ملفات.اقرأ_سطور(مسار)` (read lines) returns a list of the file's lines, so it reads the whole file into memory.
-- For a large file, read it line by line (since 0.14.0): `ق = جرّب ملفات.افتح_للقراءة(مسار)` (open for reading) then `خاتمه ملفات.اغلق(ق)` (close), and `ملفات.اقرأ_سطر(ق)` (read line) returns the next line or `لاشيء` (nothing) at the end of the file. For writing there are `ملفات.افتح_للكتابة` and `ملفات.اكتب_سطر`, and for binary files `اقرأ_ملف_بايتات` and `اكتب_ملف_بايتات`. Details in [the files module](/docs/stdlib/files/).
-- The functions of `ملفات` can fail (the file does not exist, or there is no permission), so write `جرّب` (try) before them.
-- The `ملفات` module is **experimental**.
+- After `import fs` (import files), `fs.write_file(path, str)` (write file) writes the text to the file: it creates the file if it does not exist, replaces its whole content if it does, and does not add a newline at the end.
+- `fs.read_lines(path)` (read lines) returns a list of the file's lines, so it reads the whole file into memory.
+- For a large file, read it line by line (since 0.14.0): `q = try fs.open_read(path)` (open for reading) then `closure fs.close(q)` (close), and `fs.read_line(q)` (read line) returns the next line or `nil` (nothing) at the end of the file. For writing there are `fs.open_write` and `fs.write_line`, and for binary files `read_file_bytes` and `write_file_bytes`. Details in [the files module](/docs/stdlib/files/).
+- The functions of `fs` can fail (the file does not exist, or there is no permission), so write `try` (try) before them.
+- The `fs` module is **experimental**.
 
 ## Example
 
@@ -32,20 +32,20 @@ To write a file and read its lines.
 
 ## Common mistakes
 
-Forgetting `جرّب` or `والا` with a function that can fail: this is a compile error, and its message tells you what to write. And note: `جرّب` at the top level of the file ends the program with exit code 3 if the function fails.
+Forgetting `try` or `iferr` with a function that can fail: this is a compile error, and its message tells you what to write. And note: `try` at the top level of the file ends the program with exit code 3 if the function fails.
 
-<HBExample id="errors/common.md#23" label="Causes the error" section="نتيجة دالة قد تفشل مهملة" />
+<HBExample id="errors/common.md#23" label="Causes the error" section="Ignoring the result of a function that can fail" />
 
-<HBExample id="errors/common.md#24" label="Fixes it" section="نتيجة دالة قد تفشل مهملة" />
+<HBExample id="errors/common.md#24" label="Fixes it" section="Ignoring the result of a function that can fail" />
 
 ## Exercise
 
 Write three tasks to the file «مهام.txt», one line per task, then read them back and print how many there are and the longest one.
 
-<Solution file="lessons/12_حل.م" title="Solution" />
+<Solution file="lessons/files_solution.me" title="Solution" />
 
 ## See also
 
-[The `ملفات` module](/docs/stdlib/files/) · [Error handling](/docs/language/errors/)
+[The `fs` module](/docs/stdlib/files/) · [Error handling](/docs/language/errors/)
 
 <NextLesson />

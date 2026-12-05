@@ -1,0 +1,914 @@
+---
+title: "Builtins"
+description: "Every builtin function of Meem, with its form, its errors and an example."
+keywords: ["print","builtin","builtins","function","functions"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+import BuiltinNotes from '../../../../components/BuiltinNotes.astro';
+
+<VersionBanner />
+
+<HBSource file="stdlib/builtins.md" />
+
+**Generated** from `builtin_funcs.BUILTINS` by `scripts/gen_handbook.py`; never edited by hand. A builtin needs no import.
+Every example is run in `tests/test_docs.py`. The errors listed for each builtin are the messages from its source (the catalog:
+[The catalog of error and warning messages](/docs/errors/catalog/)).
+
+## `alloc`
+
+**Form:** `alloc(type, count[, allocator])`
+
+allocates a block of adjacent zeroed items and returns a slice over it (indexing it is bounds-checked); from the allocator if passed and otherwise from the default, and it is freed with free(slice[, allocator])
+
+<HBExample id="stdlib/builtins.md#1" />
+
+<BuiltinNotes name="alloc" />
+
+## `alloc_raw`
+
+**Form:** `alloc_raw(type, count[, allocator])`
+
+allocates a block and returns a pointer to its start, whose indexing is not bounds-checked (inside danger); it is freed with free(pointer[, allocator])
+
+<HBExample id="stdlib/builtins.md#2" />
+
+<BuiltinNotes name="alloc_raw" />
+
+## `append`
+
+**Form:** `append(list, value)`
+
+appends a value to the end of the list
+
+**Its errors:**
+
+- 'append' cannot be used with the map …
+- 'append' only works with lists but the type '…' was found
+- 'append' only works with lists but … is of type '…'
+- an item cannot be appended to the array … because its size is fixed
+
+<HBExample id="stdlib/builtins.md#3" />
+
+<BuiltinNotes name="append" />
+
+## `arena`
+
+**Form:** `arena(parent)`
+
+an allocator that takes blocks from its parent and allocates from them in sequence; reset(a) returns them all at once (free alone returns nothing)
+
+<HBExample id="stdlib/builtins.md#4" />
+
+<BuiltinNotes name="arena" />
+
+## `byte_at`
+
+**Form:** `byte_at(text, index)`
+
+the byte at that index (from 0) in the text, as a number from 0 to 255; outside the text is a runtime error
+
+**Its errors:**
+
+- the index %lld is out of bounds (the size is %lld)
+
+<HBExample id="stdlib/builtins.md#5" />
+
+<BuiltinNotes name="byte_at" />
+
+## `byte_len`
+
+**Form:** `byte_len(text)`
+
+how many bytes the text holds in UTF-8 (not how many characters, as len gives), at no cost
+
+<HBExample id="stdlib/builtins.md#6" />
+
+<BuiltinNotes name="byte_len" />
+
+## `byte_slice`
+
+**Form:** `byte_slice(text, start, end)   or   byte_slice(text, start)`
+
+a part of the text by byte positions, a view with no allocation like sub; both ends must fall on a UTF-8 character boundary or it is a runtime error, so the text stays valid. What falls outside the text is clipped to its ends
+
+<HBExample id="stdlib/builtins.md#7" />
+
+<BuiltinNotes name="byte_slice" />
+
+## `bytes`
+
+**Form:** `bytes(text[, allocator])`
+
+a copy of the text's bytes as a slice[byte] (for binary writing, the network and C); it is freed with free(s[, allocator])
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#8" />
+
+<BuiltinNotes name="bytes" />
+
+## `c_str`
+
+**Form:** `c_str(text[, allocator])`
+
+a copy of the text ending in a zero for C functions (char *, the type c_str), allocated from the allocator if passed and otherwise from the default; it is freed with free(s[, allocator])
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- 'c_str' on a str whose value is nil (was it freed with free?)
+- 'c_str' takes a str but '…' was found
+
+<HBExample id="stdlib/builtins.md#9" />
+
+<BuiltinNotes name="c_str" />
+
+## `cause`
+
+**Form:** `cause(e)`
+
+the earlier error that caused this one (after "from" when it was made), or nil
+
+(no example yet)
+
+<BuiltinNotes name="cause" />
+
+## `chunk`
+
+**Form:** `chunk(slice, from, to)`
+
+a part of a slice: from the index `from` up to but not including `to`, over the same memory (bounds-checked)
+
+**Its errors:**
+
+- 'piece' takes a slice but '…' was found
+- a piece's two bounds are integers, not '…'
+- the piece from %lld to %lld is outside the slice (its length is %lld)
+
+<HBExample id="stdlib/builtins.md#10" />
+
+<BuiltinNotes name="chunk" />
+
+## `concat`
+
+**Form:** `concat(part, part, ...[, allocator])`
+
+builds a new string from single values (strings, integers, fractions, booleans and characters) as '+' joins them, from the allocator if passed and otherwise from the default (0.7.0)
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- argument number … to 'concat' is of type '…' and is not joined into a str
+
+<HBExample id="stdlib/builtins.md#11" />
+
+<BuiltinNotes name="concat" />
+
+## `contains`
+
+**Form:** `contains(text, part)   or   contains(list, value)   or   contains(map, key)`
+
+does the part appear in the text, or the value in the list, or the key in the map (as has)?
+
+<HBExample id="stdlib/builtins.md#12" />
+
+<BuiltinNotes name="contains" />
+
+## `convert`
+
+**Form:** `convert(value, type)`
+
+Other spellings of the name: `convert`
+
+reinterprets a pointer or a slice as another type: pointer[A] to pointer[B] or raw_pointer, slice[A] to slice[B] (inside danger)
+
+**Its errors:**
+
+- cast: the slice's size of %lld bytes does not divide by the new item's size %lld
+- no cast from '…' to '…'
+
+<HBExample id="stdlib/builtins.md#13" />
+
+<BuiltinNotes name="convert" />
+
+## `copy`
+
+**Form:** `copy(value[, allocator])`
+
+an independent deep copy of a list, a map, a struct or an array (with every container inside it), or a copy of a str (since 0.13.0), from the allocator if passed and otherwise from the default; strings inside containers are shared, not copied
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- 'copy' does not work with the type '…'
+- 'copy' works with lists, maps, structs, arrays and strings but the type '…' was found
+
+<HBExample id="stdlib/builtins.md#14" />
+
+<BuiltinNotes name="copy" />
+
+## `deref`
+
+**Form:** `deref(pointer)`
+
+the slot the pointer points at: it is read and assigned to (deref(p) = value)
+
+<HBExample id="stdlib/builtins.md#15" />
+
+<BuiltinNotes name="deref" />
+
+## `ends_with`
+
+**Form:** `ends_with(text, suffix)`
+
+does the text end with the suffix? (an empty suffix: true)
+
+<HBExample id="stdlib/builtins.md#16" />
+
+<BuiltinNotes name="ends_with" />
+
+## `eof`
+
+**Form:** `eof()`
+
+has standard input ended (so read_line has no further line to read)?
+
+<HBExample id="stdlib/builtins.md#17" />
+
+<BuiltinNotes name="eof" />
+
+## `errno`
+
+**Form:** `errno(e)`
+
+the system error number (errno) carried by the error, or 0
+
+(no example yet)
+
+<BuiltinNotes name="errno" />
+
+## `error_name`
+
+**Form:** `error_name(e)`
+
+the error's name alone as text (without its message and cause), with no allocation: for a map key or a comparison
+
+(no example yet)
+
+<BuiltinNotes name="error_name" />
+
+## `f32`
+
+**Form:** `f32(value)`
+
+the value in the type 'f32': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#18" />
+
+<BuiltinNotes name="f32" />
+
+## `f64`
+
+**Form:** `f64(value)`
+
+the value in the type 'f64': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+(no example yet)
+
+<BuiltinNotes name="f64" />
+
+## `find`
+
+**Form:** `find(text, part)   or   find(list, value)`
+
+the index of the part's first occurrence in the text (counted in characters, from 0), or the index of the first item equal to the value in the list; nil when it is not there (i64? since 0.11.0, it used to be -1)
+
+<HBExample id="stdlib/builtins.md#19" />
+
+<BuiltinNotes name="find" />
+
+## `find_byte`
+
+**Form:** `find_byte(text, part)   or   find_byte(text, part, from)`
+
+the index of the part's first occurrence in the text in bytes (from the index `from` if passed), or nil when it is not there
+
+<HBExample id="stdlib/builtins.md#20" />
+
+<BuiltinNotes name="find_byte" />
+
+## `fixed_buffer`
+
+**Form:** `fixed_buffer(byte_slice)`
+
+an allocator that allocates in sequence from the bytes of a given slice, with no system call; allocating from it after it fills is a runtime error (or error.OutOfMemory with try_alloc). free on it returns nothing
+
+**Its errors:**
+
+- 'fixed_buffer' takes a slice[byte], not '…'
+
+<HBExample id="stdlib/builtins.md#21" />
+
+<BuiltinNotes name="fixed_buffer" />
+
+## `free`
+
+**Form:** `free(pointer[, allocator])`
+
+frees the slot the pointer points at and makes the pointer nil (with the allocator that allocated it; if left out, the default)
+
+**Its errors:**
+
+- the constant '…' cannot be freed: 'free' makes the pointer nil, which changes the constant
+
+<HBExample id="stdlib/builtins.md#22" />
+
+<BuiltinNotes name="free" />
+
+## `from_c_str`
+
+**Form:** `from_c_str(s)`
+
+a str viewing the bytes of a c_str with no copy, its length up to the first zero (inside danger); it stays valid as long as the memory does. A c_str whose value is nil gives nil (str? since 0.11.0)
+
+**Its errors:**
+
+- 'from_c_str' takes a c_str (pointer[u8]) but '…' was found
+
+<HBExample id="stdlib/builtins.md#23" />
+
+<BuiltinNotes name="from_c_str" />
+
+## `has`
+
+**Form:** `has(map, key)`
+
+is the key in the map?
+
+<HBExample id="stdlib/builtins.md#24" />
+
+<BuiltinNotes name="has" />
+
+## `i16`
+
+**Form:** `i16(value)`
+
+the value in the type 'i16': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#25" />
+
+<BuiltinNotes name="i16" />
+
+## `i32`
+
+**Form:** `i32(value)`
+
+the value in the type 'i32': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#26" />
+
+<BuiltinNotes name="i32" />
+
+## `i64`
+
+**Form:** `i64(value)`
+
+the value in the type 'i64': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+(no example yet)
+
+<BuiltinNotes name="i64" />
+
+## `i8`
+
+**Form:** `i8(value)`
+
+the value in the type 'i8': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#27" />
+
+<BuiltinNotes name="i8" />
+
+## `insert`
+
+**Form:** `insert(list, index, value)`
+
+inserts the value before the item at that index (0 to the list's length; the length means at its end, as append does)
+
+**Its errors:**
+
+- the insert position %lld is outside the list (0 to %lld)
+
+<HBExample id="stdlib/builtins.md#28" />
+
+<BuiltinNotes name="insert" />
+
+## `join`
+
+**Form:** `join(strings, separator[, allocator])`
+
+joins a list of strings into one string with the separator between them
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- argument number 1 to 'join' must be a list of strings but the type '…' was found
+
+<HBExample id="stdlib/builtins.md#29" />
+
+<BuiltinNotes name="join" />
+
+## `keys`
+
+**Form:** `keys(map[, allocator])`
+
+a new list of the map's keys in insertion order, from the allocator (if left out, the default); string keys are copies
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#30" />
+
+<BuiltinNotes name="keys" />
+
+## `len`
+
+**Form:** `len(collection)`
+
+how many items a list, an array or a map holds, or how many characters a str holds
+
+**Its errors:**
+
+- 'len' does not work with the type '…'
+- 'len' only works with lists, arrays, maps and strings but the type '…' was found
+
+<HBExample id="stdlib/builtins.md#31" />
+
+<BuiltinNotes name="len" />
+
+## `list_of`
+
+**Form:** `list_of(list, allocator)`
+
+a new list from the allocator with the same items as the list (a one-level copy: the containers and strings in it are shared); it grows from its allocator and is freed with free (0.7.0)
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- 'list_of' takes a list, not '…'
+
+<HBExample id="stdlib/builtins.md#32" />
+
+<BuiltinNotes name="list_of" />
+
+## `lower`
+
+**Form:** `lower(text[, allocator])`
+
+turns Latin letters into lower case
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#33" />
+
+<BuiltinNotes name="lower" />
+
+## `message`
+
+**Form:** `message(e[, allocator])`
+
+a copy of the error's message (what followed 'with' when it was made) as text from the allocator, or nil when it has no message or its context was overwritten (since 0.12.0; it used to be an empty string). An empty message is nil too
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+(no example yet)
+
+<BuiltinNotes name="message" />
+
+## `new`
+
+**Form:** `new(value[, allocator])`
+
+allocates a new slot on the heap holding the value and returns a pointer to it (from the allocator if passed, otherwise from the default)
+
+<HBExample id="stdlib/builtins.md#34" />
+
+<BuiltinNotes name="new" />
+
+## `panic`
+
+**Form:** `panic(message)`
+
+ends the program with a runtime error (exit code 3) and its message: for a programmer's mistake that cannot be carried on from
+
+<HBExample id="stdlib/builtins.md#35" />
+
+<BuiltinNotes name="panic" />
+
+## `parse`
+
+**Form:** `parse(text, type)`
+
+reads the text as a number of the written type (i64, u8, f64...): !type, with error.InvalidFormat for text that is not a number, and error.OutOfRange for a number that does not fit in it
+
+**Its errors:**
+
+- 'parse' reads a number of the numeric types, not '…'
+- 'parse' reads text, not '…'
+
+<HBExample id="stdlib/builtins.md#36" />
+
+<BuiltinNotes name="parse" />
+
+## `print`
+
+**Form:** `print(value, value, ...)`
+
+prints the values one after another with no separator, then a newline
+
+<HBExample id="stdlib/builtins.md#37" />
+
+<BuiltinNotes name="print" />
+
+## `range`
+
+**Form:** `for i in range(end):   or   range(start, end)   or   range(start, end, step)`
+
+consecutive numbers for a for loop, from start up to but not including end
+
+**Its errors:**
+
+- 'range' is only used in the head of a 'for' loop
+- the bounds of 'range' must be integers but the type '…' was found
+- the step of 'range' cannot be zero
+
+<HBExample id="stdlib/builtins.md#38" />
+
+<BuiltinNotes name="range" />
+
+## `raw_slice`
+
+**Form:** `raw_slice(raw_pointer, type, length)`
+
+a slice over memory that came from a C library (inside danger; the length is the writer's responsibility)
+
+**Its errors:**
+
+- 'raw_slice' takes a raw_pointer but '…' was found
+- raw_slice: a negative length, or a nil pointer with the length %lld
+
+<HBExample id="stdlib/builtins.md#39" />
+
+<BuiltinNotes name="raw_slice" />
+
+## `read_line`
+
+**Form:** `read_line()   or   read_line("message", value, ...)`
+
+Other spellings of the name: `read_line`
+
+reads a line from the user's input (after showing an optional message); nil at the end of the input (str? since 0.11.0, it used to be an empty string indistinguishable from an empty line)
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- argument number … to '…' is of type '…' and cannot be put in a message
+
+<HBExample id="stdlib/builtins.md#40" />
+
+<BuiltinNotes name="read_line" />
+
+## `remove`
+
+**Form:** `remove(map, key)   or   remove(list, index)`
+
+removes a key from the map and returns its value (since 0.13.0; a runtime error when it is not there, and the value is yours: free it if it is a string or a container you do not need), or the item at that index from the list (outside it is a runtime error)
+
+<HBExample id="stdlib/builtins.md#41" />
+
+<BuiltinNotes name="remove" />
+
+## `replace`
+
+**Form:** `replace(text, old, new[, allocator])`
+
+replaces every occurrence of the old text with the new one
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- the text to replace in 'replace' cannot be empty
+
+<HBExample id="stdlib/builtins.md#42" />
+
+<BuiltinNotes name="replace" />
+
+## `reset`
+
+**Form:** `reset(allocator)`
+
+ends an arena (returning all of its blocks to its parent) or a tracker (reporting whatever was not freed); the allocator is not used afterwards
+
+**Its errors:**
+
+- system and default are not reset: 'reset' is for an arena and a tracker
+- the allocator was already ended with 'reset'
+
+<HBExample id="stdlib/builtins.md#43" />
+
+<BuiltinNotes name="reset" />
+
+## `reverse`
+
+**Form:** `reverse(list)`
+
+reverses the order of the list's items in place
+
+<HBExample id="stdlib/builtins.md#44" />
+
+<BuiltinNotes name="reverse" />
+
+## `size_of`
+
+**Form:** `size_of(type)`
+
+how many bytes one item of this type takes in a block or a slice
+
+<HBExample id="stdlib/builtins.md#45" />
+
+<BuiltinNotes name="size_of" />
+
+## `slice`
+
+**Form:** `slice(pointer, length)`
+
+a slice over a block: a pointer and a length that do not own the block; indexing it is bounds-checked (made inside danger)
+
+**Its errors:**
+
+- 'slice' takes a pointer to a block but '…' was found
+- a slice's length is an integer, not '…'
+- the slice is longer than its block: its length is %lld items and the block is %lld bytes
+- the slice's length %lld is negative
+
+<HBExample id="stdlib/builtins.md#46" />
+
+<BuiltinNotes name="slice" />
+
+## `sort`
+
+**Form:** `sort(list)`
+
+sorts a list of integers, fractions or strings in place, ascending. A not-a-number fraction goes last; strings go by code point (not Arabic dictionary order)
+
+**Its errors:**
+
+- 'sort' on a list whose items are '…' is not supported
+
+<HBExample id="stdlib/builtins.md#47" />
+
+<BuiltinNotes name="sort" />
+
+## `sort_by`
+
+**Form:** `sort_by(list, before)`
+
+sorts the list in place with a comparator: before(a, b) is true when a comes before b. A stable sort (equals keep their order), and for any item type (since 0.8.0)
+
+**Its errors:**
+
+- the comparator of 'sort_by' is of type '…' but '…' was found
+
+<HBExample id="stdlib/builtins.md#48" />
+
+<BuiltinNotes name="sort_by" />
+
+## `split`
+
+**Form:** `split(text, separator[, allocator])`
+
+splits the text at every occurrence of the separator into a list of strings
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- the separator of 'split' cannot be an empty string
+
+<HBExample id="stdlib/builtins.md#49" />
+
+<BuiltinNotes name="split" />
+
+## `starts_with`
+
+**Form:** `starts_with(text, prefix)`
+
+does the text start with the prefix? (an empty prefix: true)
+
+<HBExample id="stdlib/builtins.md#50" />
+
+<BuiltinNotes name="starts_with" />
+
+## `str`
+
+**Form:** `str(value[, allocator])`
+
+turns one single value (i64 and its siblings, f64, bool, char, nil) into text; a str stays as it is
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- cannot convert … into a str
+
+<HBExample id="stdlib/builtins.md#51" />
+
+<BuiltinNotes name="str" />
+
+## `str_from_bytes`
+
+**Form:** `str_from_bytes(slice[, allocator])`
+
+an independent str from the bytes of a slice[byte] after a UTF-8 check; NotText when they are not UTF-8 or hold a zero byte. The caller owns it and frees it with free
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+**Its errors:**
+
+- 'str_from_bytes' takes a slice[byte], not '…'
+
+<HBExample id="stdlib/builtins.md#52" />
+
+<BuiltinNotes name="str_from_bytes" />
+
+## `sub`
+
+**Form:** `sub(text, start, end)   or   sub(text, start)`
+
+a part of the text (counted in characters) as a view over its own bytes, with no allocation and no copy (0.7.0); it lives as long as the original text does, and is never freed
+
+<HBExample id="stdlib/builtins.md#53" />
+
+<BuiltinNotes name="sub" />
+
+## `substr`
+
+**Form:** `substr(text, start, end[, allocator])   or   substr(text, start)`
+
+a part of the text from start up to but not including end (counted in characters)
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#54" />
+
+<BuiltinNotes name="substr" />
+
+## `tracker`
+
+**Form:** `tracker(parent)`
+
+an allocator that wraps its parent and records every block: it catches a double free and a free with another allocator, and reports whatever was not freed at reset or at the end of the program
+
+<HBExample id="stdlib/builtins.md#55" />
+
+<BuiltinNotes name="tracker" />
+
+## `trim`
+
+**Form:** `trim(text)`
+
+the text without the spaces at its start and end (space, \t, \n, \r, \v, \f), as a view over its own bytes with no allocation (like sub)
+
+<HBExample id="stdlib/builtins.md#56" />
+
+<BuiltinNotes name="trim" />
+
+## `try_alloc`
+
+**Form:** `try_alloc(type, count[, allocator])`
+
+like alloc, but it returns !slice: error.OutOfMemory when the allocation fails, instead of the runtime error
+
+<HBExample id="stdlib/builtins.md#57" />
+
+<BuiltinNotes name="try_alloc" />
+
+## `u16`
+
+**Form:** `u16(value)`
+
+the value in the type 'u16': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#58" />
+
+<BuiltinNotes name="u16" />
+
+## `u32`
+
+**Form:** `u32(value)`
+
+the value in the type 'u32': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#59" />
+
+<BuiltinNotes name="u32" />
+
+## `u64`
+
+**Form:** `u64(value)`
+
+the value in the type 'u64': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#60" />
+
+<BuiltinNotes name="u64" />
+
+## `u8`
+
+**Form:** `u8(value)`
+
+Other spellings of the name: `byte`
+
+the value in the type 'u8': widening never fails, narrowing outside the range is a runtime error, and inside unchecked it wraps; and a fraction to an integer needs a named rounding (math.trunc ...)
+
+<HBExample id="stdlib/builtins.md#61" />
+
+<BuiltinNotes name="u8" />
+
+## `upper`
+
+**Form:** `upper(text[, allocator])`
+
+turns Latin letters into upper case
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#62" />
+
+<BuiltinNotes name="upper" />
+
+## `values`
+
+**Form:** `values(map[, allocator])`
+
+a new list of the map's values in insertion order, from the allocator (if left out, the default); the values themselves are not copied (a list in the map is that same list)
+
+The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
+
+<HBExample id="stdlib/builtins.md#63" />
+
+<BuiltinNotes name="values" />
+
+## `wrapping`
+
+**Form:** `wrapping(value, type)`
+
+the value in the written integer type by cutting its bits (defined wrapping): wrapping(300, byte) is 44
+
+**Its errors:**
+
+- 'wrapping' converts an integer into an integer type
+
+<HBExample id="stdlib/builtins.md#64" />
+
+<BuiltinNotes name="wrapping" />
+
+## `wrapping_add`
+
+**Form:** `wrapping_add(a, b)`
+
+adds two integers with defined wrapping on overflow (two's complement at their type's width), with no runtime error
+
+<HBExample id="stdlib/builtins.md#65" />
+
+<BuiltinNotes name="wrapping_add" />
+
+## `wrapping_mul`
+
+**Form:** `wrapping_mul(a, b)`
+
+multiplies two integers with defined wrapping on overflow (two's complement at their type's width), with no runtime error
+
+<HBExample id="stdlib/builtins.md#66" />
+
+<BuiltinNotes name="wrapping_mul" />
+
+## `wrapping_sub`
+
+**Form:** `wrapping_sub(a, b)`
+
+subtracts two integers with defined wrapping on overflow (two's complement at their type's width), with no runtime error
+
+<HBExample id="stdlib/builtins.md#67" />
+
+
+<BuiltinNotes name="wrapping_sub" />

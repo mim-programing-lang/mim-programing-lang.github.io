@@ -43,12 +43,12 @@ The numeric loop that beats gcc is an advantage of LLVM, not of Meem (clang is c
 
 | Aspect | Meem 0.17.1 | C | Zig (not measured) |
 |---|---|---|---|
-| Memory | Manual, with explicit allocators, arenas and `خاتمه`; the detector is on by default in a direct run and catches use after free and double free, while a built file without the detector does not catch them through another name | Manual, unchecked | Manual, with explicit allocators and `defer`; the debug allocator catches leaks and double frees |
-| Bounds and overflow | **Always checked**, except in `بلا_فحص` | Not checked | Checked in Debug and ReleaseSafe |
-| Errors | `!نوع`, `جرّب` and `والا`; a text context, a cause and «نشأ في» (originated in), and an optional error set in the signature | Return codes and `errno` | Error sets in the type, and traces |
+| Memory | Manual, with explicit allocators, arenas and `closure`; the detector is on by default in a direct run and catches use after free and double free, while a built file without the detector does not catch them through another name | Manual, unchecked | Manual, with explicit allocators and `defer`; the debug allocator catches leaks and double frees |
+| Bounds and overflow | **Always checked**, except in `unchecked` | Not checked | Checked in Debug and ReleaseSafe |
+| Errors | `!kind`, `try` and `iferr`; a text context, a cause and «نشأ في» (originated in), and an optional error set in the signature | Return codes and `errno` | Error sets in the type, and traces |
 | Compile time | No compile-time execution | The preprocessor | Full `comptime` |
 | Generics | Generic functions, structs and enums copied for each type, and constraints with traits (since 0.15–0.17) | Macros and `void *` | `comptime` |
-| Calling C | `خارجي` with specific types; no structs by value and no headers | Native | Imports C headers directly |
+| Calling C | `extern` with specific types; no structs by value and no headers | Native | Imports C headers directly |
 | Platforms | Linux x86_64 only | Everything | Dozens of targets |
 | Debugging tools | The detector and `--debug-mem`, a JSON check, and `--fix`; no DWARF and no debugger | gdb, valgrind and sanitizers | DWARF and LSP |
 | Maturity | Weeks, and one developer | Decades | Years, before 1.0 |

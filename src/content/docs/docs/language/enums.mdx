@@ -1,0 +1,56 @@
+---
+title: "Enums"
+description: "Enums, member values and widths, and tagged unions unpacked with match."
+keywords: ["enum","enums","member","tagged union"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/12-enums.md" />
+
+**The rule (since 0.7.0).** `enum Name:` at the top level, then one member per line. The name is a type, the member is `Name.member`, and its number is its position
+from 0. The decision and its details are in `enums.md` in the compiler repository.
+
+| Operation | What it does |
+|---|---|
+| `==` and `!=` | Between two values of the same enum |
+| `print(l)` and `str(l)` | The member's name |
+| `i64(l)` | The member's number |
+| `Color(n)` | The member by its number: `!Color`, and outside the members `error.OutOfRange` |
+| `match l:` | Without `case _` every member must be named (a compile error names the missing one); a function whose complete `match` branches all `return` gets no complaint |
+| `for l in Color:` | The members in their order of definition (since 0.8.0) |
+| A map key | `map[Color, i64]` and `{Color.red: 1}` (since 0.8.0) |
+| In an imported module | `Color` alone if it is not in two modules, and `module.Color.red` always; a `private enum` is not exported (since 0.8.0) |
+
+<HBExample id="language/12-enums.md#1" />
+
+`for` over an enum, and a map key of it (since 0.8.0):
+
+<HBExample id="language/12-enums.md#2" />
+
+**Member values and the enum's width** (since 0.14.0). `enum Name: u8` sets its width (a sized integer type; with no width, `i32`), and `member = 5` its value (an integer literal, negative or hexadecimal); a member with no value takes its position, or the previous value + 1 after a member with a value (like C). An enum is stored as its member's value: `i64(l)` is the value, `Color(n)` goes by the value, and `for` goes in definition order; an enum can be a field in a `cstruct` (binary files and C).
+
+<HBExample id="language/12-enums.md#3" />
+
+<HBExample id="language/12-enums.md#4" />
+
+**The tagged union** (since 0.15.0). If you add fields after a member's name, `member(name type, ...)`, the enum becomes «tagged»: each member carries different data. It is built with `Enum.member(value, ...)` and unpacked with `case Enum.member(binding, ...):`. The tag is always i64 (the width of a tagged enum cannot be set). A member with no fields is written in `case` with no parentheses. A tagged enum cannot refer to itself by value (use `pointer[...]`).
+
+<HBExample id="language/12-enums.md#5" />
+
+The binding `_` ignores a field without declaring a variable:
+
+<HBExample id="language/12-enums.md#6" />
+
+**Known limits.** No ordering (`<`) between members without `impl Comparable`. `==` between two tagged values needs
+`impl Equatable` in the enum's definition (since 0.17.0, [Generics: functions, structs and enums](/docs/language/generics/)); **without it, it is a compile error**
+(`E0536` since 0.17.3) that names the trait; it used to be accepted and always return `false` until 0.17.2. Errors
+are not an enum: their set is open and global ([Error handling](/docs/language/errors/)).
+
+**Possible errors.**
+
+<HBExample id="language/12-enums.md#7" />

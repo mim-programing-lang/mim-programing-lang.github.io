@@ -1,0 +1,70 @@
+---
+title: "Migrating from 0.14 to 0.15"
+description: "What changed between Meem 0.14 and 0.15: tagged unions and generic functions; nothing breaks."
+keywords: ["migration","upgrade","0.15"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.14-to-0.15.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.15.0), and the design `design-generics.md` (sections 2, 4, 7 and 17). **Before 1.0, the better design wins over compatibility** (`deprecation-policy.md`). **No new reserved word in this release.**
+
+## What breaks
+
+Nothing breaks in 0.15.0: 0.14 programs compile with no change.
+
+## What is added without breaking
+
+**The tagged union** (section 7 of design-generics.md): an `enum` with fields in its members, unpacked with `match`:
+
+```meem nocheck
+enum Shape:
+    circle(radius f64)
+    rect(width f64, height f64)
+    point_only
+
+func area(s Shape) f64:
+    match s:
+        case Shape.circle(r):
+            return 3.14159 * r * r
+        case Shape.rect(w, h):
+            return w * h
+        case Shape.point_only:
+            return 0.0
+    return 0.0
+```
+
+- Construction: `Enum.member(value, ...)`, and `Enum.member` for members with no fields.
+- Unpacking: `case Enum.member(binding, ...):`, and the binding `_` ignores a field.
+- `print(s)` gives `circle(radius: 1.0)`.
+- The tag is always i64; no width is set for a tagged enum.
+- A tagged enum cannot refer to itself by value (use `pointer[...]`).
+- New errors: `E0496` (self-reference), `E0497` (the wrong number of bindings), `E0498` (a member with a payload and no parentheses), `E0499` (a width on a tagged enum), `E0500` (a member with no payload and parentheses).
+
+**Generic functions** (sections 2 and 4 of design-generics.md): `func name[T](...)` with one type parameter or more; the compiler copies it for each combination of types:
+
+```meem nocheck
+func max[T](a T, b T) T:
+    if a > b:
+        return a
+    return b
+
+print(max(10, 20))     // 20
+print(max(1.5, 0.5))   // 1.5
+```
+
+- Type parameters go between `[` and `]` after the function's name in its definition, separated by commas.
+- Inference from the arguments is automatic; the explicit call `max[i32](...)` came in 0.16.0.
+- Types are checked inside each copy; the error is reported at the call (the existing behaviour of the implicit generic function).
+- A new error: `E0505` (an unexpected symbol in the type parameters `[...]`).
+
+## For tools (the editor and the website)
+
+- `--list-keywords --json`: `features` gains `tagged-union` and `generic-functions`.
+- `--check --json`: errors `E0496`–`E0505` show with their correct types.
+- Highlighting: `match` / `case` unchanged (reserved since 0.7.0); `[` and `]` are punctuation with no special colour.

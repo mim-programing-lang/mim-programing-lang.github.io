@@ -1,0 +1,51 @@
+---
+title: "Migrating from 0.7 to 0.8"
+description: "What changed between Meem 0.7 and 0.8: deprecated forms became errors, stable message IDs, new escapes."
+keywords: ["migration","upgrade","0.8"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.7-to-0.8.md" />
+
+Source: the compiler repository's `CHANGELOG.md` (section 0.8.0). A correct 0.7 program with no warning stays correct, with the same output,
+in 0.8.0, except for what is in the table below.
+
+## What breaks
+
+| In 0.7 | In 0.8.0 | The fix |
+|---|---|---|
+| The five deprecated forms were accepted with a warning: `m[3] = [1, 2, 3]`, `x = []` and `q = {}` with no type, a struct field with no type, and a number field whose value was not passed being filled with zero | Compile errors whose hint mentions `--fix` | `meem --fix file.me` writes `file_fixed.me` with the inferred types; a field that is not passed needs a default value, or its value passed |
+| `--list-deprecated` and `--deny-deprecated` | Removed (a usage error) | Remove them from your commands |
+| `"\x41"` was a string of four characters (`\`, `x`, `4` and `1`), and the same for the other escapes and `"\r"` | Escapes: the letter `A`, and so on, and the carriage return | Write `"\\x41"` for the literal text |
+| `read_lines` kept the `\r` at the end of lines in a file with Windows line endings | It removes it | Nothing, unless you were removing it yourself |
+| The message tag `[semantic error] line 3:5 - ...` | `[semantic error E0136] line 3:5 - ...`, with a stable ID | A tool that parses the text should accept the ID after the phase name; better still, `id` in `--check --json` |
+
+## What is added and does not break
+
+- `sort_by(q, before)`, `math.format_int`, `os.format_date` and `os.sleep`, and the `path` module.
+- The result of `+` on two strings passed straight to `print`, `len` or a comparison is given back after it is used: a lower peak memory with no change to the program.
+- With `--strict`: an advisory warning for a string built in a loop and never freed (it does not stop the program).
+- The `--debug-mem` report groups the remaining blocks by the line that allocated them.
+- `for` over an enum, map keys of an enum, enums in an imported module, and calling an expression (`q[0](x)`).
+
+## An example, before and after
+
+Before (0.7), shown in today's syntax:
+
+```meem nocheck
+struct point:
+    x
+    y = 0
+q = []
+append(q, point(1).x)
+print(q, " ", point(2))
+```
+
+After `meem --fix`:
+
+<HBExample id="migration/0.7-to-0.8.md#1" />

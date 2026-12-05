@@ -15,96 +15,96 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 
 | Purpose | Syntax |
 |---|---|
-| Print | `اطبع("س = ", س)` (no separator between the values) |
+| Print | `print("س = ", x)` (no separator between the values) |
 | Comment | `# to the end of the line` |
-| Variable and its type | `س = 5` · `س عدد64 = 5` (the type is fixed by the first value) |
-| Constant | `ثابت حد = 100` |
-| Types | `عدد64` (64-bit integer; also `عدد8` `عدد16` `عدد32`) · `طبيعي8` .. `طبيعي64` and `بايت` (unsigned) · `كسر64` (64-bit float; also `كسر32`) · `نص` (string) · `رمز` (character) · `منطقي` (boolean: `صواب`/`خطاء`) |
-| Optional | `ن؟`: a value or `لاشيء` (nothing) · `اذا س != لاشيء:` · `س والا بديل` |
-| Tuple | `داله قسم(ا عدد64, ب عدد64) (خارج عدد64, باقي عدد64):` · `خ, ب = قسم(17, 5)` · `ن.خارج` |
-| Conversion | `نص(5)` · `حلل("5", عدد64) والا 0` (parse) · `كسر64(7)` · checked narrowing: `عدد8(ن)` |
-| Division | `7 / 2` = 3 (integer) · `كسر64(ن) / 2` (an integer and a float do not mix without a conversion) · `7 % 2` = 1 |
-| Input | `س = اقرأ("رسالة: ") والا ""` (`لاشيء` at the end of input) |
+| Variable and its type | `x = 5` · `x i64 = 5` (the type is fixed by the first value) |
+| Constant | `const limit = 100` |
+| Types | `i64` (64-bit integer; also `i8` `i16` `i32`) · `u8` .. `u64` and `byte` (unsigned) · `f64` (64-bit float; also `f32`) · `str` (string) · `char` (character) · `bool` (boolean: `true`/`false`) |
+| Optional | `n?`: a value or `nil` (nothing) · `if x != nil:` · `x iferr fallback` |
+| Tuple | `func section(a i64, b i64) (outside i64, rest i64):` · `e, b = section(17, 5)` · `n.outside` |
+| Conversion | `str(5)` · `parse("5", i64) iferr 0` (parse) · `f64(7)` · checked narrowing: `i8(n)` |
+| Division | `7 / 2` = 3 (integer) · `f64(n) / 2` (an integer and a float do not mix without a conversion) · `7 % 2` = 1 |
+| Input | `x = read_line("رسالة: ") iferr ""` (`nil` at the end of input) |
 
 ## Control flow
 
 | Purpose | Syntax |
 |---|---|
-| Condition | `اذا ...:` (if) · `غير ذلك اذا ...:` (else if) · `غير ذلك:` (else) |
-| Logic | `و` (and) · `او` (or) · `!` (not) |
-| Counting loop | `لكل ع في مدى(1, 11):` (does not include 11) |
-| Over a list, dictionary or string | `لكل ع في ق:` |
-| While | `طالما شرط:` |
-| Break / continue | `توقف` · `تجاوز` |
-| Match | `حالات س:` then `حاله قيمة:` and `حاله _:` |
+| Condition | `if ...:` (if) · `elif ...:` (else if) · `else:` (else) |
+| Logic | `and` (and) · `or` (or) · `!` (not) |
+| Counting loop | `for z in range(1, 11):` (does not include 11) |
+| Over a list, dictionary or string | `for z in q:` |
+| While | `while shrt:` |
+| Break / continue | `stop` · `skip` |
+| Match | `match x:` then `case value:` and `case _:` |
 
 ## Collections
 
 | Purpose | Syntax |
 |---|---|
-| List | `ق = [1, 2, 3]` · `ق قائمة[نص] = []` |
-| Add / length / search | `اضف(ق, 4)` · `طول(ق)` · `بحث(ق, 2) والا -1` (`لاشيء` if not found) |
-| Sort | `رتب(ق)` · `رتب_ب(ق, دالة_قبل)` |
-| Dictionary | `د = {"ا": 1}` · `د["ب"] = 2` · `يوجد(د, "ا")` · `احذف(د, "ا")` (returns what it removed) |
-| Fixed array | `م مصفوفة[عدد64, 4] = [0, 0, 0, 0]` |
-| Strings | `تقسيم(ن, " ")` · `قص_الفراغات(ن)` · `جزء(ن, 0, 3)` · `يحوي(ن, "س")` · `دمج_نصوص(ا, ب)` |
+| List | `q = [1, 2, 3]` · `q list[str] = []` |
+| Add / length / search | `append(q, 4)` · `len(q)` · `find(q, 2) iferr -1` (`nil` if not found) |
+| Sort | `sort(q)` · `sort_by(q, fn_before)` |
+| Dictionary | `d = {"ا": 1}` · `d["ب"] = 2` · `has(d, "ا")` · `remove(d, "ا")` (returns what it removed) |
+| Fixed array | `m array[i64, 4] = [0, 0, 0, 0]` |
+| Strings | `split(n, " ")` · `trim(n)` · `sub(n, 0, 3)` · `contains(n, "س")` · `concat(a, b)` |
 
 ## Functions, structs and enums
 
 | Purpose | Syntax |
 |---|---|
-| Function | `داله اسم(س عدد64, ص نص) عدد64:` then `ارجع ...` |
-| No return value | `داله اسم() فراغ:` |
-| Struct | `هيكل نقطة:` then one field per line: `س عدد64` |
-| Create and access | `ن = نقطة(1, 2)` · `ن.س` · `ق[0].س += 1` |
-| Enum | `تعداد لون:` then one member per line · `لون.احمر` · `عدد64(لون.احمر)` = 0 |
-| Enum with a payload | `دائرة(نق كسر64)` as a member · `شكل.دائرة(1.0)` · `حاله شكل.دائرة(نق):` |
-| Generic | `داله اكبر[ن](ا ن, ب ن) ن:` · `هيكل زوج[ا, ب]:` · explicitly: `زوج[نص, عدد64](...)` |
-| Trait and constraint | `هيكل نقطة يحقق قابل_للمقارنة:` · `داله اصغر[ن يحقق قابل_للمقارنة](ا ن, ب ن) ن:` |
+| Function | `func name(x i64, y str) i64:` then `return ...` |
+| No return value | `func name() void:` |
+| Struct | `struct point:` then one field per line: `x i64` |
+| Create and access | `n = point(1, 2)` · `n.x` · `q[0].x += 1` |
+| Enum | `enum color:` then one member per line · `color.red` · `i64(color.red)` = 0 |
+| Enum with a payload | `circle(nq f64)` as a member · `shape.circle(1.0)` · `case shape.circle(nq):` |
+| Generic | `func max[n](a n, b n) n:` · `struct pair[a, b]:` · explicitly: `pair[str, i64](...)` |
+| Trait and constraint | `struct point impl Comparable:` · `func min[n impl Comparable](a n, b n) n:` |
 
 ## Errors
 
 | Purpose | Syntax |
 |---|---|
-| Your error names | `اخطاء:` then one name per line |
-| A function that can fail | `داله ف() !عدد64:` · `ارجع خطأ.اسم` |
-| Fallback value | `ن = ف() والا 0` |
-| Handling with a block | `ن = ف() والا خ:` then `حالات خ:`, and the last line is the value |
-| Passing the failure on | `ن = جرّب ف()` |
-| Clean-up on failure only | `خاتمه_عند_خطأ ...` |
+| Your error names | `errors:` then one name per line |
+| A function that can fail | `func f() !i64:` · `return error.name` |
+| Fallback value | `n = f() iferr 0` |
+| Handling with a block | `n = f() iferr e:` then `match e:`, and the last line is the value |
+| Passing the failure on | `n = try f()` |
+| Clean-up on failure only | `err_closure ...` |
 | Runtime errors | Index outside a list, division by zero, overflowing the type's width: code 3, cannot be handled |
 
 ## Memory
 
 | Purpose | Syntax |
 |---|---|
-| Free | `حرر(س)` |
-| On leaving the block | `خاتمه حرر(س)` (in reverse order, on every exit) |
-| Arena | `س_ = ساحة(الافتراضي)` · `خاتمه اعد(س_)` · `تقسيم(ن, " ", س_)` |
-| Pointer | `م = جديد(نقطة(1, 2))` · `محتوى(م).س` · `حرر(م)` |
-| Find what was not freed | `meem برنامج.م --debug-mem` |
-| A forgotten local allocation in a function | compile error `E0472`: `خاتمه حرر(ن)` or `ارجع ن` |
+| Free | `free(x)` |
+| On leaving the block | `closure free(x)` (in reverse order, on every exit) |
+| Arena | `x_ = arena(default)` · `closure reset(x_)` · `split(n, " ", x_)` |
+| Pointer | `m = new(point(1, 2))` · `deref(m).x` · `free(m)` |
+| Find what was not freed | `meem program.m --debug-mem` |
+| A forgotten local allocation in a function | compile error `E0472`: `closure free(n)` or `return n` |
 
 ## Modules and C
 
 | Purpose | Syntax |
 |---|---|
-| Standard module | `استورد رياضيات` then `رياضيات.جذر(2.0)` |
-| Collections library | `استورد مجموعات` · `كومة_من([3, 1])` (heap) · `طابور_من(...)` (queue) · `مجموعة_من(...)` (set) |
-| A file next to yours | `استورد مساعد` (loads `مساعد.م`) |
-| A function from C | `خارجي داله طول_c(ن نص) طبيعي64 باسم "strlen"` |
-| Raw memory | `خطر:` then `احجز_خام(عدد32, 4)` |
+| Standard module | `import math` then `math.sqrt(2.0)` |
+| Collections library | `import collections` · `stack_of([3, 1])` (heap) · `queue_of(...)` (queue) · `set_of(...)` (set) |
+| A file next to yours | `import msaad` (loads `msaad.m`) |
+| A function from C | `extern func length_c(n str) u64 as "strlen"` |
+| Raw memory | `danger:` then `alloc_raw(i32, 4)` |
 
 ## Commands
 
 | Purpose | Command |
 |---|---|
-| Run | `meem برنامج.م` · with arguments: `meem برنامج.م -- ا ب` |
-| Build a standalone file | `meem build برنامج.م -o برنامج` · dynamically: `--dynamic` |
-| Check without running | `meem --check برنامج.م` · for tools: `--check --json` |
+| Run | `meem program.m` · with arguments: `meem program.m -- a b` |
+| Build a standalone file | `meem build program.m -o program` · dynamically: `--dynamic` |
+| Check without running | `meem --check program.m` · for tools: `--check --json` |
 | Strict | `--strict` (warnings become errors) · `--strict-memory` (whatever is not proven freed is an error) |
 | What the compiler cannot prove | `--warn-unproven` (out of the default mode since 0.17) |
-| Memory detector | on by default in `meem برنامج.م` · without it: `--release` · in a built file: `build --debug` · with the leak report: `--debug-mem` |
+| Memory detector | on by default in `meem program.m` · without it: `--release` · in a built file: `build --debug` · with the leak report: `--debug-mem` |
 | Forbid the unsafe | `--no-unsafe` · `--no-ffi` · `--no-system` |
 | Version and self-test | `meem --version` · `meem --self-test` |
 
@@ -112,4 +112,4 @@ A summary of the syntax without explanations; the explanations are in [Learn Mee
 
 </div>
 
-<Example file="guide/ورقة_غش.م" title="ورقة_غش.م" />
+<Example file="guide/cheatsheet.me" title="ورقة_غش.م" />

@@ -1,0 +1,81 @@
+---
+title: "Migrating from 0.16 to 0.17"
+description: "What changed between Meem 0.16 and 0.17: trait and impl reserved, warnings that became errors, --warn-unproven, traits and the collections library."
+keywords: ["migration","upgrade","0.17"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.16-to-0.17.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.17.0), the design `design-generics.md` (section 5, items 6 and 7 of section 15, and the recommendations of section 16), and the owner's decision on warnings (2026-11-09, in the repository's CLAUDE.md). **Before 1.0, the better design wins over compatibility** (`deprecation-policy.md`).
+
+## What breaks
+
+### 1. Two reserved words: `trait` and `impl`
+
+They cannot be the name of a variable, a function, a field or a type. **The fix:** give the name another name.
+
+### 2. Thirteen warnings became compile errors
+
+The new rule: **a confirmed or important problem is a compile error, not a warning**. A program that used to compile and print
+a warning now stops with code 2:
+
+| ID | What was a warning and became an error |
+|---|---|
+| `E0259` | Importing a standard module with the same name as a file in the folder |
+| `E0262` | A new assignment to a name mentioned in a `closure` |
+| `E0263` | A name reserved for a builtin |
+| `E0264` | An array's written size differs from the number of its elements |
+| `E0265` | A function defined again |
+| `E0266` | A path in a function ends without returning a value |
+| `E0267` | A repeated value in `match` |
+| `E0269` | A repeated key in a map literal |
+| `E0271` | A definition that shadows an imported name |
+| `E0272` | An ignored result of `new` |
+| `E0274` | An expression that does nothing as a statement on its own |
+| `E0275` | Code that never runs |
+| `E0476` | **A variable named after a function or a type** (a warning in 0.16.0) |
+
+**The fix:** all of them are real defects, and each has a hint that names the alternative; fix the source. `E0266` is now caught at compile time
+instead of showing up at run time.
+
+### 3. Eleven warnings left the default mode
+
+What the compiler cannot prove, together with what the compiler used to mark `advisory` (a deliberate pattern in correct programs), is no longer shown
+by default. It appears with **`--warn-unproven`**:
+
+`E0260`, `E0261`, `E0268`, `E0270`, `E0273`, `E0276`, `E0400`, `E0452`, `E0471`, `E0473`, `E0514`.
+
+**The effect:** the `stderr` of programs that used to print these warnings is cleaner. **No fix is needed**; to see them,
+pass the option. The full table with the reasons is in `release-0.17.0.md` in the compiler repository.
+
+### 4. `--strict-memory` is the default for the standard library
+
+The `stdlib/` modules are now compiled at the second level: `E0471` and `E0473` are errors in them. **No effect on your program** unless
+you pass `--strict-memory` yourself.
+
+## What is added without breaking
+
+**Traits** (design-generics section 5): `trait` and `impl`, automatic derivation, the standard traits, the constraint on a
+type parameter, `==` for the tagged union, and map keys of the programmer's type. The details and examples are in
+[Generics: functions, structs and enums](/docs/language/generics/).
+
+<HBExample id="migration/0.16-to-0.17.md#1" />
+
+**The `collections` library**, written in Meem: a stack, a queue and a set.
+
+<HBExample id="migration/0.16-to-0.17.md#2" />
+
+**Two new options:** `--warn-unproven` and `--strict-memory`.
+
+## For tools (the editor and the website)
+
+- Two new words to highlight: `trait` and `impl` (their roles are `trait_definition` and `implements` in `--list-keywords --json`).
+- `--list-keywords --json`: `features` gains `traits` and `collections-library`.
+- `--check --json`: errors `E0516`–`E0533`; and errors that used to show as `warning` are now `error` (the table above).
+- There are far fewer default warnings: a tool that shows all of them needs `--warn-unproven` to stay as it was.

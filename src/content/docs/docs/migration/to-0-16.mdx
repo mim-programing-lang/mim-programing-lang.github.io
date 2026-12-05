@@ -1,0 +1,84 @@
+---
+title: "Migrating from 0.15 to 0.16"
+description: "What changed between Meem 0.15 and 0.16: generic structs and enums, and explicit type arguments."
+keywords: ["migration","upgrade","0.16"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.15-to-0.16.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.16.0), and the design `design-generics.md` (sections 3 and 8, and questions 1, 2 and 9). **Before 1.0, the better design wins over compatibility** (`deprecation-policy.md`). **No new reserved word in this release** (`trait` and `impl` are for 0.17).
+
+## What breaks
+
+**A new warning: a variable named after a function** (question 2 of the design). It used to be accepted with no message; it now warns with `E0476`, as
+a variable named after a type has since 0.14 (shown here in today's syntax):
+
+```meem nocheck
+func calc(a i64) i64:
+    return a * 2
+calc = 5          // [semantic warning E0476] the variable 'calc' has the name of the function 'calc'
+```
+
+The warning is **advisory**: the program compiles and runs as before (the variable and the function stay distinct: `calc` is a value and `calc(3)`
+a call). It is needed because after 0.16 `f[0]` may be indexing or type arguments, so a shared name is ambiguous. **To silence it:** give
+the variable another name. (Since 0.17.0 it is a compile error.)
+
+Apart from that nothing breaks: 0.15 programs compile with no change.
+
+## What is added without breaking
+
+**Generic structs** (section 3 of design-generics.md): `struct Name[T]:` with type parameters in the types of its fields, and construction
+infers them from the field values:
+
+<HBExample id="migration/0.15-to-0.16.md#1" />
+
+- `Pair[str, i64]` and `Pair[f64, bool]` are two different types, each with its own copy and layout.
+- **Explicit type arguments** (question 1) when the values do not settle them: `Box[i64]([])` and `Pair[str, f64]("length", 2.5)`.
+  A comma inside `[` after the name of a generic type is not indexing, so there is no ambiguity.
+- Named values infer them too: `Pair(first = 3, second = "three")`.
+- Recursion through `pointer` or `list` with the same parameters: `next pointer[Node[T]]`.
+
+**Generic enums**: `enum Name[T]:` with type parameters in its members' payloads:
+
+<HBExample id="migration/0.15-to-0.16.md#2" />
+
+- Explicit construction `Result[i64].done(5)`, and inferred `Result.done(5)` from the payload's type.
+- **In `match`, the template's name is written without arguments** (`case Result.done(q)`), and completeness is checked for each copy.
+
+**Instance names are stable**, derived from the types and not from a counter (`Pair[str,i64]`): the IR and the trace read well, and the names stay
+the same between two builds.
+
+**New errors and warnings:**
+
+| ID | Case |
+|---|---|
+| `E0506` | A type parameter could not be inferred (an empty list, for example): write it explicitly |
+| `E0507` | The number of type arguments does not match the definition |
+| `E0508` | The generic's copying never ends (depth limit 10): each copy asks for a bigger type |
+| `E0509` | A type parameter repeated in the definition |
+| `E0510` | A type parameter with the name of a builtin type |
+| `E0511` | A `cstruct` cannot be generic |
+| `E0512` | A field with no type in a generic struct |
+| `E0513` | Type arguments are types, not numbers |
+| `E0514` | **Advisory warning**: a generic name went above 256 copies |
+| `E0515` | An external function (`extern`) cannot be generic |
+| `E0476` | **Advisory warning** (existing, and widened): a variable named after a function, not only after a type |
+
+## What stays postponed
+
+- **Constraints** (`trait` and `impl`) are for 0.17: so the error appears when copying with a type that does not support the operation, not at the definition.
+- The `collections` library (stack, queue, set), with the constraints.
+- A pointer to a generic function (taking it as a value without calling it).
+
+## For tools (the editor and the website)
+
+- `--list-keywords --json`: `features` gains `generic-types` and `explicit-type-arguments`.
+- `--check --json`: errors `E0506`–`E0515` show with their correct types.
+- Highlighting: no new word; `[` and `]` are punctuation with no special colour, and type parameter names are ordinary names.
+- The names of instance types show in messages as they are written (`Pair[str, i64]`).

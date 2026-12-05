@@ -1,0 +1,62 @@
+---
+title: "Migrating from 0.12 to 0.13"
+description: "What changed between Meem 0.12 and 0.13: the compiler frees temporaries, new allocation warnings, and the memory report."
+keywords: ["migration","upgrade","0.13"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.12-to-0.13.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.13.0), and the design
+`design-memory-visibility.md` with the owner's decisions (2026-11-07). **Before 1.0, the better design
+wins over compatibility** (`deprecation-policy.md`). This release **breaks no correct program**:
+what changes is new warnings, a value that `remove` returns, and the memory report.
+
+## What changes
+
+| In 0.12 | In 0.13.0 | What to do |
+|---|---|---|
+| A function builds a string or a list in a local and does not free it | Warning `E0472` «the string 'n' is allocated on every call of 'f' and never freed: it stays until the program exits» (a compile error in 0.14.0) | `closure free(n)` after the allocation, or `return n` if it belongs to the caller |
+| A top-level loop assigns a string or a container to a variable on every turn and does not free the previous one | Warning `E0471` «no proof that … is freed: it is allocated on every turn...» (it was `E0270` with `--strict` only, for strings only) | `closure free(x)` in the loop's body, or create it once before the loop |
+| `free(x)` in one branch only, or after a `return`/`try` that may come first | `E0471` «...freed on some paths and not others» or «...before the free line» | `closure free(x)` next to the allocation covers every exit |
+| `k = split(...)` then `free(k)` | `E0473`: the parts stay | An arena for the split: `split(..., x)` and `closure reset(x)`, and `copy(k[0])` for what you need after it |
+| `remove(map, key)` returns nothing | It returns the removed value | Nothing (the statement as it is stays correct); if the value is a string or a container you do not need: `q = remove(d, k)` then `free(q)` |
+| `copy(n)` on a string: compile error `E0063` | An independent string with its own buffer | What is returned from a structure that will be freed is copied: `return copy(words[0])` |
+| The `--debug-mem` report names the ten largest places | It names all of them (up to 256), and what was allocated inside a function with the calling line: «line 2 (called from line 7): 3 blocks» | A tool that reads the report: a place's line may carry «(called from ...)» (`tools-contract.md` in the compiler repository) |
+| A leak does not change the exit code | As before, and with `--debug-mem=fail` code **4** | In tests: `meem program.me --debug-mem=fail` |
+| `for` over a list that the loop's body frees: a crash in detector mode | `E0429` (or `E0428` through the same name), and over a string `E0430` | Do not free what the loop goes over inside it; free it after |
+
+## What is added without breaking
+
+- **The compiler gives temporaries back by itself**: what is built with no name and consumed by something that does not keep it (`print`, `len`, `contains`, `parse`, comparisons,
+  the parts of `+`, a map key, `for`, and your function if it does not keep its parameter). `n += a + b` writes into `n`'s buffer directly. Nothing for you to write.
+- **The promise**, with its limits, is in `memory-safety.md` section 0 in the compiler repository.
+
+## Examples
+
+```meem nocheck
+func describe(v i64) i64:
+    n = "value " + str(v)
+    return len(n)
+```
+
+In 0.12 there is no warning (and the string stays on every call). In 0.13.0 it is `E0472`. The correct form (in today's syntax):
+
+```meem nocheck
+func describe(v i64) i64:
+    n = "value " + str(v)
+    closure free(n)
+    return len(n)
+```
+
+Or with no name, so the compiler gives it back: `return len("value " + str(v))`.
+
+## Tools
+
+No automatic migration: the warnings were advisory (`--strict` does not raise them to an error) until 0.14.0, and fixing each is one line its writer decides (where it is freed
+and whether it is returned). The reference programs that leaked for no testing purpose were migrated with a `closure free` line (`features/closure`, `features/map_tjzya`).

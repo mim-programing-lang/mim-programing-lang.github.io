@@ -1,0 +1,45 @@
+---
+title: "The module random"
+description: "The random module: seeding, random integers and random floats."
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="stdlib/random.md" />
+
+**Generated** from the doc comments in `stdlib/random.me` (`meem --list-module random --json`). It is imported with `import random`
+and its functions are called as `random.fn(...)`. The longer explanation and its examples are in `stdlib.md` in the compiler repository.
+
+## `seed`
+
+**Signature:** `seed(n i64)` ← `void`
+
+Fixes the generator's seed: what is drawn after it is one known sequence for that seed. Call it
+once at the start of the program for results that repeat.
+usage: seed(42)
+
+<HBExample id="stdlib/random.md#1" />
+
+## `randint`
+
+**Signature:** `randint(from_ i64, to i64)` ← `i64`
+
+A random integer between `from_` and `to`, **both included**, each value equally likely.
+`from_` greater than `to` is a runtime error.
+(Unlike range(from_, to), which excludes its end: for a random index in a list write
+randint(0, len(items) - 1).)
+
+<HBExample id="stdlib/random.md#2" />
+
+## `float`
+
+**Signature:** `float()` ← `f64`
+
+A random fraction greater than or equal to 0 and less than 1, with the full precision of the
+fraction (53 bits).
+
+<HBExample id="stdlib/random.md#3" />

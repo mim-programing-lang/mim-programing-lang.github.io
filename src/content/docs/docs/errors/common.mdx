@@ -1,0 +1,189 @@
+---
+title: "Common errors: the cause and the fix"
+description: "The most common Meem errors, each with an example that causes it and one that fixes it."
+keywords: ["error","errors","fix"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="errors/common.md" />
+
+Each error has an example that causes it (the output as the compiler prints it, with its exit code) and an example that fixes it; both are run.
+The full catalog of every message is in [The catalog of error and warning messages](/docs/errors/catalog/). Code 2: a compile error, nothing was run; code 3: a runtime error,
+and what was printed before it stays.
+
+## A string with a number in `+`
+
+**Causes it:**
+
+<HBExample id="errors/common.md#1" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#2" />
+
+## Forgetting `:` after the condition
+
+**Causes it:**
+
+<HBExample id="errors/common.md#3" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#4" />
+
+## Indentation that does not match
+
+**Causes it:**
+
+<HBExample id="errors/common.md#5" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#6" />
+
+## An undefined variable (or a misspelling)
+
+**Causes it:**
+
+<HBExample id="errors/common.md#7" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#8" />
+
+## Changing a variable's type
+
+**Causes it:**
+
+<HBExample id="errors/common.md#9" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#10" />
+
+## Calling a function before its definition
+
+**Causes it:**
+
+<HBExample id="errors/common.md#11" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#12" />
+
+## An index outside the list
+
+**Causes it:**
+
+<HBExample id="errors/common.md#13" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#14" />
+
+## A key missing from the map
+
+**Causes it:**
+
+<HBExample id="errors/common.md#15" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#16" />
+
+## Division by zero
+
+**Causes it:**
+
+<HBExample id="errors/common.md#17" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#18" />
+
+## A float in an integer variable
+
+**Causes it:**
+
+<HBExample id="errors/common.md#19" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#20" />
+
+## Converting a string to a number without handling the failure
+
+`parse(str, i64)` has the type `!i64`: the string may not be a number, so it is handled where it is.
+
+**Causes it:**
+
+<HBExample id="errors/common.md#21" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#22" />
+
+## Ignoring the result of a function that can fail
+
+**Causes it:**
+
+<HBExample id="errors/common.md#23" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#24" />
+
+## `try` in a function that returns no error
+
+**Causes it:**
+
+<HBExample id="errors/common.md#25" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#26" />
+
+## A function that does not return on every path
+
+**Causes it:**
+
+<HBExample id="errors/common.md#27" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#28" />
+
+## Comparing lists directly
+
+**Causes it:**
+
+<HBExample id="errors/common.md#29" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#30" />
+
+## Freeing twice
+
+**Causes it:**
+
+<HBExample id="errors/common.md#31" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#32" />
+
+## An unsafe operation outside `danger`
+
+**Causes it:**
+
+<HBExample id="errors/common.md#33" />
+
+**Fixes it:**
+
+<HBExample id="errors/common.md#34" />

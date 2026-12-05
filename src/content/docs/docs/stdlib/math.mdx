@@ -1,0 +1,331 @@
+---
+title: "The module math"
+description: "The math module: roots, powers, rounding, trigonometry, logarithms and number formatting."
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="stdlib/math.md" />
+
+**Generated** from the doc comments in `stdlib/math.me` (`meem --list-module math --json`). It is imported with `import math`
+and its functions are called as `math.fn(...)`. The longer explanation and its examples are in `stdlib.md` in the compiler repository.
+
+## `sqrt`
+
+**Signature:** `sqrt(x f64)` ← `f64`
+
+The square root. A negative number: runtime error.
+
+<HBExample id="stdlib/math.md#1" />
+
+<HBExample id="stdlib/math.md#2" />
+
+## `pow`
+
+**Signature:** `pow(base f64, exponent f64)` ← `f64`
+
+The base raised to the power.
+
+<HBExample id="stdlib/math.md#3" />
+
+<HBExample id="stdlib/math.md#4" />
+
+## `abs`
+
+**Signature:** `abs(x f64)` ← `f64`
+
+The absolute value of a fraction.
+
+<HBExample id="stdlib/math.md#5" />
+
+## `abs_int`
+
+**Signature:** `abs_int(n i64)` ← `i64`
+
+The absolute value of an integer. The smallest integer: runtime error (it has no positive twin).
+
+<HBExample id="stdlib/math.md#6" />
+
+## `floor`
+
+**Signature:** `floor(x f64)` ← `i64`
+
+The largest integer that does not exceed x. Outside the integer range: runtime error.
+
+<HBExample id="stdlib/math.md#7" />
+
+<HBExample id="stdlib/math.md#8" />
+
+## `ceil`
+
+**Signature:** `ceil(x f64)` ← `i64`
+
+The smallest integer not less than x. Outside the integer range: runtime error.
+
+<HBExample id="stdlib/math.md#9" />
+
+<HBExample id="stdlib/math.md#10" />
+
+## `round`
+
+**Signature:** `round(x f64)` ← `i64`
+
+The nearest integer; a half goes away from zero. Outside the integer range: runtime error.
+
+<HBExample id="stdlib/math.md#11" />
+
+<HBExample id="stdlib/math.md#12" />
+
+<HBExample id="stdlib/math.md#13" />
+
+## `trunc`
+
+**Signature:** `trunc(x f64)` ← `i64`
+
+The integer part of the fraction, dropping what is after the point (towards zero): it was
+`count(x)` before 0.12.0. Outside the i64 range, or not a number: runtime error.
+
+<HBExample id="stdlib/math.md#14" />
+
+<HBExample id="stdlib/math.md#15" />
+
+## `round_to`
+
+**Signature:** `round_to(x f64, places i64)` ← `f64`
+
+Rounds to a number of decimal places (0 to 15). Anything else: runtime error.
+
+<HBExample id="stdlib/math.md#16" />
+
+<HBExample id="stdlib/math.md#17" />
+
+## `min`
+
+**Signature:** `min(a f64, b f64)` ← `f64`
+
+The smaller of two fractions.
+
+<HBExample id="stdlib/math.md#18" />
+
+## `max`
+
+**Signature:** `max(a f64, b f64)` ← `f64`
+
+The larger of two fractions.
+
+<HBExample id="stdlib/math.md#19" />
+
+## `min_int`
+
+**Signature:** `min_int(a i64, b i64)` ← `i64`
+
+The smaller of two integers.
+
+<HBExample id="stdlib/math.md#20" />
+
+## `max_int`
+
+**Signature:** `max_int(a i64, b i64)` ← `i64`
+
+The larger of two integers.
+
+<HBExample id="stdlib/math.md#21" />
+
+## `sin`
+
+**Signature:** `sin(angle f64)` ← `f64`
+
+The sine of the angle (in radians).
+
+<HBExample id="stdlib/math.md#22" />
+
+## `cos`
+
+**Signature:** `cos(angle f64)` ← `f64`
+
+The cosine of the angle (in radians).
+
+<HBExample id="stdlib/math.md#23" />
+
+## `tan`
+
+**Signature:** `tan(angle f64)` ← `f64`
+
+The tangent of the angle (in radians).
+
+<HBExample id="stdlib/math.md#24" />
+
+## `asin`
+
+**Signature:** `asin(x f64)` ← `f64`
+
+The angle whose sine is x (in radians). x outside [-1, 1]: runtime error.
+
+<HBExample id="stdlib/math.md#25" />
+
+## `acos`
+
+**Signature:** `acos(x f64)` ← `f64`
+
+The angle whose cosine is x (in radians). x outside [-1, 1]: runtime error.
+
+<HBExample id="stdlib/math.md#26" />
+
+## `atan`
+
+**Signature:** `atan(x f64)` ← `f64`
+
+The angle whose tangent is x (in radians).
+
+<HBExample id="stdlib/math.md#27" />
+
+## `atan2`
+
+**Signature:** `atan2(y f64, x f64)` ← `f64`
+
+The angle of the point (x, y) from the horizontal axis (in radians, between -pi and pi). The
+order is y then x.
+
+<HBExample id="stdlib/math.md#28" />
+
+## `to_radians`
+
+**Signature:** `to_radians(degrees f64)` ← `f64`
+
+Turns degrees into radians.
+
+<HBExample id="stdlib/math.md#29" />
+
+## `to_degrees`
+
+**Signature:** `to_degrees(radians f64)` ← `f64`
+
+Turns radians into degrees.
+
+<HBExample id="stdlib/math.md#30" />
+
+## `log`
+
+**Signature:** `log(x f64)` ← `f64`
+
+The natural logarithm. A non-positive number: runtime error.
+
+<HBExample id="stdlib/math.md#31" />
+
+## `log10`
+
+**Signature:** `log10(x f64)` ← `f64`
+
+The logarithm to base 10. A non-positive number: runtime error.
+
+<HBExample id="stdlib/math.md#32" />
+
+## `log2`
+
+**Signature:** `log2(x f64)` ← `f64`
+
+The logarithm to base 2. A non-positive number: runtime error.
+
+<HBExample id="stdlib/math.md#33" />
+
+## `exp`
+
+**Signature:** `exp(x f64)` ← `f64`
+
+Euler's number raised to x.
+
+<HBExample id="stdlib/math.md#34" />
+
+## `gcd`
+
+**Signature:** `gcd(a i64, b i64)` ← `i64`
+
+The greatest common divisor of two integers (the sign is dropped; zero with n gives n).
+
+<HBExample id="stdlib/math.md#35" />
+
+<HBExample id="stdlib/math.md#36" />
+
+## `lcm`
+
+**Signature:** `lcm(a i64, b i64)` ← `i64`
+
+The least common multiple of two integers (zero if either is zero).
+
+<HBExample id="stdlib/math.md#37" />
+
+## `is_nan`
+
+**Signature:** `is_nan(x f64)` ← `bool`
+
+Is the value "not a number" (the result of an undefined operation such as 0.0 / 0.0)?
+
+<HBExample id="stdlib/math.md#38" />
+
+## `is_inf`
+
+**Signature:** `is_inf(x f64)` ← `bool`
+
+Is the value infinite (positive or negative)?
+
+<HBExample id="stdlib/math.md#39" />
+
+<HBExample id="stdlib/math.md#40" />
+
+## `format_float`
+
+**Signature:** `format_float(x f64, places i64, a allocator)` ← `str`
+
+The fraction as text with a fixed number of places after the point (0 to 100), rounded to the
+nearest value; places outside that range: runtime error.
+The rounding is of the value actually stored (binary), and on an exact tie to the even digit:
+format_float(0.125, 2) gives 0.12, and format_float(2.675, 2) gives 2.67 because 2.675 is stored
+slightly below it. The result fills the places with zeros: format_float(2, 3) gives 2.000.
+The text comes from the allocator `a` if passed, otherwise from the default.
+
+The last allocator argument is optional: when it is left out, the default one is used.
+
+<HBExample id="stdlib/math.md#41" />
+
+<HBExample id="stdlib/math.md#42" />
+
+<HBExample id="stdlib/math.md#43" />
+
+<HBExample id="stdlib/math.md#44" />
+
+<HBExample id="stdlib/math.md#45" />
+
+## `format_int`
+
+**Signature:** `format_int(n i64, width i64, zeros bool, a allocator)` ← `str`
+
+The integer as text in a width of at least `width` characters (0 to 100): padded on the left with
+spaces, or with zeros after the sign when `zeros` is true. A number longer than the width is left
+as it is; a width outside the range is a runtime error (since 0.8.0).
+The text comes from the allocator `a` if passed, otherwise from the default.
+
+The last allocator argument is optional: when it is left out, the default one is used.
+
+<HBExample id="stdlib/math.md#46" />
+
+<HBExample id="stdlib/math.md#47" />
+
+<HBExample id="stdlib/math.md#48" />
+
+<HBExample id="stdlib/math.md#49" />
+
+## `pi` (const)
+
+Type: `f64`. The ratio of a circle's circumference to its diameter. example: pi  ←  3.141592653589793
+
+<HBExample id="stdlib/math.md#50" />
+
+## `e` (const)
+
+Type: `f64`. The base of the natural logarithm (Euler's number). example: e  ←  2.718281828459045
+
+<HBExample id="stdlib/math.md#51" />

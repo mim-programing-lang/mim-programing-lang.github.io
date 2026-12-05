@@ -1,0 +1,36 @@
+---
+title: "Statements"
+description: "Assignment, constants, if, while, for, match, closure and global in Meem."
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/04-statements.md" />
+
+**The rule.** One statement per line. A block starts after `:` with indentation. **Scope is function scope**: `if`, `while` and `for` do not create
+a scope (`semantics.md` in the compiler repository).
+
+| Statement | Form |
+|---|---|
+| Assignment | `x = value`, with a type `x i64 = value`, and compound `+=` `-=` `*=` `/=` `%=` |
+| Constant | `const limit = 10` (never assigned again) |
+| Condition | `if ...:` then `elif ...:` then `else:` |
+| Conditional loop | `while ...:` |
+| Loop over items | `for i in range(from, to)`, or a list, an array, a string (its characters), a map (its keys) or a slice |
+| Leaving and skipping | `stop`, `skip` |
+| Matching | `match value:` then `case a:` or `case a or b:` or `case _:` |
+| Deferring | `closure statement`: runs on leaving the block, in reverse order |
+| A global variable inside a function | `global x` before assigning to it |
+
+<HBExample id="language/04-statements.md#1" />
+
+**Known limits.** `range(end)`, `range(start, end)` and `range(start, end, step)` do not include the end, and they are
+for `for` only. No `for` with an index and an element together.
+
+**Possible errors.**
+
+<HBExample id="language/04-statements.md#2" />

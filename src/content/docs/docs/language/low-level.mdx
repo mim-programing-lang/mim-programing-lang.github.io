@@ -1,0 +1,43 @@
+---
+title: "The low-level layer: danger, slices and pointers"
+description: "The danger region: raw blocks, slices, pointers, convert and unchecked."
+keywords: ["pointer","pointers","slice","danger"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/09-low-level.md" />
+
+**The rule (since 0.7.0).** Raw memory operations go inside `danger:` (a block) or a `danger func`, and `--no-unsafe` forbids them. The details and the design
+decisions are in `low-level.md` in the compiler repository.
+
+| Form | Where | What it does |
+|---|---|---|
+| `alloc(type, count[, m])` | Anywhere | A zeroed block as a **slice** `slice[type]`, with bounds checks; `free(s[, m])` |
+| `try_alloc(...)` | Anywhere | The same, but `!slice[type]`: on failure `error.OutOfMemory` (since 0.7.0) |
+| `alloc_raw(type, count[, m])` | `danger` | The block as a pointer `pointer[type]`, indexed `m[f]` with no check (`--debug-mem` checks it) |
+| `slice(m, len)` and `raw_slice(p, type, len)` | `danger` | A slice over a pointer or over memory from C |
+| `chunk(s, from, to)` | Anywhere | A part of a slice, checked |
+| `convert(value, type)` | `danger` | A pointer to a pointer, a pointer to `raw_pointer` and back, and a slice to a slice |
+| `size_of(type)` | Anywhere | The bytes of an element |
+| `unchecked expression` | `danger` | Indexing with no bounds check, and a numeric conversion that truncates with no range check (`unchecked u8(x)`) |
+| `new(value[, m])`, `deref(m)` and `free(m)` | Anywhere | One slot on the heap |
+
+The sized numbers (`i8` to `u64`, `byte`, `f32`, `f64`) are full value types since 0.12.0
+([Types](/docs/language/types/)): a block's element has its type, writing into it takes a value of its type or of a type that widens to it safely, and narrowing is explicit
+(`i32(x)`) and checks the range (runtime error `E0328`), except inside `unchecked`, where it truncates. A literal outside the type's range is a compile error (`E0457`).
+
+<HBExample id="language/09-low-level.md#1" />
+
+**Known limits.** No pointer arithmetic (`m + 1`). A pointer carries no length: indexing it outside the block is undefined behaviour in
+a normal run. The detector does not check the bounds of memory from C.
+
+**Possible errors.**
+
+<HBExample id="language/09-low-level.md#2" />
+
+<HBExample id="language/09-low-level.md#3" />

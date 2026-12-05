@@ -13,11 +13,11 @@ meem build برنامجي.م -o برنامجي
 ./برنامجي
 ```
 
-`meem build` compiles the program (and everything it imports) into **a single executable** that runs on a machine without Meem, Python or LLVM. It behaves exactly like `meem برنامجي.م`: the output, input from stdin, exit codes (0, and 3 for a runtime error), runtime error messages, `خطا_قاتل` (fatal error), and `خارجي`.
+`meem build` compiles the program (and everything it imports) into **a single executable** that runs on a machine without Meem, Python or LLVM. It behaves exactly like `meem brnamjy.m`: the output, input from stdin, exit codes (0, and 3 for a runtime error), runtime error messages, `panic` (fatal error), and `extern`.
 
 **Platforms:** Linux x86_64 only, which is what it was built and tested on. Windows and macOS are not available in 1.0, neither for running nor for building.
 
-<Example file="learn/16-build/عدّاد.م" />
+<Example file="learn/build/counter.me" />
 
 ## Options
 
@@ -25,7 +25,7 @@ meem build برنامجي.م -o برنامجي
 |---|---|
 | `-o output` | The name of the output file. Default: the source name without its extension, next to it |
 | `--static` | Static linking: one file with no dependencies at all. **The default** when the program uses no external C library |
-| `--dynamic` | Dynamic linking against the system's C library. **Chosen automatically** for a program that uses, through `خارجي`, a C library other than `libc` and `libm` |
+| `--dynamic` | Dynamic linking against the system's C library. **Chosen automatically** for a program that uses, through `extern`, a C library other than `libc` and `libm` |
 | `--emit-obj` | Stop at the object file (`output.o`) without linking |
 | `--target target` | `x86_64-linux-musl` (static) or `x86_64-linux-gnu` (dynamic) |
 | `--link-arg argument` | An extra argument for the linker; can be repeated |
@@ -46,7 +46,7 @@ Exit codes: 0 the file was built, 2 a compile or link error (no file), 1 a usage
 
 **Dynamic.** At run time the file depends on the system's C library (glibc) and on every C library the program asks for. «مرحبا» is 5 kB (in 0.6; with 0.10.0 it measured 6488 bytes).
 
-A program that uses a C library outside `libc` and `libm` (such as `خارجي "z"`) is linked dynamically against the system's libraries. The resulting file needs that library installed on the machine it runs on, and needs glibc (so it does not run on Alpine) at a version no older than the version of the functions the program used on the build machine. `--static` with it is a compile error.
+A program that uses a C library outside `libc` and `libm` (such as `extern "z"`) is linked dynamically against the system's libraries. The resulting file needs that library installed on the machine it runs on, and needs glibc (so it does not run on Alpine) at a version no older than the version of the functions the program used on the build machine. `--static` with it is a compile error.
 
 Dynamic linking needs neither `gcc` nor development files: the linker links against the shared libraries themselves. A library in an unusual place: `--link-arg -L<folder>`.
 
@@ -59,7 +59,7 @@ Differences from a direct run:
 
 - `MEEM_RC_REPORT` is read **at build time**, not when the file runs.
 - `Ctrl+C`: the signal ends the process, and the shell reports 130.
-- `خارجي` symbols are checked at build time (a compile error at their position), then the linker links them.
+- `extern` symbols are checked at build time (a compile error at their position), then the linker links them.
 
 ## The linking chain
 
@@ -69,7 +69,7 @@ The bundled chain: the mold 2.34.1 linker and the static musl 1.2.5 library, bot
 
 ## The detector in a built file: `--debug` and `--debug-mem`
 
-A built file has **no memory detector** by default (since 0.10.0, while a direct run `meem ب.م` has it). So use after free or a double free through another name in it is undefined behaviour: old output, garbage, or a crash. `meem build ب.م --debug` builds the detector into the file: use after free and double free become runtime errors with the same messages ([E0429](/docs/errors/catalog/#E0429), [E0430](/docs/errors/catalog/#E0430), [E0431](/docs/errors/catalog/#E0431)...). `--debug-mem` does the same and adds a report of what was not freed, at the end, on stderr. A file with the detector is slower and larger.
+A built file has **no memory detector** by default (since 0.10.0, while a direct run `meem b.m` has it). So use after free or a double free through another name in it is undefined behaviour: old output, garbage, or a crash. `meem build b.m --debug` builds the detector into the file: use after free and double free become runtime errors with the same messages ([E0429](/docs/errors/catalog/#E0429), [E0430](/docs/errors/catalog/#E0430), [E0431](/docs/errors/catalog/#E0431)...). `--debug-mem` does the same and adds a report of what was not freed, at the end, on stderr. A file with the detector is slower and larger.
 
 ## The `--json` output
 

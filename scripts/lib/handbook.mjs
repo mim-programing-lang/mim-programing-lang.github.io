@@ -13,7 +13,8 @@ import { root, BuildError } from './meem.mjs';
 export const hbDir = path.join(root, 'handbook-en');
 
 export function hbSource() {
-  return JSON.parse(readFileSync(path.join(hbDir, 'SOURCE.json'), 'utf8'));
+  // the commit of the compiler's handbook this translation follows (handbook/SOURCE.json, written by import-handbook.mjs)
+  return JSON.parse(readFileSync(path.join(root, 'handbook', 'SOURCE.json'), 'utf8'));
 }
 
 /** كل ملفات md في الكتاب، مساراتها نسبةً إلى handbook/. */

@@ -1,0 +1,44 @@
+---
+title: "Migrating from 0.9 to 0.10"
+description: "What changed between Meem 0.9 and 0.10: the memory detector on by default, --release and --debug."
+keywords: ["migration","upgrade","0.10"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.9-to-0.10.md" />
+
+Source: the compiler repository's `CHANGELOG.md` (section 0.10.0). Before 1.0 a minor release carries a change, announced here and in the
+changelog (`deprecation-policy.md`). A correct program, one that does not use memory after freeing it,
+keeps the same output.
+
+## What changes
+
+| In 0.9 | In 0.10.0 | What to do |
+|---|---|---|
+| `meem program.me` with no detector, and `--debug-mem` for the detector and its report | The detector is on by default in a direct run, with no report; `--debug-mem` adds the report at the end | Nothing. To measure performance in a direct run, or for a program that allocates a lot and runs long, add `--release` |
+| `meem build` with no detector, and `--debug-mem` builds it in | As before, and `--debug` builds it in too | Nothing |
+| `--debug`: details of an internal compiler error | The detector as well | A tool that passes `--debug` to trace an internal error gets the detector with it |
+| Using a string, list or map after freeing it through another name: old output or garbage with code 0 | Runtime error `E0429`/`E0430` with code 3 in a direct run | Fix the program: the mistake was in it. In a file built without the detector it stays undefined behaviour |
+| A list or map used through the same name after `free`: a SIGSEGV crash | `E0428` with code 3 in every mode | As above |
+| A string passed to an `extern` function that keeps its address after it returns (`putenv`) | If it is a view (not followed by a zero), the copy is given back after C returns | Pass `c_str(n)` and keep it as long as C keeps it |
+
+## Example
+
+```meem nocheck
+q = [1, 2, 3]
+b = q
+free(q)
+print(b[0])
+```
+
+In 0.9.1 it prints `1` (freed memory) with code 0. In 0.10.0 (shown in today's syntax and message):
+
+```text
+[runtime error E0429] line 4:8 - using the list or the map after it was freed (it was made on line 1 and freed on line 3)
+  print(b[0])
+```

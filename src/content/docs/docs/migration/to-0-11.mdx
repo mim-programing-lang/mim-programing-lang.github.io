@@ -1,0 +1,177 @@
+---
+title: "Migrating from 0.10 to 0.11"
+description: "What changed between Meem 0.10 and 0.11: optional types, error context and error sets."
+keywords: ["migration","upgrade","0.11"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.10-to-0.11.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.11.0), and the design `design-0.11.md`.
+**Before 1.0, the better design wins over compatibility** (`deprecation-policy.md`): what breaks here breaks with no
+compatibility layer, and **`--fix` writes none of it**. Every new message says in its hint what to write.
+
+The biggest break: **a `str` is never `nil`**. Absence is an optional type (`str?`, `i64?`...) checked before use, and the
+whole library has its final signatures: what used to return a sentinel value (`-1`, or `nil` in a string) returns an optional
+type. (At the time the syntax was Arabic; the forms and messages below are shown as they read today.)
+
+## What changes
+
+| In 0.10 | In 0.11.0 | What to do |
+|---|---|---|
+| `x str = nil`, and a `str` that may hold `nil` | `E0252`, with the hint «write the optional type 'str?'» | `x str? = nil`, then `if x != nil:` before using it, or `x iferr "fallback"` |
+| `x = nil` with no type | `E0436` | Write the type: `x str? = nil` |
+| Comparing a value that is never `nil` with `nil` (`n == nil` where it is a `str`) | `E0437` | Remove the check: the value is always there |
+| `read_line()` returned an empty string at the end of input (no different from an empty line) | It returns `str?`: `nil` at the end | `x = read_line() iferr ""` gives the old behaviour, or `if x != nil:` |
+| `find(q, x)` returned `-1` when it found nothing | It returns `i64?` | `find(q, x) iferr -1` gives the old behaviour, or check `!= nil` |
+| `os.env(name)` was an empty string or `nil` | It returns `str?` | `os.env("HOME") iferr ""` |
+| `from_c_str(m)` returned a `str` that might be `nil` | It returns `str?` | As above |
+| `extern ... str_or_nil` | `E0444` | `str?` |
+| `extern ... str` where C returns NULL | Runtime error `E0443` | Declare the return type as `str?` |
+| An optional argument to a builtin that does not accept it (`len(x)` with `x` a `str?`) | `E0440` | Check it first, or `x iferr ""` |
+| `fs.*` with a `nil` path or string: runtime error `E0372`/`E0373` | It cannot be written at all: a string is never `nil` | Nothing |
+| `with` and `from` were ordinary names; `enum`, `errors`, `global` and `private` were contextual words that could be names | Reserved words: `E0433` «'with' is a reserved word and cannot be a name» | Change the name (`with_`, or a more precise name) |
+| A reserved word as a name: `iferr = 3` was accepted, and `closure = 3` gave `E0026` | `E0433` for every reserved word | Change the name. `error` stays an ordinary name except before `.` |
+| `print(e)` and `str(e)`: the name alone (`NotFound`) | The whole error: the name, then the message, then the cause. An error with no context (`return error.x` alone) prints as before | If you need the name alone (a map key, comparing text, a test's output): `error_name(e)`. The comparison `e == error.x` and `match` did not change |
+| `match e:` on an error with no `case _` and not all the names: accepted, or `E0204` in an assignment | `E0449` names the missing names | Add a branch for each missing name, or `case _:` |
+| `case error.PermissionDenied:` on a conversion that never returns it: accepted | `E0451` «the conversion does not return the error 'PermissionDenied'» | Remove the branch |
+| `case _` after all the names | Warning `E0452` (advisory: `--strict` does not raise it; behind `--warn-unproven` since 0.17.0) | Remove it, or keep it to guard against an error added later |
+| `[runtime error E0353] ... unhandled error: NotFound` on one line | The first line with the context, then «raised in» (every mode), «then» for each `try` it passed through (development mode), and the cause | A tool that compares stderr word for word should compare the first line |
+| `meem b.txt` ran a file with any extension (or none) | `E0435`: the main file must be a Meem file, in a run, in `--check` and in `build` | Change the extension to `.me`. `--check --stdin` is not affected |
+| `fs.path_present` (a private function) | Removed | Nothing: it was not public |
+
+## What is added without breaking
+
+- **The optional type `T?`** for integers, floats, `bool`, `char`, `str`, lists, maps, pointers, enums and errors.
+  `if x != nil:` narrows `x` to `T` inside the branch (and after a `return` in an `== nil` branch), and `x iferr fallback` gives
+  the value or the fallback. An optional struct field starts as `nil`. Structs, arrays and slices cannot be optional in 0.11
+  (structs and tuples can since 0.14.0).
+- **Error context:** `return error.name from e with values...`, and `message(e[, m])`, `cause(e)`, `errno(e)` and `error_name(e)`.
+  The context sits in a fixed ring of 64 errors that is never freed and never allocates. Errors from `fs` carry the path and the
+  system error number, and the number conversions the bad text (cut to a fixed length).
+- **Error sets:** the compiler infers them for each function, and an explicit one is optional: `func f(...) !{NotFound, PermissionDenied} str:`, with `E0453`
+  for what is returned outside it.
+- **`closure f() iferr e:`**, **`closure f() iferr _`** and **`closure try f()`** (they used to be `E0022`). `E0454` for leaving an `iferr` block
+  from inside it, and `E0455` for `iferr _` in a statement of its own.
+- **An expression over several lines** inside `()`, `[]` and `{}`, a trailing comma in lists and maps, and `E0434` for a bracket never closed.
+- **`iferr:`** with no name when the error is not needed.
+- **The implicit generic function** (a parameter with an incomplete type such as `list`) is official: one copy for each call type
+  ([Functions](/docs/language/functions/)). It cannot be taken as a value (`E0119`).
+
+What was planned for 0.11 and moved to **0.12.0** by the owner's decision: `Reader`, `Writer` and `read_line`, binary files and file
+information, byte strings, «reallocation», the `errno` bridge (`os.last_error()`), and function pointers that return `!T`.
+
+## Examples
+
+**Absence:**
+
+```meem nocheck
+q = [3, 5, 7]
+m = find(q, 5)
+print(m + 1)
+```
+
+In 0.10 `find` returned an integer. In 0.11.0:
+
+```text
+[semantic error E0130] line 3:9 - the operation '+' is not supported for the types 'i64?' and 'i64'
+```
+
+The correct form:
+
+```meem nocheck
+q = [3, 5, 7]
+m = find(q, 5)
+if m != nil:
+    print("position ", m + 1)
+print(find(q, 9) iferr -1)
+```
+
+```text
+position 2
+-1
+```
+
+**A string is never `nil`:**
+
+```meem nocheck
+x str = nil
+```
+
+```text
+[semantic error E0252] line 1:9 - the type of the assigned value 'nil' does not match the declared type 'str'
+  hint: nil is never of the type 'str': write the optional type 'str?'
+```
+
+**Printing:**
+
+```meem nocheck
+import fs
+n = fs.read_file("missing.txt") iferr e:
+    print("could not read: ", e)
+    print("the name alone: ", error_name(e))
+    ""
+```
+
+In 0.10 the first line was `could not read: NotFound`. In 0.11.0:
+
+```meem nocheck
+could not read: NotFound: missing.txt (system number 2: no file or directory by this name)
+the name alone: NotFound
+```
+
+**Completeness:**
+
+```meem nocheck
+n = parse("12b", i64) iferr e:
+    match e:
+        case error.InvalidFormat:
+            0
+```
+
+In 0.10 it was `E0204` («an 'iferr' block is expected to give a value»). In 0.11.0:
+
+```text
+[semantic error E0449] line 2:5 - the 'match' on the error of 'parse(...)' does not name: OutOfRange
+  hint: add  case error.OutOfRange:  or  case _:
+```
+
+**An unhandled error:**
+
+```meem nocheck
+errors:
+    BadSettings
+func c(n str) !i64:
+    if n == "":
+        return error.BadSettings with "the string is empty"
+    return 1
+func b(n str) !i64:
+    return try c(n) + 1
+try b("")
+```
+
+```text
+[runtime error E0353] line 9:1 - unhandled error: BadSettings: the string is empty
+  raised in: line 5 (c)
+  then:      line 8 (b)
+  then:      line 9
+  try b("")
+```
+
+`--release` (and a built file) prints «raised in» with no «then» lines.
+
+**A reserved word:**
+
+```meem nocheck
+with = 3
+```
+
+```text
+[syntax error E0433] line 1:1 - 'with' is a reserved word and cannot be a name
+  hint: name it with_ or a name that says what is in it.
+```

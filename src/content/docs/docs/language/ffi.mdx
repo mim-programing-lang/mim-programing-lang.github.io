@@ -1,0 +1,42 @@
+---
+title: "Calling C (FFI)"
+description: "Calling C with extern: C types, strings, cstruct, opaque handles and callbacks."
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/10-ffi.md" />
+
+**The rule.** `extern "library" func name(param c_type, ...) c_type as "c_name"` at the top level declares a function from a C library;
+with no library it comes from the C library itself. The types in the signature are C types (their table is in [Lexicon](/docs/language/lexicon/)). The symbol is checked before
+running: a missing one is a compile error with code 2. `--no-ffi` forbids `extern` in the user's program (not in the standard library). The details are in
+`stdlib-design.md` and `low-level.md` in the compiler repository.
+
+- `str` is passed null-terminated; a string returned by C is copied (`owned_str`: copied, then the original is freed with `free`). A `str` is never NULL: C returning
+  NULL is a runtime error (`E0443`); `str?` (since 0.11.0, instead of `str_or_nil`) accepts NULL as a parameter and as a return value, and is nil then.
+- Sized numbers: a value outside the range of `i32` is a runtime error at the call.
+- Since 0.7.0: `cstruct` (C layout, `size_of` matches `sizeof`) and `pointer[cstruct]` in a signature, `c_str` (a `char *`
+  with no copy, with `c_str(n[, m])` and `from_c_str(p)`), and a Meem function passed by name to C (a callback).
+- **Threads through `extern`** (`pthread_create`, `thrd_create`) work in a direct run and built (since 0.12.0), but the runtime state is not
+  thread-safe and a data race is undefined behaviour: what is allowed and what is not is in `memory-safety.md` section 6 in the compiler repository.
+
+<HBExample id="language/10-ffi.md#1" />
+
+**The opaque handle** (since 0.14.0): `cstruct name` with no colon and no fields is an opaque C type (like `struct FILE;` in C), used only as `pointer[name]`, so a file handle and a window handle are two types that do not mix; by value, with `deref` or with `size_of` it is error `E0478`.
+
+<HBExample id="language/10-ffi.md#2" />
+
+**A struct is not passed to C by value** (since 0.14.0 an error with its own message, `E0477`, not a silent wrong result): the compiler does not yet write the ABI rules for passing a struct by value; pass a pointer, or write a small wrapper in C.
+
+<HBExample id="language/10-ffi.md#3" />
+
+**Known limits.** No variadic functions (`printf`). Lists, maps, structs and tuples are not passed by value. `long` in C corresponds to `i64` on Linux x86-64 only (on Windows `long` is 4 bytes: `i32`). A Meem function is passed to
+C by its name, not through a variable. C code that keeps a string pointer after it returns is the declaration writer's responsibility.
+
+**Possible errors.**
+
+<HBExample id="language/10-ffi.md#4" />

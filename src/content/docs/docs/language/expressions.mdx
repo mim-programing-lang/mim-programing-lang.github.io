@@ -1,0 +1,45 @@
+---
+title: "Expressions"
+description: "Operator precedence, integer and float division, comparisons, bit operations, indexing and expressions over several lines."
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/03-expressions.md" />
+
+**The rule.** Precedence from the weakest: `or`, `and`, the comparisons, `|`, `^`, `&`, `<<` `>>`, `+` `-`, `*` `/` `%`, then the unary
+`!` `-` `~`. All are left-associative. Comparisons do not chain. `and` and `or` short-circuit. The table and its details are in
+`semantics.md` <small>(a document in the compiler repository)</small>.
+
+- `/` between two integers truncates toward zero, and `%` takes the sign of the dividend. Division by zero is a runtime error.
+- `+` between two strings joins them; a string with anything else is a compile error: `"x = " + str(3)`, or `concat("x = ", 3)`, or `print("x = ", 3)`.
+- `==` and `!=` work on integers, floats, strings, characters, booleans and pointers; `<` on strings by code point order. **Comparing
+  lists, arrays and maps directly is a compile error** (`E0147`): compare their elements. For a struct and a tagged union, `==` is derived
+  by declaring `impl Equatable` in the type's definition (since 0.17.0, [Generics: functions, structs and enums](/docs/language/generics/)), and `<` with `Comparable`.
+- Bit operations work on integers only (`i64` and its siblings, and `u8`..`u64`), and always wrap.
+- Indexing `q[f]` starts at 0; outside the bounds is a runtime error. `map[key]` for a missing key is a runtime error (check with `contains` or `has`).
+
+<HBExample id="language/03-expressions.md#1" />
+
+**An expression over several lines** (since 0.11.0). While a `(`, `[` or `{` is open, the end of a line does not end the statement if the next
+line is a continuation: deeper than the line the bracket was opened on, or starting with a closing bracket. The indentation of a continuation means nothing, and a comment at the end of
+a line is allowed. A line that is not a continuation after an open bracket means a forgotten bracket, reported on its line. A list or map may have a trailing comma before it closes. A bracket not
+closed by the end of the file is an error at its position (`E0434`).
+
+<HBExample id="language/03-expressions.md#2" />
+
+**Known limits.** No power operator (`math.pow`). No ternary conditional. The comparison `1 < x < 3` is a compile error. And no direct comparison
+of containers, nor of a struct or a tagged union without declaring the trait.
+**Strings are ordered by code point** (`<` and `sort`), not by any language's dictionary order: letters follow the order of the Unicode table, so
+accented and other non-ASCII letters are not in their dictionary places, and capital Latin letters come before small ones. A known, deliberate limit before
+1.0; for another order use `sort_by` with your comparison.
+
+**Possible errors.**
+
+<HBExample id="language/03-expressions.md#3" />
+
+<HBExample id="language/03-expressions.md#4" />

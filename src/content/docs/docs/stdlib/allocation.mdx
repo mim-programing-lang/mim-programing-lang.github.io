@@ -12,29 +12,29 @@ This page comes from the «allocation without naming an allocator» table in the
 
 | Operation | Blocks | Who frees |
 |---|---|---|
-| `س = "ا" + نص(ع)` | 1 | You (`حرر(س)` or an arena). Forbidden in a `بلا_افتراضي` module |
-| Joining two strings passed straight to `اطبع` or a comparison | 0 | Freed on its own |
-| `نص(ع)`, `دمج_نصوص`, `قص`, `استبدال`, `حروف_كبيرة`, `رياضيات.نسق`, `اقرأ()`, `اقرأ_ملف` | 1 | You |
-| A literal list `[ع, ع]`, and `نسخ(ق)` | 2 (header and data) | You |
-| A literal dictionary `{"ك": ع}` | 4 | You |
-| A list of lists `[[ع], [ع]]` | 6, and `حرر` on the outer list leaves 4 | You, deeply, by hand |
-| `تقسيم("ا,ب,ج", ",")` | 5 (the list and 3 strings) | You, and `حرر(the list)` does not free its strings |
-| `مفاتيح(د)` | a list and a copy of each key | You |
-| `قيم(د)`, `نظام.وسائط()` | 2 | You |
-| Inserting a new string key into a dictionary | a copy of the key | The dictionary, on `احذف` or `حرر` |
-| Repeated `ن += "ب"` | grows by doubling | **Nobody:** the old buffer stays (a hundred appends left 4 buffers) |
-| `د["ا"] = [ع]` over an earlier list | 2 | You, before the assignment (otherwise the earlier one leaks) |
-| A view passed to `طول`, `==`, `<`, indexing, `لكل`, a dictionary key, `يوجد`, `عدد()`, `كسر()`, `يحوي`, `بحث`, `يبدأ_بـ` | 0 | — |
+| `x = "ا" + str(z)` | 1 | You (`free(x)` or an arena). Forbidden in a `no_default` module |
+| Joining two strings passed straight to `print` or a comparison | 0 | Freed on its own |
+| `str(z)`, `concat`, `substr`, `replace`, `upper`, `math.format_float`, `read_line()`, `read_file` | 1 | You |
+| A literal list `[z, z]`, and `copy(q)` | 2 (header and data) | You |
+| A literal dictionary `{"ك": z}` | 4 | You |
+| A list of lists `[[z], [z]]` | 6, and `free` on the outer list leaves 4 | You, deeply, by hand |
+| `split("ا,ب,ج", ",")` | 5 (the list and 3 strings) | You, and `free(the list)` does not free its strings |
+| `keys(d)` | a list and a copy of each key | You |
+| `values(d)`, `os.args()` | 2 | You |
+| Inserting a new string key into a dictionary | a copy of the key | The dictionary, on `remove` or `free` |
+| Repeated `n += "ب"` | grows by doubling | **Nobody:** the old buffer stays (a hundred appends left 4 buffers) |
+| `d["ا"] = [z]` over an earlier list | 2 | You, before the assignment (otherwise the earlier one leaks) |
+| A view passed to `len`, `==`, `<`, indexing, `for`, a dictionary key, `has`, `count()`, `float()`, `contains`, `find`, `starts_with` | 0 | — |
 
-A «view» is the result of `جزء`, `قص_الفراغات`, `مسارات.الامتداد`, `مسارات.المجلد` and `مسارات.اسم_الملف`: a string on the bytes of another string, with no copying, living as long as its original string. **In 0.9.1**, passing a view to the operations in the last row allocated a copy that was never given back, every time (one line in [tic-tac-toe](/learn/projects/tictactoe/) kept 1.1 million blocks until exit). That was removed in 0.10.0: the same measurement gives 0 blocks.
+A «view» is the result of `sub`, `trim`, `path.extension`, `path.dir_name` and `path.file_name`: a string on the bytes of another string, with no copying, living as long as its original string. **In 0.9.1**, passing a view to the operations in the last row allocated a copy that was never given back, every time (one line in [tic-tac-toe](/learn/projects/tictactoe/) kept 1.1 million blocks until exit). That was removed in 0.10.0: the same measurement gives 0 blocks.
 
-**This measurement has not been redone on 0.17.1.** What changed after 0.10.0, in the words of the release notes: since 0.13.0 the compiler frees temporaries (anything without a name) wherever it is safe, and `احذف` (delete) on a dictionary returns the removed value; since 0.14.0 a local allocation in a function that is neither freed nor passed out of it is compile error [E0472](/docs/errors/catalog/#E0472). `عدد()` and `كسر()` in the table became `حلل(ن, عدد64)` and `حلل(ن, كسر64)` in 0.12.0, and were not measured on a view.
+**This measurement has not been redone on 0.17.1.** What changed after 0.10.0, in the words of the release notes: since 0.13.0 the compiler frees temporaries (anything without a name) wherever it is safe, and `remove` (delete) on a dictionary returns the removed value; since 0.14.0 a local allocation in a function that is neither freed nor passed out of it is compile error [E0472](/docs/errors/catalog/#E0472). `count()` and `float()` in the table became `parse(n, i64)` and `parse(n, f64)` in 0.12.0, and were not measured on a view.
 
 **How to tell:** `--debug-mem` names the line and the number of blocks, not the operation.
 
 ## Notes on performance
 
-- **Indexing a string by character, `ن[ف]`,** goes through the string from its start on every call: 20 thousand indexings took 2.2 s on one string in 0.9.1 (and 1.74 s instead of 2.56 in the 0.11.0 measurement). `لكل ح في ن` goes through it once.
+- **Indexing a string by character, `n[f]`,** goes through the string from its start on every call: 20 thousand indexings took 2.2 s on one string in 0.9.1 (and 1.74 s instead of 2.56 in the 0.11.0 measurement). `for hh in n` goes through it once.
 - **The default static build (musl)** is slower than `--dynamic` (glibc) by 1.2 to 1.6 times in allocation-heavy programs.
 - **The detector**, which has been on by default in a direct run since 0.10.0, is 0% to 32% slower than `--release` on the benchmark programs in the compiler repository, and memory freed in its mode is not returned to the system. So a long-running program that frees a lot is run with `--release` or built with `meem build`.
 

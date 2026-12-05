@@ -1,0 +1,71 @@
+---
+title: "Migrating from 0.13 to 0.14"
+description: "What changed between Meem 0.13 and 0.14: E0472 a compile error, tuples, enum values, readers and writers."
+keywords: ["migration","upgrade","0.14"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.13-to-0.14.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.14.0), and the designs `design-types-survey.md`
+with the owner's decisions (2026-11-08) and `design-0.11.md` part two. **Before 1.0, the better design wins over compatibility**
+(`deprecation-policy.md`), and there is no `--fix` for these changes. **No new word in the language.**
+
+## What breaks
+
+| In 0.13 | In 0.14.0 | What to do |
+|---|---|---|
+| Warning `E0472` «the string 'n' is allocated on every call of 'f' and never freed» | **A compile error** (code 2): the program does not run | `closure free(n)` after the allocation, or `return n` if it belongs to the caller. It was measured before the change: no false alarm in the reference programs and the handbook's examples (`experiments/e0472-0.14/README.md`) |
+| A parameter, variable, constant or loop variable named `print`, `len` or `append` is accepted, then breaks at its first use without parentheses | Syntax error `E0474` at the definition | Give it another name (`length_`, or a name that says what it holds). A struct field with that name is fine (`x.len`) |
+| A program that imports `fs` and defines a function named `close`, `write`, `write_line`, `flush`, `seek`, `position`, `stdin`, `stdout`, `stderr` or `read_line`... | The shadowing warning `E0271` (an error with `--strict`): the names are now in the module | Give your function another name (`features/closure_iferr` was migrated: `close` became `close_resource`) |
+| `E0116` «a function pointer that returns an error is not supported yet» | Accepted: `func(i64) !i64` | Nothing; the wrapper you wrote to avoid the error can be removed |
+| `E0155` «cannot be passed to C» for a struct by value in `extern` | `E0477`, with the struct-by-value message (it is still an error) | A tool that matches the ID: a struct by value is now `E0477` |
+| `E0438` for an optional struct `point?` | Accepted | Nothing |
+
+## What is added without breaking
+
+- **Tuples**: `func divide(a, b) (quotient i64, remainder i64):` then `return (a / b, a % b)`, and `q, r = divide(7, 2)`, `n.quotient`,
+  and `for (x, y) in places:`. A tuple is a full value ([Types](/docs/language/types/)).
+- **Enum member values and widths**: `enum Status: u16` and `ok = 200` ([Enums](/docs/language/enums/)). An enum with no
+  values is as before: `i64(l)` is its position.
+- **Hexadecimal and binary literals**: `0xFF8800`, `0b1010`.
+- **The opaque struct** `cstruct file_c` for C handles ([Calling C (FFI)](/docs/language/ffi/)).
+- **Readers, writers and binary files** in `fs`, **`os.last_error()`**, and **byte strings** (six builtins)
+  ([The standard library](/docs/stdlib/)).
+- **Warning `E0476`**: a variable or parameter named after a type (`i64 = 3`, or `point = 3` after `struct point`).
+- `size_of(array[f64, 3])`, and compound types with a comma in the type builtins.
+
+## Examples
+
+```meem nocheck
+func describe(v i64) i64:
+    n = "value " + str(v)
+    return len(n)
+```
+
+In 0.13 it is warning `E0472` and it runs. In 0.14.0 it is a compile error. The correct form (in today's syntax):
+
+```meem nocheck
+func describe(v i64) i64:
+    n = "value " + str(v)
+    closure free(n)
+    return len(n)
+```
+
+```meem nocheck
+func build(kind u8, len u8) u8:     // 0.14.0: E0474 on 'len'
+```
+
+It becomes `func build(kind u8, amount u8) u8:`.
+
+## For tools (the editor and the website)
+
+- `--list-keywords --json`: `features` gains `number-bases`, `enum-values`, `opaque-c-struct`, `tuples`, `optional-struct`,
+  `file-reader-writer`, `binary-files`, `text-bytes`, `system-error` and `fallible-function-pointers`; no new word in `keywords`.
+- `--check --json`: `E0472` became `severity: "error"`; and a tuple type shows in messages as text, in the form `(quotient i64, remainder i64)`.
+- Highlighting: the literals `0x[0-9A-Fa-f]+` and `0b[01]+` are numbers.

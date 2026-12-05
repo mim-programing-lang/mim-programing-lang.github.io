@@ -1,0 +1,29 @@
+---
+title: "Structs"
+description: "Structs by value: fields, default values, construction by position or by name."
+keywords: ["struct","structs","field","fields"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/06-structs.md" />
+
+**The rule.** `struct name:` then one field per line: `name type` or `name type = default_value` (the ones with default values come
+last). Construction is `name(values in order)`, or by name `name(field = value)`. A struct is **by value**: assignment and passing copy it.
+A field `x.field` is read and assigned to. `cstruct` is a struct with C layout ([Calling C (FFI)](/docs/language/ffi/)).
+
+<HBExample id="language/06-structs.md#1" />
+
+**Generic structs** (`struct Pair[A, B]:`) and **the `impl` declaration** (traits, and derived `==` and `<`) are in
+[Generics: functions, structs and enums](/docs/language/generics/) (since 0.16.0 and 0.17.0).
+
+**Known limits.** No functions inside a struct (write functions that take it as a parameter; a trait's functions are ordinary functions). A struct that contains itself by value is an error; through `pointer[...]` or
+`list[...]` it is fine. A field with no type is a compile error (since 0.8.0; `--fix` writes its type).
+
+**Possible errors.**
+
+<HBExample id="language/06-structs.md#2" />

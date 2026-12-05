@@ -1,0 +1,27 @@
+---
+title: "Modules"
+description: "Importing standard modules and files, qualified names, as, and private definitions."
+keywords: ["module","modules","import"]
+---
+
+import HBExample from '../../../../components/HBExample.astro';
+import VersionBanner from '../../../../components/VersionBanner.astro';
+import HBSource from '../../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="language/07-modules.md" />
+
+**The rule.** `import name` at the top of the file brings in a standard module or `name.me` next to the file, `import "path/file"` a file by a relative
+path, and `as` gives it another name. What is in the module is used qualified, `module.fn(...)`, or by its name alone if it does not clash.
+`private` before a function, a struct or a constant hides it from whoever imports it. The standard modules: [The standard library](/docs/stdlib/);
+the search and initialisation rules are in `stdlib-design.md` in the compiler repository.
+
+<HBExample id="language/07-modules.md#1" />
+
+**Known limits.** A module is initialised once, in dependency order. No circular imports. The handbook's examples are one file each; importing between
+files is tested in `tests/programs/modules/` and `tests/programs/multi/` in the compiler repository.
+
+**Possible errors.**
+
+<HBExample id="language/07-modules.md#2" />

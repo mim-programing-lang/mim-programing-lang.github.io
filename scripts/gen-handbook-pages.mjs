@@ -1,83 +1,66 @@
-// يولّد صفحات الموقع من الكتاب المرجعي المنسوخ في handbook/ (انظر import-handbook.mjs).
-// النص منقول كما هو؛ الذي يتغير: الأمثلة تصير مكوّن HBExample (شيفرتها من الكتاب ومخرجها من البيان)، والروابط
-// بين صفحات الكتاب تصير روابط الموقع، والروابط إلى وثائق خارج الكتاب تصير نصاً، والعناوين تبدأ من h2.
-// الصفحات المولَّدة تُكتب فوق ما سبق في كل تشغيل؛ لا تُحرَّر باليد.
+// Generates the site's reference pages from the English translation of the handbook in handbook-en/ (translated from the
+// compiler's docs/handbook/, imported verbatim in handbook/ by import-handbook.mjs).
+// The text is taken as it is; what changes: examples become the HBExample component (the code from the handbook and the
+// output from the manifest), links between handbook pages become site links, links to documents outside the handbook
+// become text, and headings start at h2. The generated pages are overwritten on every run; never edit them by hand.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { root } from './lib/meem.mjs';
 import { hbDir, hbSource, parseExamples, assertHandbook } from './lib/handbook.mjs';
-import { applyWording } from './lib/wording.mjs';
 
-// عدد ما غيّرته طبقة الصياغة (scripts/lib/wording.json) لكل صياغة.
-const wordingStats = {};
-const word = (s) => applyWording(s, wordingStats)[0];
-
+const word = (s) => s;
 const { commit } = hbSource();
-
-// إضافات الموقع على نص الكتاب، بأمر صاحب المشروع (2026-10-18)، ومسجَّلة في docs-gaps.md.
-const CORRECTIONS = {
-  // حالة النشر: الكتاب (v0.17.3) كُتب قبل الرفع فيقول عن 0.10.0 و0.17.3 «لم تُنشر»، وقد نُشرتا على الموقع (0.10.0 في
-  // 2026-10-31، و0.17.3 في النشر الموحد). الموقع يكتب حالتهما بصيغة الكتاب نفسه للإصدارات السابقة. وما بينهما لم يُنشر.
-  // مسجَّل في docs-gaps.md.
-  'README.md': [
-    ['يصف **0.17.3**، وقد صدرت (مبنية، **لم تُنشر بعد**)', 'يصف **0.17.3**، وقد صدرت (منشورة على https://meemlang.org)'],
-    ['| 0.10.0 | **صدرت، ولم تُنشر**: `master` بالوسم `v0.10.0` (إيداع `2cdbc13`)، والحزمة `meem-0.10.0-linux-x86_64.tar.xz` في `build/release/`.', '| 0.10.0 | **صدرت** (منشورة على https://meemlang.org): `master` بالوسم `v0.10.0` (إيداع `2cdbc13`)، والحزمة `meem-0.10.0-linux-x86_64.tar.xz`.'],
-    ['| 0.17.3 | **صدرت، ولم تُنشر**: `master` بالوسم `v0.17.3`، والحزمة `meem-0.17.3-linux-x86_64.tar.xz` في `build/release/`.', '| 0.17.3 | **صدرت** (منشورة على https://meemlang.org): `master` بالوسم `v0.17.3`، والحزمة `meem-0.17.3-linux-x86_64.tar.xz`.'],
-  ],
-  // سطران يضيفهما الموقع إلى المصطلحات بأمر صاحب المشروع.
-  'glossary.md': [
-    ['| الملعب | playground |', '| LLVM | LLVM | مكتبة ترجمة يولّد بها المجمّع شيفرة الآلة من البرنامج (الخيار `--emit-ir` يحفظ ما يعطيه لها) |\n| IEEE-754 | IEEE-754 | معيار تمثيل الأعداد الكسرية في الحاسوب؛ `كسر64` في ميم عشري مضاعف الدقة عليه (64 بتاً)، و`كسر32` مفرد الدقة |\n| الملعب | playground |'],
-  ],
-};
+const CORRECTIONS = {};
 const short = commit.slice(0, 7);
 assertHandbook();
 
-// ملف الكتاب ← صفحة الموقع.
+// handbook file -> site page.
 export const PAGES = {
-  'README.md': { slug: 'docs/handbook', title: 'الكتاب المرجعي', drop: ['لوكيل الموقع'] },
-  'language/01-lexicon.md': { slug: 'docs/language/lexicon' },
-  'language/02-types.md': { slug: 'docs/language/types', keywords: ['نوع', 'انواع', 'عدد', 'كسر', 'قائمة', 'قوائم', 'قاموس', 'قواميس'] },
-  'language/03-expressions.md': { slug: 'docs/language/expressions' },
-  'language/04-statements.md': { slug: 'docs/language/statements' },
-  'language/05-functions.md': { slug: 'docs/language/functions', keywords: ['دالة', 'دوال', 'معامل', 'معاملات'] },
-  'language/06-structs.md': { slug: 'docs/language/structs', keywords: ['هيكل', 'هياكل', 'حقل', 'حقول'] },
-  'language/07-modules.md': { slug: 'docs/language/modules', keywords: ['وحدة', 'وحدات', 'استورد'] },
-  'language/08-memory.md': { slug: 'docs/memory/reference', keywords: ['ذاكرة', 'ادارة الذاكرة', 'مخصص', 'مخصصات', 'خاتمه'] },
-  'language/09-low-level.md': { slug: 'docs/language/low-level', keywords: ['مؤشر', 'مؤشرات', 'شريحة', 'خطر'] },
-  'language/10-ffi.md': { slug: 'docs/language/ffi' },
-  'language/11-security.md': { slug: 'docs/language/security' },
-  'language/12-enums.md': { slug: 'docs/language/enums', keywords: ['تعداد', 'تعدادات', 'عضو'] },
-  'language/13-errors.md': { slug: 'docs/language/errors', keywords: ['خطأ', 'اخطاء', 'معالجة الاخطاء', 'جرب', 'والا'] },
-  'language/14-generics.md': { slug: 'docs/language/generics', description: 'الدوال والهياكل والتعدادات المعمّمة بمعاملات نوع تُستنتج من الوسائط أو تُكتب صراحةً، والسمات والقيود بـ«سمة» و«يحقق»، والسمات القياسية والاشتقاق.',  keywords: ['معمم', 'معممة', 'معمّم', 'سمة', 'سمات', 'يحقق', 'قيد', 'قيود'] },
-  'stdlib/README.md': { slug: 'docs/stdlib' },
-  'stdlib/builtins.md': { slug: 'docs/stdlib/builtins', notes: true, keywords: ['اطبع', 'مدمجة', 'مدمجات', 'دالة', 'دوال'] },
-  'stdlib/رياضيات.md': { slug: 'docs/stdlib/math' },
-  'stdlib/نظام.md': { slug: 'docs/stdlib/system' },
-  'stdlib/ملفات.md': { slug: 'docs/stdlib/files' },
-  'stdlib/عشوائي.md': { slug: 'docs/stdlib/random' },
-  'stdlib/مسارات.md': { slug: 'docs/stdlib/paths', keywords: ['مسار', 'مسارات', 'ملف', 'مجلد', 'امتداد'] },
-  'stdlib/مجموعات.md': { slug: 'docs/stdlib/collections', title: 'الوحدة مجموعات', description: 'الكومة والطابور والمجموعة: هياكل معمّمة مكتوبة بميم في الوحدة القياسية «مجموعات»، بدوال بنائها وإضافتها وسحبها.',  keywords: ['مجموعات', 'مجموعة', 'كومة', 'طابور'] },
-  'errors/common.md': { slug: 'docs/errors/common', keywords: ['خطأ', 'اخطاء', 'اصلاح'] },
-  'tools/options.md': { slug: 'docs/tools/options' },
-  'tools/check-json.md': { slug: 'docs/tools/check-json', schema: true },
-  'migration/0.6-to-0.7.md': { slug: 'docs/migration' },
-  'migration/0.16-to-0.17.md': { slug: 'docs/migration/to-0-17', description: 'ما تغيّر بين ميم 0.16 و0.17: «سمة» و«يحقق» كلمتان محجوزتان، وتحذيرات صارت أخطاء ترجمة، وما لا يثبته المجمّع خلف --warn-unproven، والسمات ومكتبة مجموعات.',  keywords: ['ترحيل', 'ترقية', '0.17', 'سمة', 'يحقق', 'تحذيرات', 'warn-unproven'] },
-  'migration/0.15-to-0.16.md': { slug: 'docs/migration/to-0-16', description: 'ما تغيّر بين ميم 0.15 و0.16: الهياكل والتعدادات المعمّمة، ومعاملات النوع الصريحة، وتحذير المتغير باسم دالة.',  keywords: ['ترحيل', 'ترقية', '0.16', 'معمم'] },
-  'migration/0.14-to-0.15.md': { slug: 'docs/migration/to-0-15', description: 'ما تغيّر بين ميم 0.14 و0.15: التعداد بحمولة (الاتحاد الموسوم) وفكّه بـ«حالات»، والدوال المعمّمة بالاستنتاج؛ ولا تغيير كاسر.',  keywords: ['ترحيل', 'ترقية', '0.15', 'تعداد', 'حمولة', 'معمم'] },
-  'migration/0.13-to-0.14.md': { slug: 'docs/migration/to-0-14', description: 'ما تغيّر بين ميم 0.13 و0.14: التسريب المؤكد E0472 خطأ ترجمة، والصفوف والتفكيك، وقيم التعداد وعرضه، والقارئ والكاتب والملفات الثنائية.',  keywords: ['ترحيل', 'ترقية', '0.14', 'صف', 'صفوف', 'تسريب'] },
-  'migration/0.12-to-0.13.md': { slug: 'docs/migration/to-0-13', description: 'ما تغيّر بين ميم 0.12 و0.13: المجمّع يحرر المؤقتات، وتحذيرات الحجز الجديدة، وقيمة ترجعها «احذف»، وتقرير الذاكرة بكل المواضع.',  keywords: ['ترحيل', 'ترقية', '0.13', 'ذاكرة', 'تحرير'] },
-  'migration/0.11-to-0.12.md': { slug: 'docs/migration/to-0-12', description: 'ما تغيّر بين ميم 0.11 و0.12: الأعداد بأحجامها، فالنوعان «عدد» و«كسر» أُزيلا ويُكتب عدد64 وكسر64 في الغالب، والتحويل الصريح، و«حلل».',  keywords: ['ترحيل', 'ترقية', '0.12', 'عدد64', 'كسر64', 'طبيعي'] },
-  'migration/0.10-to-0.11.md': { slug: 'docs/migration/to-0-11', description: 'ما تغيّر بين ميم 0.10 و0.11: النص لا يكون «لاشيء» والغياب نوع اختياري يُفحص قبل الاستعمال، والأخطاء بسياقها وموضع نشأتها.',  keywords: ['ترحيل', 'ترقية', '0.11', 'اختياري', 'لاشيء'] },
-  'migration/0.9-to-0.10.md': { slug: 'docs/migration/to-0-10', description: 'ما تغيّر بين ميم 0.9 و0.10: الذاكرة (أخطاء بدل السقوط، والكاشف افتراضي في التشغيل المباشر، ولا نسخ خفية)، والخياران --release و--debug.', keywords: ['ترحيل', 'ترقية', '0.10', 'كاشف', 'release', 'debug'] },
-  'migration/0.7-to-0.8.md': { slug: 'docs/migration/to-0-8', description: 'ما تغيّر بين ميم 0.7 و0.8: الصيغ المهجورة صارت أخطاء ترجمة، والرسائل بمعرّفات ثابتة، وصيغ جديدة في النصوص، وما يُضاف ولا يكسر.', keywords: ['ترحيل', 'ترقية', '0.8', 'مهجورة', 'معرف'] },
-  'migration/errors.md': { slug: 'docs/migration/errors', keywords: ['ترحيل', 'معالجة الاخطاء', 'جرب', 'والا'] },
-  'glossary.md': { slug: 'docs/glossary' },
-  // errors/catalog.md يعرضه مكوّن خاص (src/components/ErrorCatalog.astro) في docs/errors/catalog.mdx
-  // learn/README.md مادة الدروس في src/content/docs/learn/ (مكتوبة باليد من الكتاب)
+  'README.md': { slug: 'docs/handbook', title: 'The reference handbook', description: 'The one authoritative source for the Meem language: what each release added, the map of the handbook, and how its examples are run.' },
+  'language/01-lexicon.md': { slug: 'docs/language/lexicon', description: 'The words of Meem: keywords, constants, types and operators, generated from the compiler itself.' },
+  'language/02-types.md': { slug: 'docs/language/types', description: 'Sized integers and floats, strings, optionals, lists, maps, arrays, tuples and byte strings in Meem.', keywords: ['type', 'types', 'i64', 'f64', 'optional', 'tuple', 'list', 'map'] },
+  'language/03-expressions.md': { slug: 'docs/language/expressions', description: 'Operator precedence, integer and float division, comparisons, bit operations, indexing and expressions over several lines.' },
+  'language/04-statements.md': { slug: 'docs/language/statements', description: 'Assignment, constants, if, while, for, match, closure and global in Meem.' },
+  'language/05-functions.md': { slug: 'docs/language/functions', description: 'Functions, parameters passed by value, recursion, implicit generics and function pointers in Meem.', keywords: ['function', 'functions', 'parameter', 'function pointer'] },
+  'language/06-structs.md': { slug: 'docs/language/structs', description: 'Structs by value: fields, default values, construction by position or by name.', keywords: ['struct', 'structs', 'field', 'fields'] },
+  'language/07-modules.md': { slug: 'docs/language/modules', description: 'Importing standard modules and files, qualified names, as, and private definitions.', keywords: ['module', 'modules', 'import'] },
+  'language/08-memory.md': { slug: 'docs/memory/reference', description: 'Allocators, free, closure, arenas, the detector and the compile-time memory checks (E0471, E0472, E0473) in Meem.', keywords: ['memory', 'allocator', 'allocators', 'closure', 'free', 'arena'] },
+  'language/09-low-level.md': { slug: 'docs/language/low-level', description: 'The danger region: raw blocks, slices, pointers, convert and unchecked.', keywords: ['pointer', 'pointers', 'slice', 'danger'] },
+  'language/10-ffi.md': { slug: 'docs/language/ffi', description: 'Calling C with extern: C types, strings, cstruct, opaque handles and callbacks.' },
+  'language/11-security.md': { slug: 'docs/language/security', description: 'What a Meem program can do on your machine, the options that forbid it, and the playground limits.' },
+  'language/12-enums.md': { slug: 'docs/language/enums', description: 'Enums, member values and widths, and tagged unions unpacked with match.', keywords: ['enum', 'enums', 'member', 'tagged union'] },
+  'language/13-errors.md': { slug: 'docs/language/errors', description: 'Errors as values: !T, try, iferr, err_closure, error context, error sets and unhandled errors.', keywords: ['error', 'errors', 'error handling', 'try', 'iferr'] },
+  'language/14-generics.md': { slug: 'docs/language/generics', description: 'Generic functions, structs and enums with type parameters, and traits and constraints with trait and impl.', keywords: ['generic', 'generics', 'trait', 'traits', 'impl', 'constraint'] },
+  'stdlib/README.md': { slug: 'docs/stdlib', description: 'The standard library: the builtins and the modules math, os, fs, random, path and collections.' },
+  'stdlib/builtins.md': { slug: 'docs/stdlib/builtins', notes: true, description: 'Every builtin function of Meem, with its form, its errors and an example.', keywords: ['print', 'builtin', 'builtins', 'function', 'functions'] },
+  'stdlib/math.md': { slug: 'docs/stdlib/math', description: 'The math module: roots, powers, rounding, trigonometry, logarithms and number formatting.' },
+  'stdlib/os.md': { slug: 'docs/stdlib/system', description: 'The os module: arguments, environment variables, exit, time, dates and sleep.' },
+  'stdlib/fs.md': { slug: 'docs/stdlib/files', description: 'The fs module: reading and writing files, folders, readers and writers, and binary files.' },
+  'stdlib/random.md': { slug: 'docs/stdlib/random', description: 'The random module: seeding, random integers and random floats.' },
+  'stdlib/path.md': { slug: 'docs/stdlib/paths', description: 'The path module: joining paths, and a file\'s name, folder and extension.', keywords: ['path', 'paths', 'file', 'folder', 'extension'] },
+  'stdlib/collections.md': { slug: 'docs/stdlib/collections', description: 'The collections module: a stack, a queue and a set, generic structs written in Meem.', keywords: ['collections', 'set', 'stack', 'queue'] },
+  'errors/common.md': { slug: 'docs/errors/common', description: 'The most common Meem errors, each with an example that causes it and one that fixes it.', keywords: ['error', 'errors', 'fix'] },
+  'tools/options.md': { slug: 'docs/tools/options', description: 'Every command-line option of the meem compiler, generated from the compiler.' },
+  'tools/check-json.md': { slug: 'docs/tools/check-json', schema: true, description: 'The JSON output of meem --check --json and its schema, for editors and tools.' },
+  'migration/0.17-to-0.18.md': { slug: 'docs/migration/to-0-18', description: 'What changed between Meem 0.17 and 0.18: the English syntax, the .me extension, // comments, and the ar2en.py migration tool.', keywords: ['migration', 'upgrade', '0.18', 'English', 'ar2en'] },
+  'migration/0.16-to-0.17.md': { slug: 'docs/migration/to-0-17', description: 'What changed between Meem 0.16 and 0.17: trait and impl reserved, warnings that became errors, --warn-unproven, traits and the collections library.', keywords: ['migration', 'upgrade', '0.17'] },
+  'migration/0.15-to-0.16.md': { slug: 'docs/migration/to-0-16', description: 'What changed between Meem 0.15 and 0.16: generic structs and enums, and explicit type arguments.', keywords: ['migration', 'upgrade', '0.16'] },
+  'migration/0.14-to-0.15.md': { slug: 'docs/migration/to-0-15', description: 'What changed between Meem 0.14 and 0.15: tagged unions and generic functions; nothing breaks.', keywords: ['migration', 'upgrade', '0.15'] },
+  'migration/0.13-to-0.14.md': { slug: 'docs/migration/to-0-14', description: 'What changed between Meem 0.13 and 0.14: E0472 a compile error, tuples, enum values, readers and writers.', keywords: ['migration', 'upgrade', '0.14'] },
+  'migration/0.12-to-0.13.md': { slug: 'docs/migration/to-0-13', description: 'What changed between Meem 0.12 and 0.13: the compiler frees temporaries, new allocation warnings, and the memory report.', keywords: ['migration', 'upgrade', '0.13'] },
+  'migration/0.11-to-0.12.md': { slug: 'docs/migration/to-0-12', description: 'What changed between Meem 0.11 and 0.12: sized numbers, explicit conversion and parse.', keywords: ['migration', 'upgrade', '0.12'] },
+  'migration/0.10-to-0.11.md': { slug: 'docs/migration/to-0-11', description: 'What changed between Meem 0.10 and 0.11: optional types, error context and error sets.', keywords: ['migration', 'upgrade', '0.11'] },
+  'migration/0.9-to-0.10.md': { slug: 'docs/migration/to-0-10', description: 'What changed between Meem 0.9 and 0.10: the memory detector on by default, --release and --debug.', keywords: ['migration', 'upgrade', '0.10'] },
+  'migration/0.7-to-0.8.md': { slug: 'docs/migration/to-0-8', description: 'What changed between Meem 0.7 and 0.8: deprecated forms became errors, stable message IDs, new escapes.', keywords: ['migration', 'upgrade', '0.8'] },
+  'migration/0.6-to-0.7.md': { slug: 'docs/migration', description: 'What changed between Meem 0.6 and 0.7: from reference counting to allocators and closure.' },
+  'migration/errors.md': { slug: 'docs/migration/errors', description: 'Migrating to error handling (0.7.0): functions that became !T and the shortest fix for each.', keywords: ['migration', 'error handling', 'try', 'iferr'] },
+  'glossary.md': { slug: 'docs/glossary', description: 'The terms the Meem handbook uses, and what each means in Meem.' },
+  // errors/catalog.md is shown by a component (src/components/ErrorCatalog.astro) in docs/errors/catalog.mdx
+  // learn/README.md is the material of the lessons in src/content/docs/learn/ (written by hand from the handbook)
 };
-const EXTRA = { 'errors/catalog.md': '/docs/errors/catalog/', 'learn/README.md': '/learn/', 'tools/check-json.schema.json': '/docs/tools/check-json/#المخطط' };
+const EXTRA = { 'errors/catalog.md': '/docs/errors/catalog/', 'learn/README.md': '/learn/', 'tools/check-json.schema.json': '/docs/tools/check-json/#the-schema' };
 
-// عنوان صفحة الكتاب (أول عنوان h1 في ملفها)، ليحلّ محل اسم الملف في نص الرابط.
+// The title of a handbook page (the first h1 in its file), used instead of the file name as link text.
 function titleOf(file) {
   for (const f of [file, `${file}/README.md`]) {
     try {
@@ -99,10 +82,10 @@ function rewriteLink(label, target, from) {
   const DIRS = { language: '/docs/language/lexicon/', stdlib: '/docs/stdlib/', errors: '/docs/errors/common/', tools: '/docs/tools/options/', learn: '/learn/', migration: '/docs/migration/' };
   if (!url && DIRS[resolved]) url = DIRS[resolved];
   if (url) return `[${/\.(md|json)$|^\.\.?\/|\/$/.test(label) ? titleOf(resolved) ?? label : label}](${url})`;
-  // خارج الكتاب: وثيقة في مستودع المجمّع لا صفحة في الموقع.
+  // Outside the handbook: a document in the compiler repository, not a page on the site.
   // الاسم وحده إن كان نص الرابط مساراً (../../enums.md)، لا المسار النسبي.
   const shown = /^[./]*[^\s]*\.(md|json|py)$/.test(label) ? `\`${path.basename(p)}\`` : label;
-  return `${shown} <small>(وثيقة في مستودع المجمّع)</small>`;
+  return `${shown} <small>(a document in the compiler repository)</small>`;
 }
 
 function escapeProse(line) {
@@ -145,8 +128,14 @@ function convert(file, meta) {
       if (dropping) continue;
       let lang = fence[2];
       // كتلة ميم بلا ناتج: للعرض. لا تُفحص بالمجمّع المحلي (0.6): تصف 0.7.
-      if (lang === 'ميم') lang = 'ميم nocheck';
-      else if (!lang || lang === 'الناتج' || lang === 'خطأ') lang = /[ء-ي]/.test(body.find((l) => l.trim()) ?? '') && !/^\s*\[/.test(body[0] ?? '') ? 'ميم nocheck' : 'text';
+      // A code block with no output: shown, not checked. An unlabelled block is Meem code when it reads like code (a keyword
+      // at the start of a line), and text otherwise (compiler messages, program output).
+      if (lang === 'meem') lang = 'meem nocheck';
+      else if (!lang || lang === 'output' || lang === 'error') {
+        const first = body.find((l) => l.trim()) ?? '';
+        const code = body.some((l) => /^\s*(func|struct|cstruct|enum|trait|import|errors:|for |while |if |match |print\(|return |const |danger|extern |[a-z_][a-z0-9_]* (=|[a-z]))/.test(l));
+        lang = code && !/^\s*\[/.test(first) ? 'meem nocheck' : 'text';
+      }
       out.push(`${fence[1]}\`\`\`${lang}`, ...body, `${fence[1]}\`\`\``);
       continue;
     }
@@ -179,7 +168,7 @@ function convert(file, meta) {
 }
 
 function description(body) {
-  const para = body.split('\n\n').find((p) => p && !/^[|<#:`>-]/.test(p.trim()) && /[ء-ي]/.test(p));
+  const para = body.split('\n\n').find((p) => p && !/^[|<#:`>-]/.test(p.trim()) && /[A-Za-z]/.test(p));
   return (para ?? '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 155).replace(/\s\S*$/, '…');
 }
 
@@ -190,7 +179,7 @@ for (const [file, meta] of Object.entries(PAGES)) {
   let schema = '';
   if (meta.schema) {
     const json = readFileSync(path.join(hbDir, 'tools/check-json.schema.json'), 'utf8').trimEnd();
-    schema = `\n## المخطط\n\nملف \`tools/check-json.schema.json\` في الكتاب المرجعي، كما هو:\n\n\`\`\`json\n${json}\n\`\`\`\n`;
+    schema = `\n## The schema\n\nThe file \`tools/check-json.schema.json\` in the reference handbook, as it is:\n\n\`\`\`json\n${json}\n\`\`\`\n`;
   }
   // ملاحظات الموقع في آخر قسم كل مدمجة (src/components/BuiltinNotes.astro): أخطاؤها بمعرّفاتها، والحجز والأداء.
   let text = body;
@@ -224,6 +213,4 @@ ${text}${schema}`;
   mkdirSync(path.dirname(dest), { recursive: true });
   writeFileSync(dest, page);
 }
-console.log(`[gen-handbook] ${Object.keys(PAGES).length} صفحة من الكتاب المرجعي (${short}).`);
-const changed = Object.entries(wordingStats).map(([f, n]) => `«${f}» ×${n}`);
-if (changed.length) console.log(`[gen-handbook] طبقة الصياغة: ${changed.join('، ')}`);
+console.log(`[gen-handbook] ${Object.keys(PAGES).length} pages from the reference handbook (${short}).`);

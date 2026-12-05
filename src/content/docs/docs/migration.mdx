@@ -1,0 +1,62 @@
+---
+title: "Migrating from 0.6 to 0.7"
+description: "What changed between Meem 0.6 and 0.7: from reference counting to allocators and closure."
+---
+
+import HBExample from '../../../components/HBExample.astro';
+import VersionBanner from '../../../components/VersionBanner.astro';
+import HBSource from '../../../components/HBSource.astro';
+
+<VersionBanner />
+
+<HBSource file="migration/0.6-to-0.7.md" />
+
+Sources: the compiler repository's `CHANGELOG.md` (section 0.7.0) and `migration-log.md`. **A correct 0.6
+program stays correct, with the same output,** in 0.7.0, except for what is under «What may change» below; the tests run every old reference program
+and compare its output.
+
+## What changed in the memory model
+
+0.6 counted references: strings, lists and maps were given back when nobody held them. **0.7 does not count**: all of them are allocated from an allocator
+(the default one unless another is named), and they return with `free` or when the program exits.
+
+| In 0.6 | In 0.7 |
+|---|---|
+| Nothing was written to give memory back | A short program stays as it is; a long one gives back what it is done with, with `free`, `closure free` or an arena |
+| Assignment shares the container | As before |
+| `--debug-mem` counted «managed values» | It reports what was not freed from the default allocator as a **note**, not an error, and from an explicit allocator as a **warning** |
+| `MEEM_RC_REPORT` | Accepted, with no effect |
+
+<HBExample id="migration/0.6-to-0.7.md#1" />
+
+## A long loop that builds strings
+
+In 0.6 a temporary string was given back on every turn. In 0.7 it stays until exit: the peak memory grows (a string program measured 12 to 135 MB,
+`v1-readiness.md` in the compiler repository). The fix is one line:
+
+<HBExample id="migration/0.6-to-0.7.md#2" />
+
+Or an arena for the whole turn (everything built in it returns with `reset`): [Memory: allocators and closure](/docs/memory/reference/).
+
+## What was added (it touches no existing program)
+
+`closure`, allocators (`allocator`, `system`, `default`, `arena`, `tracker`, `fixed_buffer`, `reset`), `list_of` and `copy` with an allocator, `sub`
+and `concat`, the low-level layer (`danger`, `alloc`, slices, `convert`, fixed-size types, `unchecked`, `--no-unsafe`), bit
+operations, and `no_default` mode.
+
+## What may change
+
+- **Error handling is breaking**: the `fs` functions, the string-to-number conversions and `try_alloc` became `!T`, and a program that calls them
+  without `try` or `iferr` does not compile. The table and the fix are in [Migrating to error handling (0.7.0)](/docs/migration/errors/).
+- **`closure` and `danger` became reserved words**: a program that names a variable with one of them is a compile error. (No reference program used them.)
+- **A function with the name of a new builtin** (`alloc`, `arena`...): a shadowing warning, an error with `--strict` for the 0.7.0 builtins. The builtins of the last
+  stage (`find`, `sort`...) have an advisory warning that does not break `--strict`.
+- **`&`, `|`, `^` and `~`** were a lexical error; they became bit operators on integers, and on booleans a semantic error that points to `and` and `or`.
+- **The argument-count message** for `new` and `free` mentions the optional allocator.
+- **The peak memory** of long string programs (above).
+
+## The last stage of 0.7.0 (merged into the release)
+
+`cstruct`, `c_str` and function pointers, the main functions (`find`, `contains`, `sort`...), the new `fs` functions and `os.now`,
+**error handling** ([Migrating to error handling (0.7.0)](/docs/migration/errors/)), **enums** and `--no-system`.
+And a fix: `size_of` for a struct with an integer after a smaller field now uses the target's alignment (it was smaller), and `print` on a slice prints its elements.

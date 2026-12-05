@@ -1,55 +1,59 @@
 {
-  "note": "ملف التنزيلات الوحيد. الخانات الفارغة تُعرض «قريباً». يملؤها scripts/make-downloads.mjs من الملف المبني نفسه (الاسم والحجم وSHA-256)، والرابط يُعطى بـ --url. لا تُكتب الأرقام باليد.",
-  "products": [
-    {
-      "id": "compiler-linux-x86_64",
-      "name": "المجمّع meem",
-      "platform": "لينكس x86_64",
-      "format": "أرشيف",
-      "version": "0.17.3",
-      "build": "0.17.3+434e13f",
-      "fileName": "meem-0.17.3-linux-x86_64.tar.xz",
-      "bytes": 47398636,
-      "sha256": "3434f6484ac3c417d492e0a62243c3c7cf956db54568a5f6562aa503ace1bce4",
-      "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.17.3/meem-0.17.3-linux-x86_64.tar.xz",
-      "requires": [
-        "لينكس x86_64",
-        "مكتبة glibc بإصدار 2.35 أو أحدث (مقيس على ملفات الحزمة)"
-      ]
-    },
-    {
-      "id": "editor-linux-deb",
-      "name": "محرر ميم",
-      "platform": "لينكس x86_64",
-      "format": "deb",
-      "version": "0.5.0",
-      "build": "",
-      "fileName": "meem-editor_0.5.0_amd64.deb",
-      "bytes": 78198588,
-      "sha256": "b7e34b8b1db86732483f45a6954847d52e3fc755718d99c0f02c2556d2365b47",
-      "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.17.3/meem-editor_0.5.0_amd64.deb",
-      "requires": [
-        "لينكس x86_64",
-        "مكتبة glibc بإصدار 2.35 أو أحدث (بحسب وثيقة الإصدار)",
-        "من مستودعات التوزيعة: libwebkit2gtk-4.1-0 وlibgtk-3-0 (يثبّتهما apt)"
-      ]
-    },
-    {
-      "id": "editor-linux-appimage",
-      "name": "محرر ميم",
-      "platform": "لينكس x86_64",
-      "format": "AppImage",
-      "version": "0.5.0",
-      "build": "",
-      "fileName": "meem-editor_0.5.0_amd64.AppImage",
-      "bytes": 146549240,
-      "sha256": "5edae1fdb6abcc14c95dd3c3fdee4fcc1774b9b37f2f0455f2dab5f1b8a3d7b9",
-      "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.17.3/meem-editor_0.5.0_amd64.AppImage",
-      "requires": [
-        "لينكس x86_64",
-        "مكتبة glibc بإصدار 2.35 أو أحدث (بحسب وثيقة الإصدار)",
-        "libfuse2 (أو التشغيل بـ --appimage-extract-and-run)"
-      ]
-    }
-  ]
+ "note": "ملف التنزيلات الوحيد. الخانات الفارغة تُعرض «قريباً». يملؤها scripts/make-downloads.mjs من الملف المبني نفسه (الاسم والحجم وSHA-256)، والرابط يُعطى بـ --url. لا تُكتب الأرقام باليد. «disabled»: الملف معلن ولم يُنشر بعد (الرابط مكتوب ومعطّل).",
+ "products": [
+  {
+   "id": "compiler-linux-x86_64",
+   "name": "المجمّع meem",
+   "platform": "لينكس x86_64",
+   "format": "أرشيف",
+   "version": "0.18.1",
+   "build": "0.18.1+fdbbcf3",
+   "fileName": "meem-0.18.1-linux-x86_64.tar.xz",
+   "bytes": 47401944,
+   "sha256": "a9ed5d97ab843b62dd1290dda8b2b185e344d36ec17d34006fd6363aa9b7ce13",
+   "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.18.1/meem-0.18.1-linux-x86_64.tar.xz",
+   "requires": [
+    "لينكس x86_64",
+    "مكتبة glibc بإصدار 2.35 أو أحدث (مقيس على ملفات الحزمة)"
+   ]
+  },
+  {
+   "id": "editor-linux-deb",
+   "name": "محرر ميم",
+   "platform": "لينكس x86_64",
+   "format": "deb",
+   "version": "0.6.0",
+   "build": "",
+   "fileName": "meem-editor_0.6.0_amd64.deb",
+   "bytes": null,
+   "sha256": "",
+   "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.18.1/meem-editor_0.6.0_amd64.deb",
+   "requires": [
+    "لينكس x86_64",
+    "مكتبة glibc بإصدار 2.35 أو أحدث (بحسب وثيقة الإصدار)",
+    "من مستودعات التوزيعة: libwebkit2gtk-4.1-0 وlibgtk-3-0 (يثبّتهما apt)"
+   ],
+   "disabled": true,
+   "note": "Meem editor 0.6.0 is being built"
+  },
+  {
+   "id": "editor-linux-appimage",
+   "name": "محرر ميم",
+   "platform": "لينكس x86_64",
+   "format": "AppImage",
+   "version": "0.6.0",
+   "build": "",
+   "fileName": "meem-editor_0.6.0_amd64.AppImage",
+   "bytes": null,
+   "sha256": "",
+   "url": "https://github.com/mim-programing-lang/mim-programing-lang.github.io/releases/download/v0.18.1/meem-editor_0.6.0_amd64.AppImage",
+   "requires": [
+    "لينكس x86_64",
+    "مكتبة glibc بإصدار 2.35 أو أحدث (بحسب وثيقة الإصدار)",
+    "libfuse2 (أو التشغيل بـ --appimage-extract-and-run)"
+   ],
+   "disabled": true,
+   "note": "Meem editor 0.6.0 is being built"
+  }
+ ]
 }

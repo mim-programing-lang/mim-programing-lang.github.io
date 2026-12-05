@@ -1,12 +1,66 @@
 ---
 title: "Meem"
-description: "Meem (ميم): a programming language with Arabic keywords and right-to-left code, compiled to standalone executables."
+description: "Meem is a safe, fast systems language with manual memory, compiled to small standalone executables for Linux x86_64."
 template: splash
 ---
 
 import HomeHero from '../../components/HomeHero.astro';
 import SpecsTable from '../../components/SpecsTable.astro';
 
-<HomeHero example="home/مضروب.م" />
+<HomeHero example="home/overview.me" />
+
+<div class="home-features">
+
+<section>
+
+### Native and standalone
+
+`meem build` compiles a program through LLVM into one executable. It is static by default: it needs neither Meem nor any library on the machine that runs it. «hello, world» is 29,640 bytes static and 6,472 bytes dynamic (measured with `meem build` in 0.18.1).
+
+</section>
+
+<section>
+
+### Checked by default
+
+An index outside a list, an integer overflow, a division by zero or a missing map key is a runtime error with a stable ID and a line, not undefined behaviour. What gives up the checks is written inside a `danger:` block, where you can see it.
+
+</section>
+
+<section>
+
+### Manual memory you can see
+
+No garbage collector and no reference counting: memory comes from allocators, and you give it back with `free`, an arena, or `closure` (Meem's `defer`). The compiler rejects a confirmed leak (`E0472`), and the memory detector catches use after free in a direct run.
+
+</section>
+
+<section>
+
+### Errors are values
+
+A function that can fail returns `!T`, and the compiler makes you handle it where it is: `try` passes it on, `iferr` gives a fallback. Errors carry a message and a cause.
+
+</section>
+
+<section>
+
+### Generics and traits
+
+`func max[T impl Comparable](a T, b T) T` is copied for each type it is called with, so it costs nothing at run time. Structs, enums with payloads, tuples and optionals cover the rest.
+
+</section>
+
+<section>
+
+### C when you need it
+
+`extern` declares a function from any C library with explicit C types, and the compiler checks the symbol before running. `cstruct` lays a struct out the way C does.
+
+</section>
+
+</div>
+
+**Status:** Meem is in beta before 1.0. It runs on Linux x86_64; Windows and macOS are not available in 1.0. What we ask you to test is on the [beta page](/beta/), and every example on this site was run with the compiler when the site was built.
 
 <SpecsTable />

@@ -3,9 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { site } from '../../site.config.mjs';
 import Example from './Example.astro';
-import { contentLang, localHref } from '../lib/i18n';
 
-// البناء يُشغَّل من جذر المشروع.
+// The build runs from the project root.
 const logoPath = path.resolve('brand/language-logo.svg');
 const logo = existsSync(logoPath) ? readFileSync(logoPath, 'utf8').replace(/<\?xml[^>]*\?>/, '') : null;
 
@@ -13,25 +12,24 @@ interface Props {
   example: string;
 }
 const { example } = Astro.props;
-const lang = contentLang(Astro);
-const en = lang === 'en';
 ---
 
 <div class="home">
   <div class="home-intro">
     <div class="home-brand">
-      {/* ما دام brand/language-logo.svg غائباً يبقى الاسم وحده. */}
+      {/* While brand/language-logo.svg is missing, the name stays alone. */}
       {logo && <div class="home-logo" aria-hidden="true" set:html={logo} />}
-      <h1 id="_top" class="home-name">{en ? 'Meem' : site.name}</h1>
-      <span class="home-badge">{en ? 'beta' : site.status}</span>
+      <h1 id="_top" class="home-name">{site.name}</h1>
+      <span class="home-badge">{site.status}</span>
     </div>
-    <p class="home-tagline">{en ? 'Meem (ميم): a programming language with Arabic keywords and right-to-left code, compiled to standalone executables' : site.tagline}</p>
-    <p class="home-slogan">{en ? 'No limits to technology with Meem' : site.slogan}</p>
+    <p class="home-tagline">{site.tagline}</p>
+    <p class="home-slogan">{site.slogan}</p>
     <div class="home-actions">
-      <a class="home-button primary" href={localHref(lang, '/start/')}>{en ? 'Get started' : 'ابدأ'}</a>
-      <a class="home-button" href={localHref(lang, '/download/')}>{en ? 'Download' : 'نزّل'}</a>
+      <a class="home-button primary" href="/start/">Get started</a>
+      <a class="home-button" href="/download/">Download</a>
+      <a class="home-button" href="/learn/">Learn</a>
     </div>
-    <p class="home-news"><a href={localHref(lang, '/news/0-17-3/')}>{en ? 'New: Meem 0.17.3 and Meem editor 0.5.0 are out' : 'جديد: صدرت ميم 0.17.3 ومحرر ميم 0.5.0'}</a></p>
+    <p class="home-news"><a href="/news/0-18-1/">New: Meem 0.18.1, the language in English</a></p>
   </div>
   <div class="home-example">
     <Example file={example} />

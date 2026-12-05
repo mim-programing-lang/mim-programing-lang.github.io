@@ -1,0 +1,22 @@
+// Errors are values, memory is freed where you say, and every index is checked
+errors:
+    Empty
+
+func average(xs list[i64]) !f64:
+    if len(xs) == 0:
+        return error.Empty
+    total = 0
+    for x in xs:
+        total += x
+    return f64(total) / f64(len(xs))
+
+scores = [72, 95, 64, 88]
+closure free(scores)
+print("average: ", average(scores) iferr 0.0)
+
+none list[i64] = []
+closure free(none)
+a = average(none) iferr e:
+    print("no average: ", e)
+    0.0
+print("highest: ", scores[1])

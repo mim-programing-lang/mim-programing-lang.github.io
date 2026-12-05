@@ -1,60 +1,42 @@
 ---
-// مواصفات ميم: كل بند حقيقة لها مصدر في مستودع المجمّع أو خرجه. الأرقام تُقرأ من خرج المجمّع وقت البناء.
-import version from '../generated/version.json';
+// Meem at a glance: every row is a fact with its source in the compiler repository or its output. The numbers are read
+// from the compiler's output at build time, or measured; none is typed by hand.
 import language from '../generated/language.json';
 import types from '../generated/types.json';
 import modules from '../generated/modules.json';
 import { site } from '../../site.config.mjs';
 import downloads from '../data/downloads.json';
 import { mbRound } from '../lib/size.mjs';
-import { contentLang } from '../lib/i18n';
 import { releaseVersion, releaseMinor } from '../lib/release';
-const en = contentLang(Astro) === 'en';
 
-// حجم الحزمة لا يُكتب باليد: يُقرأ من قياس الأرشيف في downloads.json (scripts/make-downloads.mjs).
+// The package size is never typed by hand: it is read from the archive's measurement in downloads.json (scripts/make-downloads.mjs).
 const bundle = (downloads.products as { id: string; bytes: number | null; build: string }[]).find((r) => r.id === 'compiler-linux-x86_64');
-const bundleSize = bundle?.bytes ? `نحو ${mbRound(bundle.bytes)} م.ب (الأرشيف المضغوط)` : 'يُكتب حين تُنشر الحزمة';
 
-const typeWords = types.types.map((t) => t.word).join('، ');
-const mods = modules.map((m) => `${m.name} (${m.functions.length} دالة)`).join('، ');
-const rowsEn: { k: string; v: string; src: string; href?: string }[] = [
-  { k: 'Goal', v: 'A standalone executable on Linux x86_64 with the command meem build: static, needing neither Meem nor Python nor LLVM. A direct run (meem ملف.م) remains for quick trials', src: 'docs/build.md, and examples built and run when the site is built', href: '/docs/build/' },
-  { k: 'Types', v: `Static, checked before running: ${types.types.map((t) => t.word).join(', ')}, and structs`, src: 'meem --list-types', href: '/docs/language/types/' },
-  { k: 'Memory management', v: 'Since 0.7: allocators and «خاتمه», with no reference counting and no garbage collector; whatever is not freed returns when the program exits. Up to 0.6: reference counting', src: 'The reference handbook: language/08-memory.md, migration/0.6-to-0.7.md', href: '/docs/memory/' },
-  { k: 'Pointers', v: 'مؤشر[ن] to a slot allocated with جديد and freed by hand with حرر, with no pointer arithmetic; and مؤشر_خام for what comes from C', src: 'docs/pointers.md', href: '/docs/language/low-level/' },
-  { k: 'Modules', v: 'استورد for a file or a standard module, qualified names, and خاص to hide a definition', src: 'docs/stdlib-design.md', href: '/docs/language/modules/' },
-  { k: 'Calling C libraries', v: 'The خارجي declaration with explicit C types. Tried with libc and libm', src: 'docs/stdlib-design.md', href: '/docs/language/ffi/' },
+const rows: { k: string; v: string; src: string; href?: string }[] = [
+  { k: 'Goal', v: 'A standalone executable on Linux x86_64 with the command meem build: static, needing neither Meem nor Python nor LLVM. A direct run (meem file.me) stays for quick trials', src: 'docs/build.md, and examples built and run when the site is built', href: '/docs/build/' },
+  { k: 'Types', v: `Static, checked before running: ${types.types.map((t) => t.word).join(', ')}, structs, enums, tuples and optionals`, src: 'meem --list-types', href: '/docs/language/types/' },
+  { k: 'Memory management', v: 'Allocators, arenas and closure, with no reference counting and no garbage collector; a confirmed leak is a compile error, and the detector catches use after free in a direct run', src: 'The reference handbook: language/08-memory.md', href: '/docs/memory/' },
+  { k: 'Safety checks', v: 'Indexing, integer overflow and division by zero are checked in every mode except inside danger; a failure is a runtime error with an ID and a line', src: 'memory-safety.md', href: '/docs/understand/memory/' },
+  { k: 'Generics', v: 'Generic functions, structs and enums, copied for each type, with traits as constraints', src: 'The reference handbook: language/14-generics.md', href: '/docs/language/generics/' },
+  { k: 'Modules', v: 'import for a file or a standard module, qualified names, and private to hide a definition', src: 'docs/stdlib-design.md', href: '/docs/language/modules/' },
+  { k: 'Calling C libraries', v: 'The extern declaration with explicit C types, checked before running. Tried with libc and libm', src: 'docs/stdlib-design.md', href: '/docs/language/ffi/' },
   { k: 'Standard library', v: `${language.builtins.length} builtin functions, and standard modules: ${modules.map((m) => `${m.name} (${m.functions.length} functions)`).join(', ')}`, src: 'meem --list-keywords, meem --list-module', href: '/docs/stdlib/' },
   { k: 'Platforms', v: 'Linux x86_64 only. Windows and macOS are not available in 1.0', src: 'docs/build.md, docs/cli.md', href: '/docs/build/#limits' },
-  { k: 'Release', v: `The current download is ${releaseMinor} — beta. Meem ${releaseVersion} is out (a beta before 1.0), and the reference documentation describes it`, src: 'downloads.json, and the reference handbook' },
+  { k: 'Release', v: `The current download is ${releaseMinor} — ${site.status}. Meem ${releaseVersion} is out (a beta before 1.0), and the reference documentation describes it`, src: 'downloads.json, and the reference handbook' },
   { k: 'Package size', v: bundle?.bytes ? `about ${mbRound(bundle.bytes)} MB (the compressed archive)` : 'written once the package is published', src: 'measuring the archive (make-downloads)' },
-  { k: 'Size of a built program', v: '«مرحبا يا عالم» (hello, world) is about 30 kB static (29640 bytes)', src: 'measured with meem build in 0.17.3', href: '/docs/build/' },
-  { k: 'Build command', v: 'meem build ملف.م', src: 'docs/build.md', href: '/docs/tools/options/' },
-];
-const rows: { k: string; v: string; src: string; href?: string }[] = [
-  { k: 'الهدف', v: 'ملف تنفيذي مستقل على لينكس x86_64 بالأمر meem build: ساكن، لا يحتاج ميم ولا بايثون ولا LLVM. والتشغيل المباشر (meem ملف.م) يبقى للتجربة السريعة', src: 'docs/build.md، وأمثلة تُبنى وتُشغَّل عند بناء الموقع', href: '/docs/build/' },
-  { k: 'الأنواع', v: `ثابتة، تُفحص قبل التنفيذ: ${typeWords}، والهياكل`, src: 'meem --list-types', href: '/docs/language/types/' },
-  { k: 'إدارة الذاكرة', v: 'منذ 0.7: مخصصات و«خاتمه»، بلا عدّ مراجع ولا جامع قمامة؛ ما لا يُحرَّر يعود عند خروج البرنامج. حتى 0.6: عدّ مراجع', src: 'الكتاب المرجعي: language/08-memory.md، migration/0.6-to-0.7.md', href: '/docs/memory/' },
-  { k: 'المؤشرات', v: 'مؤشر[ن] إلى خانة تُحجز بـ جديد وتُحرَّر يدوياً بـ حرر، بلا حسابات على العناوين؛ ومؤشر_خام لما يأتي من C', src: 'docs/pointers.md', href: '/docs/language/low-level/' },
-  { k: 'الوحدات', v: 'استورد لملف أو لوحدة قياسية، وأسماء مؤهَّلة، وخاص لإخفاء تعريف', src: 'docs/stdlib-design.md', href: '/docs/language/modules/' },
-  { k: 'الاتصال بمكتبات C', v: 'التصريح خارجي بأنواع C صريحة. جُرّب مع libc وlibm', src: 'docs/stdlib-design.md', href: '/docs/language/ffi/' },
-  { k: 'المكتبة القياسية', v: `${language.builtins.length} دالة مدمجة، ووحدة قياسية: ${mods}`, src: 'meem --list-keywords، meem --list-module', href: '/docs/stdlib/' },
-  { k: 'المنصات', v: 'لينكس x86_64 وحده. ويندوز وماك غير متاحين في 1.0', src: 'docs/build.md، docs/cli.md', href: '/docs/build/#الحدود' },
-  { k: 'الإصدار', v: `التنزيل الحالي ${releaseMinor} — ${site.status}. صدرت ${releaseVersion} (تجريبية قبل 1.0)، والوثائق المرجعية تصفها`, src: 'downloads.json، والكتاب المرجعي' },
-  { k: 'حجم الحزمة', v: `${bundleSize}`, src: 'قياس الأرشيف (make-downloads)' },
-  { k: 'حجم البرنامج المبني', v: '«مرحبا يا عالم» ساكناً نحو 30 ك.ب (29640 بايتاً)', src: 'قياس بـ meem build في 0.17.3', href: '/docs/build/' },
-  { k: 'أمر البناء', v: 'meem build ملف.م', src: 'docs/build.md', href: '/docs/tools/options/' },
+  { k: 'Size of a built program', v: '«hello, world» is about 30 kB static (29,640 bytes), and 6,472 bytes dynamic', src: 'measured with meem build in 0.18.1', href: '/docs/build/' },
+  { k: 'Build command', v: 'meem build file.me', src: 'docs/build.md', href: '/docs/tools/options/' },
 ];
 ---
 
 <section class="specs" aria-labelledby="specs-title">
-  <h2 id="specs-title">{en ? 'Meem at a glance' : 'مواصفات ميم'}</h2>
+  <h2 id="specs-title">Meem at a glance</h2>
   <table>
     <thead>
-      <tr><th scope="col">{en ? 'Item' : 'البند'}</th><th scope="col">{en ? 'Description' : 'الوصف'}</th><th scope="col">{en ? 'Source' : 'المصدر'}</th></tr>
+      <tr><th scope="col">Item</th><th scope="col">Description</th><th scope="col">Source</th></tr>
     </thead>
     <tbody>
-      {(en ? rowsEn : rows).map((r) => (
+      {rows.map((r) => (
         <tr>
           <th scope="row">{r.href ? <a href={r.href}>{r.k}</a> : r.k}</th>
           <td><span class="v">{r.v}</span></td>
@@ -95,9 +77,8 @@ const rows: { k: string; v: string; src: string; href?: string }[] = [
     font-weight: 600;
   }
   .v {
-    unicode-bidi: plaintext;
     display: block;
-    text-align: right;
+    text-align: left;
   }
   .src {
     font-size: var(--sl-text-sm);

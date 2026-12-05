@@ -160,3 +160,19 @@ main > .content-panel:has(> .sl-container:empty) + .content-panel {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+
+/* The home page features: a grid of short sections. */
+.home-features {
+  display: grid;
+  gap: 1rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-block: 1rem 2rem;
+}
+.home-features section h3 {
+  margin-block: 0 0.4rem;
+  font-size: var(--sl-text-h5);
+}
+.home-features section p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+}

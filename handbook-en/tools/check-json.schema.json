@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "meem --check --json (version 3, tools contract 2)",
- "description": "مخطط خرج الفحص كما في docs/tools-contract.md. يتحقق منه tests/test_docs.py على خرج المجمّع الفعلي.",
+ "description": "The schema of the check output, as in docs/tools-contract.md. tests/test_docs.py checks the real compiler output against it.",
  "type": "object",
  "required": ["version", "ok", "file", "path", "summary", "diagnostics", "imports", "files"],
  "properties": {

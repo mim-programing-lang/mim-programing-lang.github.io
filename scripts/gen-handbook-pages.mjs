@@ -179,7 +179,7 @@ for (const [file, meta] of Object.entries(PAGES)) {
   let schema = '';
   if (meta.schema) {
     const json = readFileSync(path.join(hbDir, 'tools/check-json.schema.json'), 'utf8').trimEnd();
-    schema = `\n## The schema\n\nThe file \`tools/check-json.schema.json\` in the reference handbook, as it is:\n\n\`\`\`json\n${json}\n\`\`\`\n`;
+    schema = `\n## The schema\n\nThe file \`tools/check-json.schema.json\` in the reference handbook, as it is (its one description string translated):\n\n\`\`\`json\n${json}\n\`\`\`\n`;
   }
   // ملاحظات الموقع في آخر قسم كل مدمجة (src/components/BuiltinNotes.astro): أخطاؤها بمعرّفاتها، والحجز والأداء.
   let text = body;

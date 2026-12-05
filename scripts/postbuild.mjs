@@ -24,10 +24,24 @@ const walk = (d) =>
 
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const pages = new Map();
+// Redirect pages (astro.config.mjs: the old /en/... addresses and the removed pages) are not content pages: each gets a
+// charset, and its target must be a page of the site.
+const redirects = [];
 for (const file of walk(dist)) {
-  const html = readFileSync(file, 'utf8');
+  let html = readFileSync(file, 'utf8');
+  const to = /^<!doctype html><title>Redirecting to: ([^<]+)<\/title><meta http-equiv="refresh"/i.exec(html);
+  if (to) {
+    if (!/<meta charset=/i.test(html)) writeFileSync(file, html.replace(/^<!doctype html>/i, '<!doctype html><meta charset="utf-8">'));
+    redirects.push([file, to[1]]);
+    continue;
+  }
   pages.set(file, { html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))) });
 }
+for (const [file, to] of redirects) {
+  const target = path.join(dist, to, 'index.html');
+  if (!pages.has(target)) throw new Error(`redirect ${path.relative(dist, file)} -> ${to}: no such page`);
+}
+console.log(`[postbuild] ${redirects.length} redirects from old addresses, each to an existing page.`);
 
 const hb = hbExamples().examples;
 const seenHb = new Set();
@@ -198,8 +212,8 @@ console.log(`[postbuild] الصياغة: ${wordingChecked} صفحة فُحص ن�
   };
   const assets = readdirSync(path.join(dist, '_astro')).filter((f) => /\.(js|css)$/.test(f));
   for (const f of assets) scan(`/_astro/${f}`, readFileSync(path.join(dist, '_astro', f), 'utf8'), false);
-  // صفحتا الدعم (العربية والإنجليزية) ونص «قريباً» في كل منهما حين لا رابط.
-  const SUPPORT = { '/support/': 'قريباً', '/en/support/': 'Soon' };
+  // The support page, and its «Soon» text when there is no link.
+  const SUPPORT = { '/support/': 'Soon' };
   const donateLinks = new Map();
   for (const [file, { html }] of pages) {
     const page = rel(file);

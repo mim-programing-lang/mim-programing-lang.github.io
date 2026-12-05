@@ -64,7 +64,7 @@ exit code: 2
 ```
 
 
-**Known limits.** No variadic functions (`printf`). Lists, maps, structs and tuples are not passed by value. `long` in C corresponds to `i64` on Linux x86-64 only (on Windows `long` is 4 bytes: `i32`). A Meem function is passed to
+**Known limits.** No variadic functions (`printf`). Lists, maps, structs and tuples are not passed by value. `long` in C corresponds to `i64` on Linux x86_64 only (on Windows `long` is 4 bytes: `i32`). A Meem function is passed to
 C by its name, not through a variable. C code that keeps a string pointer after it returns is the declaration writer's responsibility.
 
 **Possible errors.**

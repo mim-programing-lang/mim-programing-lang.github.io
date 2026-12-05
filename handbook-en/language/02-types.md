@@ -42,7 +42,7 @@ print(k, " ", names, " ", m, " ", n)
 ```
 
 ```output
-3.5 [ميم, نون] [1, 2] [9, 2]
+3.5 [Meem, Nun] [1, 2] [9, 2]
 ```
 
 
@@ -113,7 +113,7 @@ free(places)
 ```
 
 ```output
-3 2 (outside: 2, rest: 1) 2
+3 2 (quotient: 2, remainder: 1) 2
 3.0
 4.0
 ```
@@ -198,7 +198,7 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0408] line 2:1 - cannot assign a value of type 'str' to the variable 'x' of type 'i64'
-   2 | x = "نص"
+   2 | x = "text"
      | ^
   hint: strings are not turned into numbers on their own.
 ```

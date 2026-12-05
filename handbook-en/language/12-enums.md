@@ -59,7 +59,7 @@ print(hours, " ", hours[Day.sunday])
 ```
 
 ```output
-{sbt: 8, one: 7, two: 6} 7
+{saturday: 8, sunday: 7, monday: 6} 7
 ```
 
 
@@ -82,9 +82,9 @@ for a in Direction:
 ```
 
 ```output
-NotFound 404 2 khta_alkhadm
+not_found 404 2 server_error
 left = -1
-wst = 0
+middle = 0
 right = 1
 ```
 
@@ -154,8 +154,8 @@ show(result.fail("error", 404))
 ```
 
 ```output
-نجح:42
-فشل:404
+passed:42
+failed:404
 ```
 
 **Known limits.** No ordering (`<`) between members without `impl Comparable`. `==` between two tagged values needs

@@ -1,24 +1,24 @@
-# المعمّم: الدوال والهياكل والتعدادات
+# Generics: functions, structs and enums
 
-**الميزة (الدوال منذ 0.15.0، والهياكل والتعدادات منذ 0.16.0).** `func name[n](...)` تُعلن دالة معمّمة، و`struct name[n]:`
-و`enum name[n]:` نوعاً معمّماً، بمعامل نوع واحد أو أكثر؛ المجمّع ينسخ كلاً منها لكل تركيبة أنواع تُستعمل بها،
-بلا كلفة وقت تشغيل: النسخة كما لو كتبتها بالأنواع الملموسة.
+**The feature (functions since 0.15.0, structs and enums since 0.16.0).** `func name[T](...)` declares a generic function, and `struct Name[T]:`
+and `enum Name[T]:` a generic type, with one type parameter or more; the compiler copies each of them for every combination of types it is used with,
+with no run-time cost: the copy is as if you had written it with the concrete types.
 
-## الصيغة
+## The form
 
 ```
 func name[T](param T, ...) T:
     ...
 ```
 
-- معاملات النوع بين `[` و`]` مفصولة بفاصلة؛ أسماؤها حروف كبيرة أو كلمات قصيرة (العرف: `T` و`U` و`K`).
-- تُكتب في أنواع المعاملات ونوع الإرجاع مثلها مثل أي نوع آخر.
-- **لا كلمات محجوزة جديدة:** `[` و`]` رموز ترقيم موجودة.
+- Type parameters go between `[` and `]`, separated by commas; their names are capital letters or short words (by convention `T`, `U` and `K`).
+- They are written in the parameter types and the return type like any other type.
+- **No new reserved words:** `[` and `]` are existing punctuation.
 
-## مثال: دالة ذات معامل نوع واحد
+## Example: a function with one type parameter
 
 ```meem
-func max[n](a n, b n) n:
+func max[T](a T, b T) T:
     if a > b:
         return a
     return b
@@ -32,58 +32,58 @@ print(max(1.5, 0.5))
 1.5
 ```
 
-استدعاء `max(10, 20)` ينشئ نسخة للأعداد الصحيحة داخلياً، واستدعاء `max(1.5, 0.5)` نسخة للكسور (`fn_max_1` و`fn_max_2` في الشيفرة المولَّدة)؛ كل نسخة مستقلة ومحسوبة بأنواعها.
+The call `max(10, 20)` creates a copy for integers internally, and the call `max(1.5, 0.5)` a copy for floats (`fn_max_1` and `fn_max_2` in the generated code); each copy is separate and computed with its own types.
 
-## مثال: معاملا نوع مستقلان
+## Example: two independent type parameters
 
 ```meem
-func swap[n, m](a n, b m) m:
+func swap[T, U](a T, b U) U:
     return b
 
-print(swap(100, "نص"))
-print(swap("نص", 3.14))
+print(swap(100, "text"))
+print(swap("text", 3.14))
 ```
 
 ```output
-نص
+text
 3.14
 ```
 
-## التحقق من الأنواع
+## Type checking
 
-الأنواع تُفحص داخل كل نسخة، لا في تعريف الدالة. إن استدعيتها بأنواع لا تدعم العملية المطلوبة (`>` بين نصين مثلاً) يبلّغ المجمّع عن الخطأ في موضع الاستدعاء.
+Types are checked inside each copy, not in the function's definition. If you call it with types that do not support the operation it needs (`>` between two structs, for example), the compiler reports the error at the call.
 
 ---
 
-# الهياكل المعمّمة (0.16.0)
+# Generic structs (0.16.0)
 
-`struct name[n]:` يُعلن هيكلاً بمعاملات نوع تُكتب في أنواع حقوله:
+`struct Name[T]:` declares a struct with type parameters written in the types of its fields:
 
 ```meem
-struct pair[a, b]:
-    first a
-    second b
+struct Pair[A, B]:
+    first A
+    second B
 
-zz = pair("عمر", 31)
-print(zz.first, " ", zz.second)
+p = Pair("Omar", 31)
+print(p.first, " ", p.second)
 ```
 
 ```output
-عمر 31
+Omar 31
 ```
 
-**البناء يستنتج معاملات النوع من قيم الحقول**، كما تستنتج الدالة أنواعها من وسائطها. و`pair[str, i64]`
-و`pair[f64, bool]` **نوعان مختلفان**، لكلٍّ نسخته وتخطيطه في الذاكرة.
+**Construction infers the type parameters from the field values**, just as a function infers its types from its arguments. `Pair[str, i64]`
+and `Pair[f64, bool]` are **two different types**, each with its own copy and its own layout in memory.
 
-## معاملات النوع الصريحة
+## Explicit type arguments
 
-حين لا تحدد القيم المعاملات — القائمة الفارغة مثلاً — تُكتب بين قوسين مربعين قبل الأقواس:
+When the values do not settle the parameters (an empty list, for example), they are written in square brackets before the parentheses:
 
 ```meem
-struct box[n]:
-    items list[n]
+struct Box[T]:
+    items list[T]
 
-y = box[i64]([])
+y = Box[i64]([])
 append(y.items, 7)
 print(len(y.items), " ", y.items[0])
 ```
@@ -92,170 +92,170 @@ print(len(y.items), " ", y.items[0])
 1 7
 ```
 
-الفاصلة داخل `[` بعد اسم نوع معمّم ليست فهرسةً، فلا التباس: `pair[str, f64]("طول", 2.5)`.
+A comma inside `[` after the name of a generic type is not indexing, so there is no ambiguity: `Pair[str, f64]("length", 2.5)`.
 
-## النوع المعمّم في التوقيعات والحقول
+## A generic type in signatures and fields
 
-يُكتب بمعاملاته الملموسة كأي نوع آخر:
+It is written with its concrete arguments like any other type:
 
 ```
-func first_pair(w pair[str, i64]) str:
+func first_of(w Pair[str, i64]) str:
     return w.first
 ```
 
-## العودية
+## Recursion
 
-الهيكل المعمّم يذكر نفسه **عبر المؤشر أو القائمة** بمعاملاته نفسها، لا بنوع مركّب منها:
+A generic struct refers to itself **through a pointer or a list**, with the same parameters, not with a type built from them:
 
 ```
-struct node[n]:
-    value n
-    next pointer[node[n]]
+struct Node[T]:
+    value T
+    next pointer[Node[T]]
 ```
 
-أما `struct x[n]: inside pointer[x[list[n]]]` فكل نسخة تطلب نسخة بنوع أكبر، فلا ينتهي النسخ: يرفضه المجمّع
-برسالة `E0508` عند عمق 10.
+A `struct X[T]: inside pointer[X[list[T]]]`, on the other hand, makes each copy ask for a copy with a bigger type, so the copying never ends: the compiler refuses it
+with message `E0508` at depth 10.
 
 ---
 
-# التعدادات المعمّمة (0.16.0)
+# Generic enums (0.16.0)
 
-`enum name[n]:` يُعلن اتحاداً موسوماً بمعاملات نوع في حمولة أعضائه:
+`enum Name[T]:` declares a tagged union with type parameters in its members' payloads:
 
 ```meem
-enum result[n]:
-    done(value n)
+enum Result[T]:
+    done(value T)
     fail(line i64)
 
-func show(r result[i64]) void:
+func show(r Result[i64]) void:
     match r:
-        case result.done(q):
-            print("تم: ", q)
-        case result.fail(x):
-            print("فشل في السطر ", x)
+        case Result.done(q):
+            print("done: ", q)
+        case Result.fail(x):
+            print("failed at line ", x)
 
-show(result[i64].done(5))
-r = result.done(2.5)          // ن = كسر64 من الحمولة
+show(Result[i64].done(5))
+r = Result.done(2.5)          // T = f64, from the payload
 ```
 
 ```output
-تم: 5
+done: 5
 ```
 
-- البناء الصريح `result[i64].done(5)`، والمستنتج `result.done(5)` من نوع الحمولة.
-- **في `match` يُكتب اسم القالب بلا معاملات** (`case result.done(q)`)، كما كُتب التعريف؛ ونوع الرابط `q`
-  هو نوع الحقل في تلك النسخة.
-- الاكتمال مفحوص لكل نسخة كالتعداد الموسوم العادي (انظر [12-enums.md](12-enums.md)).
+- Explicit construction `Result[i64].done(5)`, and inferred `Result.done(5)` from the payload's type.
+- **In `match`, the template's name is written without arguments** (`case Result.done(q)`), as in the definition; the type of the binding `q`
+  is the field's type in that copy.
+- Completeness is checked for each copy, as for an ordinary tagged union (see [12-enums.md](12-enums.md)).
 
-لا `khyar[n]` ولا `result[n, e]` في المكتبة: اللغة فيها `n?` و`!n` أصلاً.
+There is no `Option[T]` and no `Result[T, E]` in the library: the language already has `T?` and `!T`.
 
 ---
 
-# أسماء النسخ وعددها
+# Instance names and how many there are
 
-- **أسماء النسخ ثابتة** مشتقة من الأنواع لا من عدّاد: `pair[str,i64]`، فيُقرأ الـIR والتتبّع وتبقى الأسماء
-  نفسها بين بنائين.
-- **نسخة واحدة لكل تركيبة** في البرنامج كله؛ وما لا يُستعمل لا يُولَّد.
-- فوق **256 نسخة** لاسم واحد يُبلَّغ عنه مع `--warn-unproven` (`E0514`): كل نسخة شيفرة مستقلة في الملف المبني.
+- **Instance names are stable**, derived from the types and not from a counter: `Pair[str,i64]`, so the IR and the trace read well and the names stay
+  the same between two builds.
+- **One copy for each combination** in the whole program; what is not used is not generated.
+- Above **256 copies** of one name, it is reported with `--warn-unproven` (`E0514`): each copy is separate code in the built file.
 
 ---
 
-# السمات: القيود على معاملات النوع (0.17.0)
+# Traits: constraints on type parameters (0.17.0)
 
-الدالة المعمّمة بلا قيد تُفحص **عند النسخ**: إن استُدعيت بنوع لا يدعم العملية ظهر الخطأ هناك. والقيد
-يجعل الشرط صريحاً في التوقيع، فيظهر الخطأ **عند الاستدعاء** برسالة تقول ما ينقص النوع.
+A generic function with no constraint is checked **when it is copied**: if it is called with a type that does not support the operation, the error appears there. A constraint
+makes the requirement explicit in the signature, so the error appears **at the call**, with a message that says what the type lacks.
 
-## تعريف سمة
+## Defining a trait
 
 ```
-trait Addable[n]:
-    func +(a n, b n) n
+trait Addable[T]:
+    func +(a T, b T) T
 ```
 
-السمة **قائمة تواقيع بلا جسم**، ومعامل نوعها (`[n]`) يقوم مقام «النوع نفسه» فلا كلمة لـ`Self`. وأسماء
-العوامل تُكتب كما هي (`func <`، `func ==`).
+A trait is **a list of signatures with no body**, and its type parameter (`[T]`) stands for «the type itself», so there is no `Self` keyword. Operator
+names are written as they are (`func <`, `func ==`).
 
-## إعلان التحقيق، والاشتقاق التلقائي
+## Declaring an implementation, and automatic derivation
 
 ```meem
-struct point impl Comparable and Hashable:
+struct Point impl Comparable and Hashable:
     x i64
     y i64
 
-func <(a point, b point) bool:
+func <(a Point, b Point) bool:
     return a.x < b.x or (a.x == b.x and a.y < b.y)
 
-print(point(1, 2) < point(1, 3), " ", point(1, 2) == point(1, 2))
+print(Point(1, 2) < Point(1, 3), " ", Point(1, 2) == Point(1, 2))
 ```
 
 ```output
 true true
 ```
 
-- `impl` بعد اسم النوع في تعريفه، وأكثر من سمة يفصلها **`and`**.
-- الدوال **دوال عادية** في الوحدة، لا داخل كتلة تحقيق.
-- **ما لا تكتبه يُشتق**: هنا كُتبت `<` وحدها، و`==` و`hash` اشتُقّتا حقلاً حقلاً. ويُرفض الاشتقاق إن كان
-  حقل لا يحقق السمة (`E0520`).
-- `>` و`<=` و`>=` تُشتق من `<`، و`!=` من `==`: من يكتب دالة واحدة تعمل العوامل الأربعة.
+- `impl` goes after the type's name in its definition, and several traits are separated by **`and`**.
+- The functions are **ordinary functions** in the module, not inside an implementation block.
+- **What you do not write is derived**: here only `<` was written, and `==` and `hash` were derived field by field. Derivation is refused if
+  a field does not implement the trait (`E0520`).
+- `>`, `<=` and `>=` are derived from `<`, and `!=` from `==`: writing one function makes the four operators work.
 
-ولنوع معرَّف في مكان آخر تُكتب الجملة وحدها في المستوى الأعلى: `str impl Printable`.
+For a type defined somewhere else, the statement is written on its own at the top level: `str impl Printable`.
 
-## السمات القياسية
+## The standard traits
 
-| السمة | تطلب | تحققها المدمجة |
+| Trait | Requires | Implemented by the builtin types |
 |---|---|---|
-| `Equatable` | `func ==` | الأعداد والنص والرمز والمنطقي |
-| `Comparable` | `func <` (وتضم `Equatable`) | الأعداد والنص والرمز والمنطقي |
-| `Hashable` | `func hash` (وتضم `Equatable`) | الأعداد الصحيحة والنص والرمز والمنطقي |
-| `Printable` | `func str` | كلها |
-| `Numeric` | — | الأعداد العشرة وحدها، **ولا يحققها نوع المبرمج** (`E0519`) |
+| `Equatable` | `func ==` | numbers, strings, characters and booleans |
+| `Comparable` | `func <` (and includes `Equatable`) | numbers, strings, characters and booleans |
+| `Hashable` | `func hash` (and includes `Equatable`) | integers, strings, characters and booleans |
+| `Printable` | `func str` | all of them |
+| `Numeric` | — | the ten number types only, **and no programmer type implements it** (`E0519`) |
 
-**السمة تطلب سمة:** `trait Hashable[n] impl Equatable:` — ومن يحقق الأولى يحقق الثانية معها.
+**A trait that requires a trait:** `trait Hashable[T] impl Equatable:`, and whoever implements the first implements the second with it.
 
-## القيد على معامل النوع
+## A constraint on a type parameter
 
 ```meem
-func min[n impl Comparable](a n, b n) n:
+func min[T impl Comparable](a T, b T) T:
     if a < b:
         return a
     return b
 
-print(min(7, 3), " ", min("ب", "ا"))
+print(min(7, 3), " ", min("b", "a"))
 ```
 
 ```output
-3 ا
+3 a
 ```
 
-استدعاؤها بنوع لا يحقق السمة خطأ **عند الاستدعاء**: `'خام' no impl 'قابل_للمقارنة' alty ttlbha 'اصغر'`
-(`E0521`)، وتلميحه أن يُعلن التحقيق في تعريف النوع.
+Calling it with a type that does not implement the trait is an error **at the call**: `'Raw' does not implement 'Comparable', which 'min' requires`
+(`E0521`), and its hint is to declare the implementation in the type's definition.
 
-## مفتاح القاموس من نوع المبرمج
+## A map key of the programmer's type
 
-كل نوع يحقق `Hashable` يصلح مفتاحاً: تُجزَّأ حقوله وتُقارن، وحقل النص **ببايتاته لا بمؤشره**.
+Every type that implements `Hashable` can be a key: its fields are hashed and compared, and a string field **by its bytes, not by its pointer**.
 
 ```meem
-struct key impl Hashable:
+struct Key impl Hashable:
     number i64
     name str
 
-d map[key, i64] = {}
-d[key(1, "أ")] = 10
-print(len(d), " ", d[key(1, "أ")])
+d map[Key, i64] = {}
+d[Key(1, "a")] = 10
+print(len(d), " ", d[Key(1, "a")])
 ```
 
 ```output
 1 10
 ```
 
-و`==` تعمل كذلك على **الاتحاد الموسوم**: الوسم أولاً ثم الحمولة.
+`==` works on **the tagged union** too: the tag first, then the payload.
 
-# القيود (0.17.0)
+# Limits (0.17.0)
 
-- **لا تعدد أشكال حركي**: السمة قيد على معامل نوع لا نوع قيمة؛ ولقيم من أنواع مختلفة استعمل تعداداً بحمولة.
-- **لا معمّم في `cstruct` ولا `extern`** (`E0511` و`E0515`): تخطيط C وتوقيع دالته نوع واحد ثابت.
-- مؤشر الدالة المعمّمة (أخذها قيمة بلا استدعاء) غير مدعوم.
-- **معاملات نوع صريحة على اسم مؤهَّل** (`module.fn[i64](...)`) غير مدعومة؛ الاستنتاج يكفي، ومكتبة
-  `collections` مبنية عليه.
-- **النوع المعمَّم المؤهَّل يُكتب نوعاً منذ 0.17.3**: `collections.Stack[i64]` في التصريح والمعامل والإرجاع
-  والحقل وداخل `pointer[...]`، وبمعامل نوع كذلك (`collections.Stack[n]` في دالة معمَّمة). وكان خطأً نحوياً حتى 0.17.2.
+- **No dynamic polymorphism**: a trait is a constraint on a type parameter, not the type of a value; for values of different types, use an enum with a payload.
+- **No generics in `cstruct` or `extern`** (`E0511` and `E0515`): a C layout and a C function's signature are one fixed type.
+- A pointer to a generic function (taking it as a value without calling it) is not supported.
+- **Explicit type arguments on a qualified name** (`module.fn[i64](...)`) are not supported; inference is enough, and the
+  `collections` library is built on it.
+- **A qualified generic type can be written as a type since 0.17.3**: `collections.Stack[i64]` in a declaration, a parameter, a return type,
+  a field and inside `pointer[...]`, and with a type parameter too (`collections.Stack[T]` in a generic function). It was a syntax error until 0.17.2.

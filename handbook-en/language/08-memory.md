@@ -44,7 +44,7 @@ print(total, " ", n)
 ```
 
 ```output
-12 مرحبا 1
+12 hello 1
 ```
 
 

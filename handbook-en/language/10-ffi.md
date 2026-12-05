@@ -23,7 +23,7 @@ print(sqrt(2.0), " ", length_c("Meem"), " ", size_of(head))
 ```
 
 ```output
-1.4142135623730951 6 8
+1.4142135623730951 4 8
 ```
 
 
@@ -57,9 +57,9 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0477] line 4:37 - the struct 'pair' by value in the return type of the extern function 'section_c': Meem does not pass structs to C by value
+[semantic error E0477] line 4:36 - the struct 'pair' by value in the return type of the extern function 'divide_c': Meem does not pass structs to C by value
    4 | extern func divide_c(a i32, b i32) pair as "div"
-     |                                     ^~~~
+     |                                    ^~~~
   hint: pass a pointer to it: pointer[pair], with a C layout (cstruct). And if a C function takes it or returns it by value, write it a small wrapper in C that takes a pointer and writes into it.
 ```
 

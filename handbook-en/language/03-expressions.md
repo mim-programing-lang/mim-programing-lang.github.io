@@ -21,7 +21,7 @@ print(contains(q, "b") or q["a"] == 1)
 
 ```output
 14 -3 -1 0.5
-اب true 2 16
+ab true 2 16
 true
 ```
 
@@ -42,7 +42,7 @@ print(prices["bread"] + prices["dates"],
 ```
 
 ```output
-32 ريالاً
+32 dollars
 ```
 
 **Known limits.** No power operator (`math.pow`). No ternary conditional. The comparison `1 < x < 3` is a compile error. And no direct comparison
@@ -62,9 +62,9 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0226] line 1:16 - cannot add 'str' and 'i64' with '+': the two types differ and there is no automatic conversion
-   1 | print("العمر " + 30)
-     |                ^
+[semantic error E0226] line 1:14 - cannot add 'str' and 'i64' with '+': the two types differ and there is no automatic conversion
+   1 | print("age " + 30)
+     |              ^
   hint: convert the value explicitly so both sides are strings: "the number " + str(5)   or separate the values with a comma inside print: print("the number ", 5)
 ```
 

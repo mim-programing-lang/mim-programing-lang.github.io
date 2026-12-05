@@ -37,11 +37,11 @@ count()
 ```
 
 ```output
-مج = 12
-ب
-ا
-أولاً
-ثانياً
+total = 12
+b
+a
+first
+second
 ```
 
 

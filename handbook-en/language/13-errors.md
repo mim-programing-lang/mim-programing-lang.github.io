@@ -49,8 +49,8 @@ print(n + 1, " ", parse("x", i64) iferr -1)
 
 ```output
 40
-أُلغيت العملية
-الرصيد لا يكفي
+the operation was cancelled
+the balance is not enough
 0
 43 -1
 ```
@@ -82,7 +82,7 @@ print(parse("three", i64) iferr 0)
 ```
 
 ```output
-SettingsUnavailable: تعذّر التحميل ← NotFound: /لا/يوجد/اعداد.txt (system number 2: no file or directory by this name)
+SettingsUnavailable: could not load ← NotFound: /no/such/settings.txt (system number 2: no file or directory by this name)
 SettingsUnavailable | 2
 0
 ```

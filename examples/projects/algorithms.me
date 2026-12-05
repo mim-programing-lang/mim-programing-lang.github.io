@@ -1,0 +1,133 @@
+// Algorithms and data structures: shortest path (Dijkstra with a binary heap) on a 400x400 grid, and a binary search tree with pointers
+import random
+import os
+
+const side = 400
+const infinity = 1000000000
+
+struct HeapItem:
+    distance i64
+    node i64
+
+// ---- a min-heap over a list ----
+func heap_push(h list[HeapItem], item HeapItem) void:
+    append(h, item)
+    i = len(h) - 1
+    while i > 0:
+        parent = (i - 1) / 2
+        if h[parent].distance <= h[i].distance:
+            stop
+        tmp = h[parent]
+        h[parent] = h[i]
+        h[i] = tmp
+        i = parent
+
+func heap_pop(h list[HeapItem]) HeapItem:
+    top = h[0]
+    last = h[len(h) - 1]
+    remove(h, len(h) - 1)
+    if len(h) == 0:
+        return top
+    h[0] = last
+    i = 0
+    n = len(h)
+    while true:
+        c = 2 * i + 1
+        if c >= n:
+            stop
+        if c + 1 < n and h[c + 1].distance < h[c].distance:
+            c += 1
+        if h[i].distance <= h[c].distance:
+            stop
+        tmp = h[i]
+        h[i] = h[c]
+        h[c] = tmp
+        i = c
+    return top
+
+func shortest_path(weight list[i64]) i64:
+    n = side * side
+    dist list[i64] = []
+    closure free(dist)
+    for i in range(0, n):
+        append(dist, infinity)
+    heap list[HeapItem] = []
+    closure free(heap)
+    dist[0] = weight[0]
+    heap_push(heap, HeapItem(weight[0], 0))
+    while len(heap) > 0:
+        a = heap_pop(heap)
+        if a.distance > dist[a.node]:
+            skip
+        row = a.node / side
+        col = a.node % side
+        neighbours array[i64, 4] = [-1, -1, -1, -1]
+        if row > 0:
+            neighbours[0] = a.node - side
+        if row < side - 1:
+            neighbours[1] = a.node + side
+        if col > 0:
+            neighbours[2] = a.node - 1
+        if col < side - 1:
+            neighbours[3] = a.node + 1
+        for c in neighbours:
+            if c < 0:
+                skip
+            new_dist = a.distance + weight[c]
+            if new_dist < dist[c]:
+                dist[c] = new_dist
+                heap_push(heap, HeapItem(new_dist, c))
+    return dist[n - 1]
+
+// ---- a binary search tree ----
+struct TreeNode:
+    key i64
+    left pointer[TreeNode]
+    right pointer[TreeNode]
+
+func insert_into(root pointer[TreeNode], key i64) pointer[TreeNode]:
+    if root == nil:
+        return new(TreeNode(key, nil, nil))
+    n = deref(root)
+    if key < n.key:
+        deref(root).left = insert_into(n.left, key)
+    elif key > n.key:
+        deref(root).right = insert_into(n.right, key)
+    return root
+
+func height(root pointer[TreeNode]) i64:
+    if root == nil:
+        return 0
+    l = height(deref(root).left)
+    r = height(deref(root).right)
+    if l > r:
+        return l + 1
+    return r + 1
+
+func count(root pointer[TreeNode]) i64:
+    if root == nil:
+        return 0
+    return 1 + count(deref(root).left) + count(deref(root).right)
+
+func free_tree(root pointer[TreeNode]) void:
+    // a deep free by hand: free does not follow pointers
+    if root == nil:
+        return
+    free_tree(deref(root).left)
+    free_tree(deref(root).right)
+    free(root)
+
+random.seed(42)
+weight list[i64] = []
+for i in range(0, side * side):
+    append(weight, random.randint(1, 9))
+t0 = os.monotonic()
+print("shortest path: ", shortest_path(weight))
+t1 = os.monotonic()
+root pointer[TreeNode] = nil
+for i in range(0, 200000):
+    root = insert_into(root, random.randint(0, 1000000000))
+print("tree nodes: ", count(root), " height: ", height(root))
+free_tree(root)
+t2 = os.monotonic()
+print("path time ", t1 - t0 > 0.0, ", tree time ", t2 - t1 > 0.0)

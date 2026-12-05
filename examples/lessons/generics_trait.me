@@ -1,0 +1,17 @@
+// A trait and a constraint: the function accepts every type that implements Comparable
+struct Version impl Comparable:
+    major i64
+    minor i64
+
+func largest[T impl Comparable](items list[T]) T:
+    best = items[0]
+    for x in items:
+        if x > best:
+            best = x
+    return best
+
+print(largest([3, 11, 7]))
+print(largest(["apple", "pear", "banana"]))
+versions list[Version] = [Version(1, 2), Version(0, 17), Version(1, 0)]
+print(largest(versions))
+free(versions)

@@ -1,0 +1,10 @@
+open resource 5
+work on 5
+first clean-up
+close resource 5
+done
+---
+open resource -1
+first clean-up
+close resource -1
+negative

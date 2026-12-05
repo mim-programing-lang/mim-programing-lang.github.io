@@ -1,0 +1,3 @@
+[memory] note: blocks not freed from default: 3 (69 bytes), returned to the system at exit
+  line 2: 3 blocks, 69 bytes
+  hint: a repeated allocation on one line (a loop, most likely) is returned with  closure free(...)  right after it is made, or with an arena for the stage

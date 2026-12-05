@@ -1,0 +1,2 @@
+[runtime error E0429] line 4:8 - using the list or the map after it was freed (it was made on line 2 and freed on line 3)
+  print(q[0])

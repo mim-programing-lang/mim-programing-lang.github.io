@@ -1,0 +1,5 @@
+
+[semantic error E0521] line 8:7 - 'Point' does not implement 'Comparable', which 'largest' requires
+   8 | print(largest([Point(1, 2)]))
+     |       ^~~~~~~
+  hint: declare the implementation in the type's definition:  struct Point impl Comparable:  then define the trait's functions, or leave them to be derived in field order.

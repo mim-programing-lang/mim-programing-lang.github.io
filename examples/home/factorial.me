@@ -1,0 +1,7 @@
+func factorial(n i64) i64:
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+for i in range(1, 6):
+    print("factorial ", i, " = ", factorial(i))

@@ -1,0 +1,21 @@
+// The different words in a sentence, and the squares a player visited on a board
+import collections
+
+struct Square impl Hashable:
+    row i64
+    col i64
+
+a = arena(default)
+closure reset(a)
+words = split("Meem is easy and Meem is fast", " ", a)
+distinct = collections.set_of(words)
+closure collections.free_set(distinct)
+print("all words: ", len(words), ", different: ", collections.set_len(distinct))
+
+path list[Square] = [Square(0, 0), Square(0, 1), Square(0, 0), Square(1, 1)]
+visited = collections.set_of(path)
+closure collections.free_set(visited)
+print("different squares: ", collections.set_len(visited))
+print("visited (1, 1)? ", collections.set_has(visited, Square(1, 1)))
+print("visited (2, 2)? ", collections.set_has(visited, Square(2, 2)))
+free(path)

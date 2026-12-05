@@ -1,0 +1,13 @@
+// The set: membership without repetition
+import collections
+
+visitors = new(collections.set_of(["Salma", "Khalid", "Salma"]))
+closure free(visitors)
+closure collections.free_set(deref(visitors))
+print("different visitors: ", collections.set_len(deref(visitors)))
+collections.set_add(visitors, "Nour")
+collections.set_add(visitors, "Khalid")
+print("after adding: ", collections.set_len(deref(visitors)))
+print("did Khalid visit? ", collections.set_has(deref(visitors), "Khalid"))
+print("Salma removed? ", collections.set_remove(visitors, "Salma"))
+print("did Salma visit? ", collections.set_has(deref(visitors), "Salma"))

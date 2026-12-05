@@ -1,0 +1,20 @@
+// The bounds of a list of grades: the smallest and the largest in one call
+func bounds(grades list[i64]) (low i64, high i64):
+    lo = grades[0]
+    hi = grades[0]
+    for g in grades:
+        if g < lo:
+            lo = g
+        if g > hi:
+            hi = g
+    return (lo, hi)
+
+grades list[i64] = [72, 95, 64, 88]
+lo, hi = bounds(grades)
+print("lowest grade: ", lo, ", highest grade: ", hi)
+b = bounds(grades)
+print(b)
+print("range: ", b.high - b.low)
+_, top = bounds([3, 9, 5])
+print("the highest alone: ", top)
+free(grades)

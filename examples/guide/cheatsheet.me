@@ -1,0 +1,43 @@
+// One program that goes through most of the cheat sheet
+import math
+
+errors:
+    Empty
+
+enum Level:
+    beginner
+    advanced
+
+struct Student:
+    name str
+    grades list[i64]
+    level Level
+
+func average(s Student) !f64:
+    if len(s.grades) == 0:
+        return error.Empty
+    total = 0
+    for g in s.grades:
+        total += g
+    return f64(total) / f64(len(s.grades))
+
+students = [Student("Layla", [90, 85, 100], Level.advanced), Student("Omar", [], Level.beginner)]
+closure free(students)
+per_level map[Level, i64] = {}
+closure free(per_level)
+for s in students:
+    m = average(s) iferr e:
+        print(s.name, ": no grades (", e, ")")
+        skip
+    print(s.name, ": ", math.format_float(m, 1))
+    match s.level:
+        case Level.beginner:
+            print("  beginner")
+        case Level.advanced:
+            print("  advanced")
+for s in students:
+    if has(per_level, s.level):
+        per_level[s.level] += 1
+    else:
+        per_level[s.level] = 1
+print("levels: ", len(per_level))

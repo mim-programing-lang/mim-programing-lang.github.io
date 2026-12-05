@@ -1,0 +1,127 @@
+// A teaching app: tic-tac-toe in the terminal, the player against the computer (full minimax search)
+// Reads the player's moves from input (the square number 1-9 on each line)
+
+enum Cell:
+    empty
+    player
+    computer
+
+struct Board:
+    cells array[Cell, 9]
+
+const winning_lines = "012345678036147258048246"
+
+func cell_symbol(c Cell, number i64) str:
+    match c:
+        case Cell.empty:
+            return str(number)
+        case Cell.player:
+            return "X"
+        case Cell.computer:
+            return "O"
+
+func draw(b Board) void:
+    for r in range(0, 3):
+        print(" ", cell_symbol(b.cells[3 * r], 3 * r + 1), " | ", cell_symbol(b.cells[3 * r + 1], 3 * r + 2), " | ", cell_symbol(b.cells[3 * r + 2], 3 * r + 3))
+        if r < 2:
+            print("---+---+---")
+
+func digit_at(n str, pos i64) i64:
+    return parse(sub(n, pos, pos + 1), i64) iferr 0
+
+func winner(b Board) Cell:
+    for line in range(0, 8):
+        x = digit_at(winning_lines, 3 * line)
+        y = digit_at(winning_lines, 3 * line + 1)
+        z = digit_at(winning_lines, 3 * line + 2)
+        if b.cells[x] != Cell.empty and b.cells[x] == b.cells[y] and b.cells[y] == b.cells[z]:
+            return b.cells[x]
+    return Cell.empty
+
+func full(b Board) bool:
+    for c in b.cells:
+        if c == Cell.empty:
+            return false
+    return true
+
+nodes_checked = 0
+
+func score(b Board, turn Cell, depth i64) i64:
+    global nodes_checked
+    nodes_checked += 1
+    w = winner(b)
+    if w == Cell.computer:
+        return 10 - depth
+    if w == Cell.player:
+        return depth - 10
+    if full(b):
+        return 0
+    best = 100
+    if turn == Cell.computer:
+        best = -100
+    for i in range(0, 9):
+        if b.cells[i] != Cell.empty:
+            skip
+        b.cells[i] = turn                 // the struct is passed by value: a copy, the caller's board is untouched
+        if turn == Cell.computer:
+            s = score(b, Cell.player, depth + 1)
+            if s > best:
+                best = s
+        else:
+            s = score(b, Cell.computer, depth + 1)
+            if s < best:
+                best = s
+        b.cells[i] = Cell.empty
+    return best
+
+func computer_move(b Board) i64:
+    best = -100
+    pos = -1
+    for i in range(0, 9):
+        if b.cells[i] == Cell.empty:
+            b.cells[i] = Cell.computer
+            s = score(b, Cell.player, 1)
+            b.cells[i] = Cell.empty
+            if s > best:
+                best = s
+                pos = i
+    return pos
+
+func read_move(b Board) i64:
+    while !eof():
+        line = trim(read_line("your move (1-9): ") iferr "")
+        n = parse(line, i64) iferr e:
+            print("«", line, "» is not a number")
+            skip
+        if n < 1 or n > 9:
+            print("the square is between 1 and 9")
+            skip
+        if b.cells[n - 1] != Cell.empty:
+            print("the square is taken")
+            skip
+        return n - 1
+    return -1
+
+b = Board([Cell.empty, Cell.empty, Cell.empty, Cell.empty, Cell.empty, Cell.empty, Cell.empty, Cell.empty, Cell.empty])
+print("you are X and the computer is O")
+while winner(b) == Cell.empty and !full(b):
+    draw(b)
+    m = read_move(b)
+    if m < 0:
+        print("end of input")
+        stop
+    b.cells[m] = Cell.player
+    if winner(b) != Cell.empty or full(b):
+        stop
+    c = computer_move(b)
+    print("the computer plays ", c + 1)
+    b.cells[c] = Cell.computer
+draw(b)
+match winner(b):
+    case Cell.player:
+        print("you win!")
+    case Cell.computer:
+        print("the computer wins")
+    case Cell.empty:
+        print("a draw")
+print("nodes checked: ", nodes_checked)

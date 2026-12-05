@@ -1,0 +1,91 @@
+// A small systems program: walks a folder tree and counts files and lines per extension (a little cloc)
+import os
+import fs
+import path
+import math
+
+struct Stats:
+    ext str
+    files i64
+    lines i64
+    chars i64
+
+struct Totals:
+    folders i64
+    binary i64
+    denied i64
+
+func record(table list[Stats], index map[str, i64], ext str, lines i64, chars i64) void:
+    if !has(index, ext):
+        index[ext] = len(table)
+        append(table, Stats(substr(ext, 0), 0, 0, 0))   // a copy: ext is a view on a path that will be freed
+    at = index[ext]
+    s = table[at]
+    s.files += 1
+    s.lines += lines
+    s.chars += chars
+    table[at] = s
+
+func walk(dir str, table list[Stats], index map[str, i64], t pointer[Totals], depth i64) void:
+    if depth > 40:
+        return                               // no way to detect symbolic links: a depth limit instead
+    names = fs.list_dir(dir) iferr e:
+        match e:
+            case error.NotADirectory:
+                count_file(dir, table, index, t)
+            case error.PermissionDenied:
+                deref(t).denied += 1
+            case _:
+                print("could not read: ", dir, " (", e, ")")
+        return
+    closure free(names)
+    deref(t).folders += 1
+    for name in names:
+        if starts_with(name, "."):
+            skip
+        full = path.join(dir, name)
+        walk(full, table, index, t, depth + 1)
+        free(full)
+
+func count_file(file str, table list[Stats], index map[str, i64], t pointer[Totals]) void:
+    content = fs.read_file(file) iferr e:
+        match e:
+            case error.NotText:
+                deref(t).binary += 1
+            case error.PermissionDenied:
+                deref(t).denied += 1
+            case _:
+                print("could not read: ", file, " (", e, ")")
+        return
+    lines = 0
+    for c in content:
+        if c == '\n':
+            lines += 1
+    chars = len(content)          // characters, not bytes (as in the report; byte_len exists since 0.14.0)
+    ext = path.extension(file) iferr ""
+    if len(ext) == 0:
+        ext = "(none)"
+    record(table, index, ext, lines, chars)
+    free(content)
+
+func before(a Stats, b Stats) bool:
+    return a.lines > b.lines
+
+args = os.args()
+start = "."
+if len(args) > 0:
+    start = args[0]
+table list[Stats] = []
+index map[str, i64] = {}
+t = new(Totals(0, 0, 0))
+closure free(t)
+walk(start, table, index, t, 0)
+sort_by(table, before)
+print("extension      files      lines       chars")
+all_files = 0
+all_lines = 0
+for s in table:
+    print(s.ext, "\t", math.format_int(s.files, 8, false), math.format_int(s.lines, 11, false), math.format_int(s.chars, 12, false))
+    all_files += s.files
+    all_lines += s.lines
+print("total: ", all_files, " files, ", all_lines, " lines, ", deref(t).folders, " folders; binary: ", deref(t).binary, ", denied: ", deref(t).denied)

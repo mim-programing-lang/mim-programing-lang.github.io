@@ -1,0 +1,18 @@
+enum Light:
+    red
+    yellow
+    green
+
+func next(l Light) Light:
+    match l:
+        case Light.red:
+            return Light.green
+        case Light.green:
+            return Light.yellow
+        case Light.yellow:
+            return Light.red
+
+l = Light.red
+for step in range(0, 5):
+    print(step, ": ", l)
+    l = next(l)

@@ -1,0 +1,11 @@
+// The stack: the last in is the first out, like undo in an editor
+import collections
+
+steps = new(collections.stack_of(["typed M", "typed e"]))
+closure free(steps)
+closure collections.free_stack(deref(steps))
+collections.push(steps, "deleted a line")
+print("last step: ", collections.top(deref(steps)) iferr "none")
+while collections.stack_len(deref(steps)) > 0:
+    s = collections.pop(steps) iferr ""
+    print("undo: ", s)

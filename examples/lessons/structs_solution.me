@@ -1,0 +1,14 @@
+struct Book:
+    title str
+    pages i64
+
+books = [Book("The Days", 160), Book("Kalila and Dimna", 290), Book("Hayy ibn Yaqzan", 120)]
+total = 0
+longest = books[0]
+for b in books:
+    total += b.pages
+    if b.pages > longest.pages:
+        longest = b
+print("total pages: ", total)
+print("the longest: ", longest.title, " (", longest.pages, " pages)")
+free(books)

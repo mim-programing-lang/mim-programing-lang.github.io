@@ -1,0 +1,14 @@
+errors:
+    BrokenFile
+
+func load(valid bool) !i64:
+    print("open")
+    closure print("close")
+    err_closure print("undo the half-done work")
+    if !valid:
+        return error.BrokenFile
+    return 42
+
+print(load(true) iferr -1)
+print("---")
+print(load(false) iferr -1)

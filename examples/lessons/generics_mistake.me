@@ -1,0 +1,8 @@
+struct Point:
+    x i64
+    y i64
+
+func largest[T impl Comparable](items list[T]) T:
+    return items[0]
+
+print(largest([Point(1, 2)]))

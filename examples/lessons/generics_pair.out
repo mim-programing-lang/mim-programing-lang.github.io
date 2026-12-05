@@ -1,0 +1,3 @@
+age: 31
+height: 1.75
+Pair[str, f64] { first: weight, second: 70.0 }

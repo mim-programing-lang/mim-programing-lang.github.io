@@ -1,0 +1,12 @@
+// Rule 1: what you build is allocated: a list, and a string built with +
+names = ["Layla", "Omar"]
+greeting = "Hello, " + names[0]
+print(greeting)
+// Rule 2: free what you are done with, once
+free(greeting)
+// Rule 3: closure frees on leaving the block, written next to the allocation
+closure free(names)
+for i in range(0, 3):
+    line = "line " + str(i)
+    closure free(line)
+    print(line)

@@ -1,0 +1,5 @@
+// Points on a map: a list of tuples, unpacked in the loop
+places list[(name str, x i64, y i64)] = [("home", 0, 0), ("school", 3, 4), ("market", -2, 5)]
+for (name, x, y) in places:
+    print(name, ": ", x, ", ", y)
+free(places)

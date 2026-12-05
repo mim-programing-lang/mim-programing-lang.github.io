@@ -1,0 +1,8 @@
+grades = [70, 95, 82, 64, 95]
+highest = grades[0]
+for g in grades:
+    if g > highest:
+        highest = g
+print("highest grade: ", highest)
+print("its first position: ", find(grades, highest))
+free(grades)

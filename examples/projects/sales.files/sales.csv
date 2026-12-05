@@ -1,0 +1,11 @@
+date,region,product,quantity,price
+2026-01-05,Riyadh,pen,10,2.5
+2026-01-07,Cairo,notebook,4,7.25
+2026-02-11,Riyadh,notebook,3,7.25
+2026-02-14,Tunis,pen,20,2.5
+2026-03-02,Cairo,pen,8,2.5
+2026-03-09,Tunis,bag,1,40.0
+2026-03-12,Riyadh,bag,2,40.0
+2026-03-15,Cairo,eraser
+2026-04-01,Tunis,pen,five,2.5
+2026-04-03,Riyadh,pen,6,2.5

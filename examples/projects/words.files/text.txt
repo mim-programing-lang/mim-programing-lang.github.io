@@ -1,0 +1,5 @@
+Meem is a small systems language, and programming in Meem is fun.
+In Meem you write the program, then the compiler builds it into one file.
+The Meem language is small: few words, and clear rules.
+Programming in Meem teaches you memory: who allocates, and who frees?
+Meem, Meem, Meem!

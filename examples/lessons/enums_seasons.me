@@ -1,0 +1,19 @@
+enum Season:
+    winter
+    spring
+    summer
+    autumn
+
+func describe(s Season) str:
+    match s:
+        case Season.winter:
+            return "cold"
+        case Season.spring:
+            return "mild"
+        case Season.summer:
+            return "hot"
+        case Season.autumn:
+            return "changeable"
+
+for s in Season:
+    print(s, " (", i64(s), "): ", describe(s))

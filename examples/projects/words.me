@@ -1,0 +1,77 @@
+// A command-line tool: the most frequent words in a text file
+// usage: words <file> [how_many]
+import os
+import fs
+import math
+
+errors:
+    WrongUsage
+
+struct Entry:
+    word str
+    times i64
+
+const marks = ".,!?;:\"()"
+
+func clean(word str) str:
+    // Strips punctuation from the end of the word. sub returns a view with no copying
+    n = word
+    while len(n) > 0 and contains(marks, sub(n, len(n) - 1, len(n))):
+        n = sub(n, 0, len(n) - 1)
+    return n
+
+func before(a Entry, b Entry) bool:
+    if a.times != b.times:
+        return a.times > b.times
+    return a.word < b.word
+
+func read_args() !list[str]:
+    args = os.args()
+    if len(args) < 1 or len(args) > 2:
+        return error.WrongUsage
+    return args
+
+func count_words(path str, counts map[str, i64]) !i64:
+    lines = try fs.read_lines(path)
+    closure free(lines)
+    total = 0
+    for line in lines:
+        parts = split(trim(line), " ")
+        for part in parts:
+            w = clean(part)
+            if len(w) == 0:
+                skip
+            total += 1
+            if has(counts, w):
+                counts[w] = counts[w] + 1
+            else:
+                counts[w] = 1
+        free(parts)
+    return total
+
+func main() !void:
+    args = read_args() iferr e:
+        print("usage: words <file> [how_many]")
+        return e
+    how_many = 10
+    if len(args) == 2:
+        how_many = parse(args[1], i64) iferr e:
+            print("how_many is not a number: ", args[1])
+            return e
+    counts map[str, i64] = {}
+    closure free(counts)
+    total = count_words(args[0], counts) iferr e:
+        print("could not read ", args[0], ": ", e)
+        return e
+    entries list[Entry] = []
+    closure free(entries)
+    for w in keys(counts):
+        append(entries, Entry(w, counts[w]))
+    sort_by(entries, before)
+    print("words: ", total, ", different: ", len(counts))
+    for i in range(0, math.min_int(how_many, len(entries))):
+        entry = entries[i]
+        print(math.format_int(i + 1, 3, false), "  ", math.format_int(entry.times, 8, false), "  ", entry.word)
+
+main() iferr e:
+    os.exit(1)

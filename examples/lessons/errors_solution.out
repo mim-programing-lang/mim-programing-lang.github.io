@@ -1,0 +1,3 @@
+30: age 30
+thirty: not a number (InvalidFormat: «thirty' is not a number)
+200: unreasonable age

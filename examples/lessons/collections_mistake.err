@@ -1,0 +1,5 @@
+
+[semantic error E0521] collections_mistake.me:7:22 - 'Point' does not implement 'Hashable', which 'set_of' requires
+   7 | visits = collections.set_of([Point(1, 2), Point(1, 2)])
+     |                      ^~~~~~
+  hint: declare the implementation in the type's definition:  struct Point impl Hashable:  then define the trait's functions, or leave them to be derived in field order.

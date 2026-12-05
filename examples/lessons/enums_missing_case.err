@@ -1,0 +1,5 @@
+
+[semantic error E0388] line 6:1 - the 'match' on the enum 'Direction' does not name: south
+   6 | match d:
+     | ^~~~~
+  hint: name every member in a 'case', or add  case _:  for the rest.

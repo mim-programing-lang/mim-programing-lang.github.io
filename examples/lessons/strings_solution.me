@@ -1,0 +1,7 @@
+sentence = "  Meem is a small systems language  "
+words = split(trim(sentence), " ")
+print("number of words: ", len(words))
+for w in words:
+    if starts_with(w, "s"):
+        print("starts with s: ", w)
+free(words)

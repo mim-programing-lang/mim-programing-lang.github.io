@@ -1,0 +1,12 @@
+// The total and the average of ages in one call
+func summary(ages list[i64]) (total i64, average f64):
+    t = 0
+    for a in ages:
+        t += a
+    return (t, f64(t) / f64(len(ages)))
+
+ages list[i64] = [12, 15, 9, 20]
+t, avg = summary(ages)
+print("total: ", t)
+print("average: ", avg)
+free(ages)

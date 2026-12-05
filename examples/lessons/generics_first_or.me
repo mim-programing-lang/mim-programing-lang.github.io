@@ -1,0 +1,13 @@
+// One function for every type: T is a type parameter, inferred from the argument
+func first_or[T](items list[T], fallback T) T:
+    if len(items) == 0:
+        return fallback
+    return items[0]
+
+names list[str] = ["Salma", "Khalid"]
+empty list[i64] = []
+print(first_or(names, "nobody"))
+print(first_or(empty, -1))
+print(first_or([2.5, 4.0], 0.0))
+free(names)
+free(empty)

@@ -1,0 +1,5 @@
+
+[semantic error E0490] line 3:1 - the destructuring has 3 names and the tuple '(x i64, y i64)' has 2 fields
+   3 | a, b, c = point()
+     | ^
+  hint: a name for every field in order (x, y), and _ for a field you do not want.

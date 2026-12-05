@@ -1,0 +1,11 @@
+// The queue: the first to arrive is the first served
+import collections
+
+line = new(collections.queue_of(["Layla", "Omar"]))
+closure free(line)
+closure collections.free_queue(deref(line))
+collections.push_back(line, "Hind")
+print("in the queue: ", collections.queue_len(deref(line)))
+while collections.queue_len(deref(line)) > 0:
+    who = collections.pop_front(line) iferr ""
+    print("now serving: ", who)

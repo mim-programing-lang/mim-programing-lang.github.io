@@ -1,0 +1,14 @@
+errors:
+    DivisionByZero
+
+func div(a i64, b i64) !i64:
+    if b == 0:
+        return error.DivisionByZero
+    return a / b
+
+print(div(10, 2) iferr -1)
+print(div(10, 0) iferr -1)
+n = div(7, 0) iferr e:
+    print("failed: ", e)
+    0
+print(n)

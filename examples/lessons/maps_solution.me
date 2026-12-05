@@ -1,0 +1,12 @@
+word = "hello world"
+counts map[char, i64] = {}
+for c in word:
+    if c == ' ':
+        skip
+    if has(counts, c):
+        counts[c] = counts[c] + 1
+    else:
+        counts[c] = 1
+for c in counts:
+    print(c, ": ", counts[c])
+free(counts)

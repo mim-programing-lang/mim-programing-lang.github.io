@@ -1,0 +1,2 @@
+[runtime error E0428] line 3:11 - the container 'q' was used after it was freed (its value is nil)
+  print(len(q))

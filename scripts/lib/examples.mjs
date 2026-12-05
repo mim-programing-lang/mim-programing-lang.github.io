@@ -1,4 +1,4 @@
-// الأمثلة: كل ملف .م تحت examples/ برنامج له مخرج مسجَّل بجواره:
+// الأمثلة: كل ملف .me تحت examples/ برنامج له مخرج مسجَّل بجواره:
 //   اسم.out  المخرج (stdout)        اسم.err  مخرج الخطأ إن وُجد        اسم.exit  رمز الخروج إن لم يكن 0
 //   اسم.noguard  مثال يعرض تحذيراً عن قصد: لا يمر بالحارس (يُعدّ في تقرير البناء)
 //   اسم.build  المثال يُبنى أيضاً بـ«meem build» ويُشغَّل الملف الناتج ويُقارن مخرجه بالمسجَّل نفسه
@@ -64,7 +64,7 @@ function walk(dir) {
     .flatMap((f) => {
       const p = path.join(dir, f);
       // مجلد «اسم.files» بيانات مثال لا أمثلة.
-      return statSync(p).isDirectory() ? (p.endsWith('.files') ? [] : walk(p)) : p.endsWith('.م') ? [p] : [];
+      return statSync(p).isDirectory() ? (p.endsWith('.files') ? [] : walk(p)) : p.endsWith('.me') ? [p] : [];
     });
 }
 
@@ -79,7 +79,7 @@ export function runExamples({ record = false, guard = guardFlags(), language } =
     const id = path.relative(examplesDir, file);
     const cwd = path.dirname(file);
     const name = path.basename(file);
-    const base = file.replace(/\.م$/, '');
+    const base = file.replace(/\.me$/, '');
     const isLibrary = LIB_DIRS.has(path.basename(cwd));
     const problems = [];
     const concat = findConcat(readFileSync(file, 'utf8'), language);

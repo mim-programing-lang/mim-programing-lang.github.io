@@ -1,0 +1,6 @@
+region        lines    quantity       revenue
+Riyadh	       4        21  141.75
+Tunis	       2        21  90.00
+Cairo	       2        12  49.00
+total: 280.75  bad lines: 2 (line 9: MissingFields)
+best month: 3 with revenue 140.00

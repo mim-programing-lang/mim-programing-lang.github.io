@@ -1,0 +1,5 @@
+
+[semantic error E0399] line 4:7 - 'half(...)' is of type '!i64' (it may fail) and is not used as if it were 'i64'
+   4 | print(half("8"))
+     |       ^~~~
+  hint: handle the error where it is: try half(...) (which passes the error to the function's caller), or half(...) iferr fallback, or half(...) iferr e: then a block that handles "e"

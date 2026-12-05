@@ -1,0 +1,40 @@
+you are X and the computer is O
+ 1 | 2 | 3
+---+---+---
+ 4 | 5 | 6
+---+---+---
+ 7 | 8 | 9
+your move (1-9): the computer plays 1
+ O | 2 | 3
+---+---+---
+ 4 | X | 6
+---+---+---
+ 7 | 8 | 9
+your move (1-9): «x» is not a number
+your move (1-9): the square is taken
+your move (1-9): the square is taken
+your move (1-9): the computer plays 7
+ O | 2 | X
+---+---+---
+ 4 | X | 6
+---+---+---
+ O | 8 | 9
+your move (1-9): the computer plays 6
+ O | 2 | X
+---+---+---
+ X | X | O
+---+---+---
+ O | 8 | 9
+your move (1-9): the computer plays 2
+ O | O | X
+---+---+---
+ X | X | O
+---+---+---
+ O | X | 9
+your move (1-9):  O | O | X
+---+---+---
+ X | X | O
+---+---+---
+ O | X | X
+a draw
+nodes checked: 56490

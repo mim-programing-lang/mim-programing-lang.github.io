@@ -1,0 +1,83 @@
+// Processing a CSV file: total sales per region and per month, counting the bad lines
+import os
+import fs
+import math
+
+struct Total:
+    region str
+    quantity i64
+    revenue f64
+    lines i64
+
+struct Record:
+    month i64
+    region str
+    quantity i64
+    price f64
+
+errors:
+    MissingFields
+
+func parse_line(line str) !Record:
+    fields = split(line, ",")
+    closure free(fields)
+    if len(fields) != 5:
+        return error.MissingFields
+    date = split(fields[0], "-")
+    closure free(date)
+    if len(date) != 3:
+        return error.InvalidFormat
+    month = try parse(date[1], i64)
+    quantity = try parse(fields[3], i64)
+    price = try parse(fields[4], f64)
+    return Record(month, fields[1], quantity, price)
+
+func before(a Total, b Total) bool:
+    return a.revenue > b.revenue
+
+func main() !void:
+    args = os.args()
+    if len(args) != 1:
+        print("usage: sales <file.csv>")
+        os.exit(2)
+    lines = try fs.read_lines(args[0])
+    closure free(lines)
+    regions map[str, i64] = {}       // region -> its position in the list
+    closure free(regions)
+    table list[Total] = []
+    closure free(table)
+    months array[f64, 13] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    bad = 0
+    first_bad = ""
+    for i in range(1, len(lines)):
+        if len(lines[i]) == 0:
+            skip
+        r = parse_line(lines[i]) iferr e:
+            bad += 1
+            if bad == 1:
+                first_bad = concat("line ", i + 1, ": ", e)
+            skip
+        if !has(regions, r.region):
+            regions[r.region] = len(table)
+            append(table, Total(r.region, 0, 0.0, 0))
+        at = regions[r.region]
+        t = table[at]
+        t.quantity += r.quantity
+        t.revenue += f64(r.quantity) * r.price
+        t.lines += 1
+        table[at] = t
+        months[r.month] += f64(r.quantity) * r.price
+    sort_by(table, before)
+    print("region        lines    quantity       revenue")
+    all = 0.0
+    for t in table:
+        print(t.region, "\t", math.format_int(t.lines, 8, false), math.format_int(t.quantity, 10, false), "  ", math.format_float(t.revenue, 2))
+        all += t.revenue
+    print("total: ", math.format_float(all, 2), "  bad lines: ", bad, " (", first_bad, ")")
+    best = 1
+    for m in range(2, 13):
+        if months[m] > months[best]:
+            best = m
+    print("best month: ", best, " with revenue ", math.format_float(months[best], 2))
+
+try main()

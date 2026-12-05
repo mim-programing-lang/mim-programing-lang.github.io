@@ -163,7 +163,7 @@ function parseCatalogTop(text) {
   let inside = false;
   for (let i = 0; i < lines.length; i++) {
     const h2 = /^## (.*)$/.exec(lines[i]);
-    if (h2) inside = h2[1].startsWith('أكثر الرسائل ظهوراً');
+    if (h2) inside = h2[1].startsWith('The most frequent messages');
     if (!inside) continue;
     const h3 = /^### (.*)$/.exec(lines[i]);
     if (h3) out.push({ title: h3[1].trim(), example: null });

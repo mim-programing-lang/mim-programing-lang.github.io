@@ -1,9 +1,9 @@
-# خيارات سطر الأوامر
+# Command-line options
 
-**مولَّدة** من `meem --list-options --json` (العقد 2؛ الشرح في
-[../../cli.md](../../cli.md) و[../../tools-contract.md](../../tools-contract.md).
+**Generated** from `meem --list-options --json` (contract 2; explained in
+`cli.md` and `tools-contract.md` in the compiler repository).
 
-| الخيار | القيمة | النطاق | منذ | الوصف |
+| Option | Value | Scope | Since | Description |
 |---|---|---|---|---|
 | `--check` | — | tool | — | check the file without running it |
 | `--fix` | — | tool | — | write a copy in the new forms (file_fixed.me) beside the original |

@@ -1,47 +1,47 @@
-# منهج مقترح للمبتدئ
+# A suggested course for beginners
 
-لكل درس: هدفه، وبرنامج مثال بمخرجه (يُشغَّل في `tests/test_docs.py`)، والأخطاء
-الشائعة فيه (مشروحة مع إصلاحها في [../errors/common.md](../errors/common.md))، والمرجع. الترتيب مقترح: كل درس
-يستعمل ما قبله وحده. الأمثلة تُشغَّل بإدخال فارغ، فـ`read_line` ترجع نصاً فارغاً.
+Each lesson has its goal, an example program with its output (run when the handbook is built), the common
+mistakes in it (explained with their fixes in [../errors/common.md](../errors/common.md)), and a reference. The order is a suggestion: each lesson
+uses only what came before it. The examples run with no input, so `read_line` returns nil.
 
-| الدرس | الهدف |
+| Lesson | Goal |
 |---|---|
-| 1. الطباعة والنصوص | أن تطبع نصاً وأعداداً، وتعرف أن `print` تأخذ قيماً كثيرة |
-| 2. المتغيرات والحساب | أن تحفظ قيمة باسم وتحسب بها، وتفرّق بين القسمة الصحيحة والكسرية |
-| 3. الإدخال | أن تقرأ سطراً من المستخدم وتحوّله عدداً |
-| 4. الشروط | أن تختار بين طريقين بـ`if` و`else` |
-| 5. الحلقات | أن تكرر بـ`for` و`range` و`while`، وتوقف التكرار بـ`stop` |
-| 6. القوائم | أن تضيف إلى قائمة وترتبها وتبحث فيها |
-| 7. القواميس | أن تربط مفتاحاً بقيمة، وتمر على المفاتيح بترتيب إدراجها |
-| 8. الدوال | أن تكتب دالة بمعاملات ونوع إرجاع، وتستدعيها بعد تعريفها |
-| 9. الهياكل | أن تجمع بيانات شيء واحد في هيكل |
-| 10. المزيد عن النصوص | أن تقسم النص وتبحث فيه وتقص فراغاته |
-| 11. الوحدات | أن تستورد وحدة قياسية وتستعمل دوالها |
-| 12. الملفات | أن تكتب ملفاً وتقرأ سطوره |
-| 13. الذاكرة للمبتدئ | أن تعرف أن ما يُحجز يعود عند الخروج، ومتى تكتب `closure free` في الحلقات الطويلة |
+| 1. Printing and strings | To print text and numbers, and to know that `print` takes many values |
+| 2. Variables and arithmetic | To store a value under a name and calculate with it, and to tell integer division from fractional division |
+| 3. Input | To read a line from the user and turn it into a number |
+| 4. Conditions | To choose between two paths with `if` and `else` |
+| 5. Loops | To repeat with `for`, `range` and `while`, and to stop repeating with `stop` |
+| 6. Lists | To add to a list, sort it and search it |
+| 7. Maps | To link a key to a value, and to go over the keys in insertion order |
+| 8. Functions | To write a function with parameters and a return type, and to call it after its definition |
+| 9. Structs | To gather the data of one thing in a struct |
+| 10. More about strings | To split a string, search it and trim its spaces |
+| 11. Modules | To import a standard module and use its functions |
+| 12. Files | To write a file and read its lines |
+| 13. Memory for beginners | To know that what is allocated returns at exit, and when to write `closure free` in long loops |
 
-## 1. الطباعة والنصوص
+## 1. Printing and strings
 
-**الهدف:** أن تطبع نصاً وأعداداً، وتعرف أن `print` تأخذ قيماً كثيرة.
+**Goal:** To print text and numbers, and to know that `print` takes many values.
 
 ```meem
-print("مرحبا بالعالم")
-print("عمري ", 12, " سنة")
+print("hello, world")
+print("I am ", 12, " years old")
 ```
 
 ```output
-مرحبا بالعالم
-عمري 12 سنة
+hello, world
+I am 12 years old
 ```
 
 
-**أخطاء شائعة:** نص بلا علامتي تنصيص؛ `+` بين نص وعدد.
+**Common mistakes:** a string without quotes; `+` between a string and a number.
 
-**المرجع:** [03-expressions.md](../language/03-expressions.md)
+**Reference:** [03-expressions.md](../language/03-expressions.md)
 
-## 2. المتغيرات والحساب
+## 2. Variables and arithmetic
 
-**الهدف:** أن تحفظ قيمة باسم وتحسب بها، وتفرّق بين القسمة الصحيحة والكسرية.
+**Goal:** To store a value under a name and calculate with it, and to tell integer division from fractional division.
 
 ```meem
 length = 7
@@ -53,64 +53,64 @@ print(length * width, " ", length / width, " ", f64(length) / 2)
 14 3 3.5
 ```
 
-**العدد الصحيح والكسر نوعان.** `7` عدد صحيح، واسم نوعه `i64`: الرقم حجمه بالبتات. و`2.5` كسر، ونوعه `f64`. لا تكتب
-الاسمين الآن: ميم تعرفهما من القيمة. **القسمة بين صحيحين صحيحة** (`7 / 2` هو `3`)؛ ولتحصل على `3.5` حوّل أحدهما:
-`f64(length) / 2`. ولا تجمع ميم صحيحاً وكسراً بلا تحويل، فلا تخفي عنك أيهما أردت (منذ 0.12.0).
+**An integer and a float are two types.** `7` is an integer, and its type is named `i64`: the number is its size in bits. `2.5` is a float, of type `f64`. You do not write
+the names yet: Meem knows them from the value. **Division between two integers is integer division** (`7 / 2` is `3`); to get `3.5`, convert one of them:
+`f64(length) / 2`. Meem does not add an integer and a float without a conversion, so it never hides which one you meant (since 0.12.0).
 
-**أخطاء شائعة:** `length / 2.0` (صحيح وكسر بلا تحويل: «لا نوع يسعهما»)؛ وتغيير نوع المتغير بعد أول إسناد؛ وتسمية متغير باسم مدمجة محجوزة (`len = 7` خطأ نحوي: «متوقع '('»).
+**Common mistakes:** `length / 2.0` (an integer and a float with no conversion: «no type holds both», `E0458`); changing a variable's type after its first assignment; and naming a variable after a reserved builtin (`len = 7` is syntax error `E0474`).
 
-**المرجع:** [02-types.md](../language/02-types.md)
+**Reference:** [02-types.md](../language/02-types.md)
 
-## 3. الإدخال
+## 3. Input
 
-**الهدف:** أن تقرأ سطراً من المستخدم وتحوّله عدداً.
+**Goal:** To read a line from the user and turn it into a number.
 
 ```meem
-name = read_line("ما اسمك؟ ") iferr ""
-print("أهلاً ", name)
+name = read_line("What is your name? ") iferr ""
+print("Hello, ", name)
 ```
 
 ```output
-ما اسمك؟ أهلاً 
+What is your name? Hello, 
 ```
 
 
-**أخطاء شائعة:** `read_line()` ناتجها `str?` (لاشيء عند نهاية الإدخال)، فتُكتب `read_line() iferr ""`؛ و`parse(...)` من النوع `!i64`: النص قد لا يكون عدداً، فيُكتب `parse(read_line() iferr "", i64) iferr 0`.
+**Common mistakes:** `read_line()` returns `str?` (nil at the end of input), so write `read_line() iferr ""`; and `parse(...)` has the type `!i64`: the string may not be a number, so write `parse(read_line() iferr "", i64) iferr 0`.
 
-**المرجع:** [builtins.md](../stdlib/builtins.md)
+**Reference:** [builtins.md](../stdlib/builtins.md)
 
-## 4. الشروط
+## 4. Conditions
 
-**الهدف:** أن تختار بين طريقين بـ`if` و`else`.
+**Goal:** To choose between two paths with `if` and `else`.
 
 ```meem
 grade = 75
 if grade >= 90:
-    print("ممتاز")
+    print("excellent")
 elif grade >= 60:
-    print("ناجح")
+    print("pass")
 else:
-    print("راسب")
+    print("fail")
 ```
 
 ```output
-ناجح
+pass
 ```
 
 
-**أخطاء شائعة:** نسيان `:`، أو مسافة بادئة غير متساوية.
+**Common mistakes:** forgetting `:`, or uneven indentation.
 
-**المرجع:** [04-statements.md](../language/04-statements.md)
+**Reference:** [04-statements.md](../language/04-statements.md)
 
-## 5. الحلقات
+## 5. Loops
 
-**الهدف:** أن تكرر بـ`for` و`range` و`while`، وتوقف التكرار بـ`stop`.
+**Goal:** To repeat with `for`, `range` and `while`, and to stop repeating with `stop`.
 
 ```meem
-mj = 0
-for z in range(1, 11):
-    mj += z
-print(mj)
+total = 0
+for i in range(1, 11):
+    total += i
+print(total)
 n = 1
 while n < 100:
     n *= 2
@@ -123,13 +123,13 @@ print(n)
 ```
 
 
-**أخطاء شائعة:** `range(1, 10)` لا تشمل 10.
+**Common mistakes:** `range(1, 10)` does not include 10.
 
-**المرجع:** [04-statements.md](../language/04-statements.md)
+**Reference:** [04-statements.md](../language/04-statements.md)
 
-## 6. القوائم
+## 6. Lists
 
-**الهدف:** أن تضيف إلى قائمة وترتبها وتبحث فيها.
+**Goal:** To add to a list, sort it and search it.
 
 ```meem
 grades = [70, 95, 82]
@@ -143,41 +143,41 @@ print(grades, " ", len(grades), " ", find(grades, 95))
 ```
 
 
-**أخطاء شائعة:** فهرس خارج القائمة؛ والقائمة مرجعية (`b = q` لا تنسخ).
+**Common mistakes:** an index outside the list; and a list is a reference (`b = q` does not copy).
 
-**المرجع:** [builtins.md](../stdlib/builtins.md)
+**Reference:** [builtins.md](../stdlib/builtins.md)
 
-## 7. القواميس
+## 7. Maps
 
-**الهدف:** أن تربط مفتاحاً بقيمة، وتمر على المفاتيح بترتيب إدراجها.
+**Goal:** To link a key to a value, and to go over the keys in insertion order.
 
 ```meem
-ages = {"سارة": 30, "علي": 25}
-ages["منى"] = 28
+ages = {"Sara": 30, "Ali": 25}
+ages["Mona"] = 28
 for name in ages:
     print(name, ": ", ages[name])
 print(keys(ages))
 ```
 
 ```output
-سارة: 30
-علي: 25
-منى: 28
-[سارة, علي, منى]
+Sara: 30
+Ali: 25
+Mona: 28
+[Sara, Ali, Mona]
 ```
 
 
-**أخطاء شائعة:** قراءة مفتاح غائب (افحص بـ`contains`).
+**Common mistakes:** reading a missing key (check with `contains`).
 
-**المرجع:** [builtins.md](../stdlib/builtins.md)
+**Reference:** [builtins.md](../stdlib/builtins.md)
 
-## 8. الدوال
+## 8. Functions
 
-**الهدف:** أن تكتب دالة بمعاملات ونوع إرجاع، وتستدعيها بعد تعريفها.
+**Goal:** To write a function with parameters and a return type, and to call it after its definition.
 
 ```meem
-func area(t f64, z f64) f64:
-    return t * z
+func area(w f64, h f64) f64:
+    return w * h
 print(area(2.5, 4.0))
 ```
 
@@ -186,55 +186,55 @@ print(area(2.5, 4.0))
 ```
 
 
-**أخطاء شائعة:** استدعاء قبل التعريف؛ مسار بلا `return`.
+**Common mistakes:** calling before the definition; a path with no `return`.
 
-**المرجع:** [05-functions.md](../language/05-functions.md)
+**Reference:** [05-functions.md](../language/05-functions.md)
 
-## 9. الهياكل
+## 9. Structs
 
-**الهدف:** أن تجمع بيانات شيء واحد في هيكل.
+**Goal:** To gather the data of one thing in a struct.
 
 ```meem
-struct talb:
+struct Student:
     name str
     grade i64
-t = talb("ليلى", 91)
+t = Student("Layla", 91)
 print(t.name, " ", t.grade)
 print(t)
 ```
 
 ```output
-ليلى 91
-talb { name: ليلى, grade: 91 }
+Layla 91
+Student { name: Layla, grade: 91 }
 ```
 
 
-**أخطاء شائعة:** عدد القيم لا يطابق عدد الحقول.
+**Common mistakes:** the number of values does not match the number of fields.
 
-**المرجع:** [06-structs.md](../language/06-structs.md)
+**Reference:** [06-structs.md](../language/06-structs.md)
 
-## 10. المزيد عن النصوص
+## 10. More about strings
 
-**الهدف:** أن تقسم النص وتبحث فيه وتقص فراغاته.
+**Goal:** To split a string, search it and trim its spaces.
 
 ```meem
-line = "  تفاح، موز، عنب  "
-qta = split(trim(line), "، ")
-print(qta, " ", contains(line, "موز"), " ", starts_with(qta[0], "تف"))
+line = "  apple, banana, grape  "
+parts = split(trim(line), ", ")
+print(parts, " ", contains(line, "banana"), " ", starts_with(parts[0], "ap"))
 ```
 
 ```output
-[تفاح, موز, عنب] true true
+[apple, banana, grape] true true
 ```
 
 
-**أخطاء شائعة:** الطول بنقاط الترميز لا بالبايتات، والتشكيل يُعدّ.
+**Common mistakes:** the length counts code points, not bytes, and combining marks count too.
 
-**المرجع:** [builtins.md](../stdlib/builtins.md)
+**Reference:** [builtins.md](../stdlib/builtins.md)
 
-## 11. الوحدات
+## 11. Modules
 
-**الهدف:** أن تستورد وحدة قياسية وتستعمل دوالها.
+**Goal:** To import a standard module and use its functions.
 
 ```meem
 import math
@@ -246,68 +246,68 @@ print(math.sqrt(81.0), " ", math.format_float(math.pi, 2))
 ```
 
 
-**أخطاء شائعة:** اسم وحدة غير موجود.
+**Common mistakes:** the name of a module that does not exist.
 
-**المرجع:** [07-modules.md](../language/07-modules.md)
+**Reference:** [07-modules.md](../language/07-modules.md)
 
-## 12. الملفات
+## 12. Files
 
-**الهدف:** أن تكتب ملفاً وتقرأ سطوره.
+**Goal:** To write a file and read its lines.
 
 ```meem
 import fs
-try fs.write_file("قائمة.txt", "خبز\nحليب\n")
-for ghrd in try fs.read_lines("قائمة.txt"):
-    print("- ", ghrd)
+try fs.write_file("list.txt", "bread\nmilk\n")
+for item in try fs.read_lines("list.txt"):
+    print("- ", item)
 ```
 
 ```output
-- خبز
-- حليب
+- bread
+- milk
 ```
 
 
 
-**أخطاء شائعة:** نسيان `try` أو `iferr` مع دالة قد تفشل (خطأ ترجمة يقول ما يُكتب)؛ و`try` في المستوى الأعلى تنهي البرنامج برمز 3 إن فشلت.
+**Common mistakes:** forgetting `try` or `iferr` with a function that can fail (a compile error that says what to write); and `try` at the top level ends the program with code 3 if it fails.
 
-**المرجع:** [fs.md](../stdlib/fs.md)
+**Reference:** [fs.md](../stdlib/fs.md)
 
-## 13. الذاكرة للمبتدئ
+## 13. Memory for beginners
 
-**الهدف:** أن تعرف أن ما يُحجز يعود عند الخروج، ومتى تكتب `closure free` في الحلقات الطويلة.
+**Goal:** To know that what is allocated returns at exit, and when to write `closure free` in long loops.
 
 ```meem
-for z in range(0, 3):
-    n = "سطر " + str(z)
+for i in range(0, 3):
+    n = "line " + str(i)
     closure free(n)
     print(n)
 ```
 
 ```output
-سطر 0
-سطر 1
-سطر 2
+line 0
+line 1
+line 2
 ```
 
 
-ثلاث قواعد تكفي المبتدئ:
+Three rules are enough for a beginner:
 
-1. ما تبنيه (نص بـ`+` أو `str(...)`، قائمة، قاموس) يبقى حتى نهاية البرنامج إن لم تحرره، ثم يعود كله عند الخروج. في
-   برنامج قصير لا ضرر في ذلك.
-2. نص تبنيه **وتسنده إلى متغير داخل حلقة طويلة** حرّره بـ`closure free(name)` بعد إنشائه: يعود في آخر كل دورة.
-3. نص تبنيه **ولا تسنده** إلى متغير، بل تمرره مباشرة إلى `print` أو `len` أو مقارنة، يعود وحده بعد استعماله (منذ 0.8.0):
-   `print("سطر " + str(z))` لا يحتاج `free`.
+1. What you build (a string with `+` or `str(...)`, a list, a map) stays until the end of the program if you do not free it, then all of it returns at exit. In
+   a short program that does no harm.
+2. A string you build **and assign to a variable inside a long loop**: free it with `closure free(name)` right after you make it, so it returns at the end of every turn.
+3. A string you build **and do not assign** to a variable, but pass straight to `print`, `len` or a comparison, returns by itself after it is used (since 0.8.0):
+   `print("line " + str(i))` needs no `free`.
 
-لترى ما بقي، شغّل البرنامج بـ`--debug-mem`: يطبع في آخره كل سطر حجز ولم يحرَّر، بعدد كتله وحجمها، الأكبر أولاً. هذا
-البرنامج يبني ألف نص في حلقة بلا `free`:
+To see what is left, run the program with `--debug-mem`: at its end it prints every line that allocated and did not free, with its blocks and size, the largest first. This
+program builds a thousand strings in a loop with no `free`:
 
 ```
 a = "x"
-for z in range(0, 1000):
+for i in range(0, 1000):
     n = "line " + str(z)
 ```
 
-وما يطبعه `meem program.me --debug-mem` في آخره:
+And what `meem program.me --debug-mem` prints at its end:
 
 ```
 [memory] note: blocks not freed from default: 1000 (26890 bytes), returned to the system at exit
@@ -315,12 +315,12 @@ for z in range(0, 1000):
   hint: a repeated allocation on one line (a loop, most likely) is returned with  closure free(...)  right after it is made, or with an arena for the stage
 ```
 
-**أخطاء شائعة:** نسيان التحرير في حلقة طويلة يرفع ذروة الذاكرة (يكشفها `--debug-mem` بالسطر). وتحرير نص ثم استعماله
-بعد ذلك: `--debug-mem` يكشفه خطأ تشغيل.
+**Common mistakes:** forgetting to free in a long loop raises the peak memory (`--debug-mem` reveals it by line). And freeing a string and then using it
+afterwards: `--debug-mem` catches it as a runtime error.
 
-**المرجع:** [08-memory.md](../language/08-memory.md)
+**Reference:** [08-memory.md](../language/08-memory.md)
 
-## ما بعد المنهج
+## After the course
 
-الطبقة المنخفضة (`danger`، الشرائح، `extern`) ليست للمبتدئ: [../language/09-low-level.md](../language/09-low-level.md)
-و[../language/10-ffi.md](../language/10-ffi.md).
+The low-level layer (`danger`, slices, `extern`) is not for beginners: [../language/09-low-level.md](../language/09-low-level.md)
+and [../language/10-ffi.md](../language/10-ffi.md).

@@ -1,15 +1,15 @@
-# الأخطاء الشائعة: السبب والإصلاح
+# Common errors: the cause and the fix
 
-لكل خطأ مثال يسببه (الناتج كما يطبعه المجمّع، برمز خروجه) ومثال يصلحه؛ كلاهما يُشغَّل في `tests/test_docs.py`.
-الفهرس الكامل لكل رسالة في [catalog.md](catalog.md). رمز 2: خطأ ترجمة لم يُنفَّذ معه شيء؛ رمز 3: خطأ تشغيل،
-ويبقى ما طُبع قبله.
+Each error has an example that causes it (the output as the compiler prints it, with its exit code) and an example that fixes it; both are run.
+The full catalog of every message is in [catalog.md](catalog.md). Code 2: a compile error, nothing was run; code 3: a runtime error,
+and what was printed before it stays.
 
-## نص مع عدد بـ`+`
+## A string with a number in `+`
 
-**يسببه:**
+**Causes it:**
 
 ```meem
-print("العمر " + 30)
+print("age " + 30)
 ```
 
 ```error
@@ -17,29 +17,29 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0226] line 1:16 - cannot add 'str' and 'i64' with '+': the two types differ and there is no automatic conversion
-   1 | print("العمر " + 30)
-     |                ^
+[semantic error E0226] line 1:14 - cannot add 'str' and 'i64' with '+': the two types differ and there is no automatic conversion
+   1 | print("age " + 30)
+     |              ^
   hint: convert the value explicitly so both sides are strings: "the number " + str(5)   or separate the values with a comma inside print: print("the number ", 5)
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
-print("العمر " + str(30))
-print("العمر ", 30)
+print("age " + str(30))
+print("age ", 30)
 ```
 
 ```output
-العمر 30
-العمر 30
+age 30
+age 30
 ```
 
 
-## نسيان `:` بعد الشرط
+## Forgetting `:` after the condition
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 x = 3
@@ -59,7 +59,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 x = 3
@@ -72,9 +72,9 @@ if x > 2:
 ```
 
 
-## مسافة بادئة لا تطابق
+## Indentation that does not match
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 if true:
@@ -94,7 +94,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 if true:
@@ -108,9 +108,9 @@ if true:
 ```
 
 
-## متغير غير معرَّف (أو خطأ إملائي)
+## An undefined variable (or a misspelling)
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 counter = 1
@@ -129,7 +129,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 counter = 1
@@ -141,13 +141,13 @@ print(counter)
 ```
 
 
-## تغيير نوع المتغير
+## Changing a variable's type
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 x = 1
-x = "واحد"
+x = "one"
 ```
 
 ```error
@@ -156,28 +156,28 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0408] line 2:1 - cannot assign a value of type 'str' to the variable 'x' of type 'i64'
-   2 | x = "واحد"
+   2 | x = "one"
      | ^
   hint: strings are not turned into numbers on their own.
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 x = 1
-describe = "واحد"
+describe = "one"
 print(x, " ", describe)
 ```
 
 ```output
-1 واحد
+1 one
 ```
 
 
-## استدعاء دالة قبل تعريفها
+## Calling a function before its definition
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 print(twice(2))
@@ -197,7 +197,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 func twice(x i64) i64:
@@ -210,9 +210,9 @@ print(twice(2))
 ```
 
 
-## فهرس خارج القائمة
+## An index outside the list
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 q = [1, 2, 3]
@@ -228,7 +228,7 @@ exit code: 3
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 q = [1, 2, 3]
@@ -240,42 +240,42 @@ print(q[len(q) - 1])
 ```
 
 
-## مفتاح غائب من القاموس
+## A key missing from the map
 
-**يسببه:**
+**Causes it:**
 
 ```meem
-z = {"سارة": 30}
-print(z["علي"])
+z = {"Sara": 30}
+print(z["Ali"])
 ```
 
 ```error
 exit code: 3
 --- stdout ---
 --- stderr ---
-[runtime error E0337] line 2:8 - the key 'علي' is not in the map
-  print(z["علي"])
+[runtime error E0337] line 2:8 - the key 'Ali' is not in the map
+  print(z["Ali"])
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
-z = {"سارة": 30}
-if contains(z, "علي"):
-    print(z["علي"])
+z = {"Sara": 30}
+if contains(z, "Ali"):
+    print(z["Ali"])
 else:
-    print("لا عمر لعلي")
+    print("no age for Ali")
 ```
 
 ```output
-لا عمر لعلي
+no age for Ali
 ```
 
 
-## القسمة على صفر
+## Division by zero
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 b = 0
@@ -291,24 +291,24 @@ exit code: 3
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 b = 0
 if b != 0:
     print(10 / b)
 else:
-    print("لا قسمة على صفر")
+    print("no division by zero")
 ```
 
 ```output
-لا قسمة على صفر
+no division by zero
 ```
 
 
-## كسر في متغير عدد صحيح
+## A float in an integer variable
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 x i64 = 2.5
@@ -326,7 +326,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 import math
@@ -340,14 +340,14 @@ print(x, " ", k)
 ```
 
 
-## تحويل نص إلى عدد بلا معالجة الفشل
+## Converting a string to a number without handling the failure
 
-`parse(str, i64)` من النوع `!i64`: النص قد لا يكون عدداً، فيُعالَج في موضعه.
+`parse(str, i64)` has the type `!i64`: the string may not be a number, so it is handled where it is.
 
-**يسببه:**
+**Causes it:**
 
 ```meem
-print(parse("ثلاثة", i64) + 1)
+print(parse("three", i64) + 1)
 ```
 
 ```error
@@ -356,18 +356,18 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0399] line 1:7 - 'parse(...)' is of type '!i64' (it may fail) and is not used as if it were 'i64'
-   1 | print(parse("ثلاثة", i64) + 1)
+   1 | print(parse("three", i64) + 1)
      |       ^~~~~
   hint: handle the error where it is: try parse(...) (which passes the error to the function's caller), or parse(...) iferr fallback, or parse(...) iferr e: then a block that handles "e"
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
-print((parse("ثلاثة", i64) iferr 0) + 1)
-n = parse("٣", i64) iferr e:
-    print("ليس عدداً: ", e)
+print((parse("three", i64) iferr 0) + 1)
+n = parse("3", i64) iferr e:
+    print("not a number: ", e)
     0
 print(n)
 ```
@@ -378,13 +378,13 @@ print(n)
 ```
 
 
-## نتيجة دالة قد تفشل مهملة
+## Ignoring the result of a function that can fail
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 import fs
-fs.write_file("ناتج.txt", "سطر\n")
+fs.write_file("out.txt", "line\n")
 ```
 
 ```error
@@ -393,37 +393,37 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0397] example.me:2:4 - the result of 'fs.write_file(...)' of type '!void' is dropped: it may be an unhandled error
-   2 | fs.write_file("ناتج.txt", "سطر\n")
+   2 | fs.write_file("out.txt", "line\n")
      |    ^~~~~~~~~~~~~
   hint: handle the error where it is: try fs.write_file(...) (which passes the error to the function's caller), or fs.write_file(...) iferr e: then a block, or fs.write_file(...) iferr e: then a block that handles "e"
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 import fs
-fs.write_file("ناتج.txt", "سطر\n") iferr e:
-    print("تعذّرت الكتابة: ", e)
-try fs.append_file("ناتج.txt", "سطر ثانٍ\n")
-print(try fs.read_file("ناتج.txt"))
+fs.write_file("out.txt", "line\n") iferr e:
+    print("could not write: ", e)
+try fs.append_file("out.txt", "second line\n")
+print(try fs.read_file("out.txt"))
 ```
 
 ```output
-سطر
-سطر ثانٍ
+line
+second line
 
 ```
 
 
-## `try` في دالة لا ترجع خطأ
+## `try` in a function that returns no error
 
-**يسببه:**
+**Causes it:**
 
 ```meem
-func aqra_count(n str) i64:
+func read_count(n str) i64:
     return try parse(n, i64)
-print(aqra_count("5"))
+print(read_count("5"))
 ```
 
 ```error
@@ -431,19 +431,19 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0052] line 2:12 - 'try' in the function 'aqra_count', which does not return an error (its type is 'i64')
+[semantic error E0052] line 2:12 - 'try' in the function 'read_count', which does not return an error (its type is 'i64')
    2 |     return try parse(n, i64)
      |            ^~~
   hint: make its return type '!i64' so the error passes to its caller, or handle it here with iferr: expression iferr fallback
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
-func aqra_count(n str) !i64:
+func read_count(n str) !i64:
     return try parse(n, i64)
-print(aqra_count("5") iferr -1, " ", aqra_count("س") iferr -1)
+print(read_count("5") iferr -1, " ", read_count("x") iferr -1)
 ```
 
 ```output
@@ -451,14 +451,14 @@ print(aqra_count("5") iferr -1, " ", aqra_count("س") iferr -1)
 ```
 
 
-## دالة لا ترجع في كل مسار
+## A function that does not return on every path
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 func sign_text(x i64) str:
     if x > 0:
-        return "موجب"
+        return "positive"
 print(sign_text(-1))
 ```
 
@@ -474,24 +474,24 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 func sign_text(x i64) str:
     if x > 0:
-        return "موجب"
-    return "غير موجب"
+        return "positive"
+    return "not positive"
 print(sign_text(-1))
 ```
 
 ```output
-غير موجب
+not positive
 ```
 
 
-## مقارنة القوائم مباشرة
+## Comparing lists directly
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 print([1, 2] == [1, 2])
@@ -509,7 +509,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 a = [1, 2]
@@ -526,9 +526,9 @@ true
 ```
 
 
-## تحرير مرتين
+## Freeing twice
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 m = new(1)
@@ -545,7 +545,7 @@ exit code: 3
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 m = new(1)
@@ -558,9 +558,9 @@ true
 ```
 
 
-## عملية خطرة خارج `danger`
+## An unsafe operation outside `danger`
 
-**يسببه:**
+**Causes it:**
 
 ```meem
 m = alloc_raw(i64, 2)
@@ -578,7 +578,7 @@ exit code: 2
 ```
 
 
-**يصلحه:**
+**Fixes it:**
 
 ```meem
 sh = alloc(i64, 2)

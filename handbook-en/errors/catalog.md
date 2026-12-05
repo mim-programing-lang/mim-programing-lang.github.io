@@ -1,25 +1,25 @@
-# فهرس رسائل الأخطاء والتحذيرات
+# The catalog of error and warning messages
 
-**مولَّد** من مصادر المجمّع والمكتبة القياسية بـ`scripts/gen_handbook.py` (كل نداء يبلّغ رسالة ثابتة النص؛ `…`
-موضع جزء متغير). لا يُحرَّر باليد.
+**Generated** from the sources of the compiler and the standard library by `scripts/gen_handbook.py` (each call reports a message with fixed text; `…`
+marks a variable part). Never edited by hand.
 
-- **defined** const (mndh 0.8.0): ytbah almjma in tag alrsala (`[error semantic E0123]`) wfy `--check --json`
-  (الحقل `id`)، وسجلّه الواحد `message_ids.py`. لا يتغير بتحسين نص الرسالة، ولا يُعاد استعمال معرّف رسالة حُذفت.
-  رسالة يكتبها البرنامج نفسه (`panic` في شيفرتك) بلا معرّف.
-- **رمز الخروج:** 2 لأخطاء الترجمة (لا يُنفَّذ شيء)، 3 لأخطاء التشغيل، 1 لسطر الأوامر، 0 للتحذير (يصير 2 مع
-  `--strict` إلا الاستشاري). ([cli.md](../../cli.md))
-- **ما في قسم «تحذير» ورمز خروجه 2** تحذير صار **خطأ ترجمة** بسياسة التحذيرات (منذ 0.17.0،
-  `my_compiler/warning_policy.py`): مرحلته في السجلّ تبقى «تحذير» لأن معرّفه لا يتغير. وما بقي منها برمز 0
-  إمّا خلف `--warn-unproven` فلا يُعرض افتراضياً، وإمّا تحذير افتراضي.
-- **مثال يسببها:** أول برنامج مرجعي في `tests/programs/` يطبع معرّفها؛ «—» حين لا برنامج يطبعها بعد. الأخطاء الشائعة
-  بسببها وإصلاحها مشغَّلين في [common.md](common.md).
-- رسائل `توليد الكود` غير رمز خارجي مفقود شبكة أمان: لا يبلغها برنامج يمرّ من الفحص الدلالي.
+- **The ID** is stable (since 0.8.0): the compiler prints it in the message's tag (`[semantic error E0123]`) and in `--check --json`
+  (the `id` field), and its one register is `message_ids.py`. It does not change when a message's wording is improved, and the ID of a removed message is never reused.
+  A message the program writes itself (`panic` in your code) has no ID.
+- **The exit code:** 2 for compile errors (nothing runs), 3 for runtime errors, 1 for the command line, 0 for a warning (it becomes 2 with
+  `--strict`, except an advisory one). (`cli.md` in the compiler repository)
+- **A message in the «warning» section with exit code 2** is a warning that became a **compile error** under the warning policy (since 0.17.0,
+  `my_compiler/warning_policy.py`): its phase in the register stays «warning» because its ID does not change. Those that stay at code 0
+  are either behind `--warn-unproven`, so not shown by default, or a default warning.
+- **An example that causes it:** the first reference program in `tests/programs/` that prints its ID; «—» when no program prints it yet. The common errors,
+  with their causes and fixes, run in [common.md](common.md).
+- `codegen` messages other than a missing external symbol are a safety net: a program that passes the semantic checks never reaches them.
 
-## أكثر الرسائل ظهوراً، بمثال
+## The most frequent messages, with an example
 
-عُدّت في مخرجات البرامج المرجعية. ما ليس منها في [common.md](common.md) (هناك بسببه وإصلاحه):
+Counted in the output of the reference programs. Those not in [common.md](common.md) (where each has its cause and fix):
 
-### وسيط مدمجة من نوع آخر
+### A builtin's argument of another type
 
 ```meem
 print(len(5))
@@ -35,12 +35,12 @@ exit code: 2
      |       ^
 ```
 
-### وسيط دالة من نوع آخر
+### A function's argument of another type
 
 ```meem
 func twice(x i64) i64:
     return x * 2
-print(twice("اثنان"))
+print(twice("two"))
 ```
 
 ```error
@@ -49,11 +49,11 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0179] line 3:13 - the argument for the parameter 'x' in the function 'twice' must be of type 'i64' but 'str' was passed
-   3 | print(twice("اثنان"))
+   3 | print(twice("two"))
      |             ^
 ```
 
-### هيكل غير معرَّف
+### An undefined struct
 
 ```meem
 n = point(1, 2)
@@ -70,7 +70,7 @@ exit code: 2
   hint: did you mean 'print'?
 ```
 
-### متوقع شيء ووُجد غيره (نحوي)
+### Expected one thing, found another (syntax)
 
 ```meem
 print(1 2)
@@ -87,7 +87,7 @@ exit code: 2
   hint: did you forget to close the call bracket of 'print', or a comma ',' between the arguments?
 ```
 
-### عملية لا تدعمها الأنواع
+### An operation the types do not support
 
 ```meem
 print(true * 2)
@@ -104,22 +104,22 @@ exit code: 2
   hint: boolean values do not take part in arithmetic.
 ```
 
-### خطأ لم يُعالَج في المستوى الأعلى
+### An unhandled error at the top level
 
 ```meem
-n = try parse("ليس عدداً", i64)
+n = try parse("not a number", i64)
 ```
 
 ```error
 exit code: 3
 --- stdout ---
 --- stderr ---
-[runtime error E0353] line 1:5 - unhandled error: InvalidFormat: «ليس عدداً' is not a number
+[runtime error E0353] line 1:5 - unhandled error: InvalidFormat: «not a number' is not a number
   raised in: line 1
-  n = try parse("ليس عدداً", i64)
+  n = try parse("not a number", i64)
 ```
 
-### وضع بلا_افتراضي
+### no_default mode
 
 ```meem
 no_default
@@ -137,22 +137,22 @@ exit code: 2
   hint: write it as list_of([...], a) with an explicit allocator, so it is built there directly.
 ```
 
-### مفتاح غائب (تشغيل)
+### A missing key (runtime)
 
 ```meem
-q = {"ا": 1}
-print(q["ب"])
+q = {"a": 1}
+print(q["b"])
 ```
 
 ```error
 exit code: 3
 --- stdout ---
 --- stderr ---
-[runtime error E0337] line 2:8 - the key 'ب' is not in the map
-  print(q["ب"])
+[runtime error E0337] line 2:8 - the key 'b' is not in the map
+  print(q["b"])
 ```
 
-### وسيط مدمجة يجب أن يكون نصاً
+### A builtin's argument that must be a string
 
 ```meem
 print(upper(5))
@@ -168,7 +168,7 @@ exit code: 2
      |             ^
 ```
 
-### اسم خاص بوحدة
+### A name private to a module
 
 ```meem
 import math
@@ -186,7 +186,7 @@ exit code: 2
   hint: what it holds: sqrt, pow, abs, abs_int, floor, ceil, round, trunc, round_to, min, max, min_int, max_int, sin, cos, tan, asin, acos, atan, atan2, to_radians, to_degrees, log, log10, log2, exp, gcd, lcm, is_nan, is_inf, format_float, format_int, pi, e
 ```
 
-### حقل بلا نوع (صيغة مُزالة)
+### A field with no type (a removed form)
 
 ```meem
 struct point:
@@ -207,7 +207,7 @@ exit code: 2
   hint: write the field's type, like: x i64 (or run --fix and it writes them for you)
 ```
 
-### تعبير بلا عمل (خطأ)
+### An expression that does nothing (error)
 
 ```meem
 x = 1
@@ -226,7 +226,7 @@ exit code: 2
   hint: use print(...) to show the value, or assign it to a variable.
 ```
 
-### نوع غير مسموح في توقيع خارجي
+### A type not allowed in an extern signature
 
 ```meem
 extern "c" func length_c(n list[i64]) i64 as "strlen"
@@ -243,7 +243,7 @@ exit code: 2
   hint: the types of an extern function's signature: bool, char, str, str?, owned_str, raw_pointer, c_str, void, i8, i16, i32, i64, u8, u16, u32, u64, f32, f64, byte, and pointer[a C type] (cstruct, i32...)
 ```
 
-### تعريف يحجب اسماً مستورداً (خطأ)
+### A definition that shadows an imported name (error)
 
 ```meem
 import math
@@ -264,7 +264,7 @@ exit code: 0
   hint: inside this file 'sqrt' is your definition; the imported one stays available under the qualified name math.sqrt
 ```
 
-### حقل هيكل_سي بلا تخطيط C
+### A cstruct field with no C layout
 
 ```meem
 cstruct window:
@@ -282,7 +282,7 @@ exit code: 2
   hint: a cstruct's fields are C types: i8..i32, u8..u64, i64 (int64_t), f64 and f32, pointer[...], raw_pointer and c_str, an array of those, and another cstruct. A str, a list, a map and a bool are not put in one.
 ```
 
-### كسر خارج مدى العدد (تشغيل)
+### A float outside the integer's range (runtime)
 
 ```meem
 import math
@@ -302,10 +302,10 @@ exit code: 3
   print(math.trunc(x))
 ```
 
-### نص قيمته لاشيء (تشغيل)
+### A string whose value is nil (runtime)
 
 ```meem
-n = "ا" + str(1)
+n = "a" + str(1)
 free(n)
 print(len(n))
 ```
@@ -318,7 +318,7 @@ exit code: 3
   print(len(n))
 ```
 
-### تجاوز حدود 64 بت (تشغيل)
+### Overflowing 64 bits (runtime)
 
 ```meem
 x = 9223372036854775807
@@ -333,13 +333,13 @@ exit code: 3
   print(x + 1)
 ```
 
-### قيمة حقل من نوع آخر
+### A field value of another type
 
 ```meem
 struct person:
     name str
     age i64
-sh = person("سارة", "ثلاثون")
+sh = person("Sara", "thirty")
 ```
 
 ```error
@@ -348,11 +348,11 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0202] line 4:21 - the value of the field 'age' is of type 'str' but the field in the struct 'person' is of type 'i64'
-   4 | sh = person("سارة", "ثلاثون")
+   4 | sh = person("Sara", "thirty")
      |                     ^
 ```
 
-### حقل غير موجود
+### A field that does not exist
 
 ```meem
 struct point:
@@ -372,11 +372,11 @@ exit code: 2
   hint: the available fields: x
 ```
 
-### نوع القيمة المرجعة
+### The type of the returned value
 
 ```meem
 func half(x i64) i64:
-    return "نصف"
+    return "half"
 print(half(4))
 ```
 
@@ -386,17 +386,17 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0246] line 2:12 - the returned value's type 'str' does not match the declared return type 'i64' of the function 'half'
-   2 |     return "نصف"
+   2 |     return "half"
      |            ^
   hint: strings are not turned into numbers on their own.
 ```
 
-### قيمة لا تُطبع
+### A value that cannot be printed
 
 ```meem
 func sjl() void:
     x = 1
-print("الناتج: ", sjl())
+print("the result: ", sjl())
 ```
 
 ```error
@@ -404,13 +404,13 @@ exit code: 2
 --- stdout ---
 --- stderr ---
 
-[semantic error E0173] line 3:19 - argument number 2 to 'print' cannot be printed: the function 'sjl' is of type 'void' and returns no value
-   3 | print("الناتج: ", sjl())
-     |                   ^~~
+[semantic error E0173] line 3:23 - argument number 2 to 'print' cannot be printed: the function 'sjl' is of type 'void' and returns no value
+   3 | print("the result: ", sjl())
+     |                       ^~~
   hint: call it on a line of its own before this line, or change its return type if you want to print its result.
 ```
 
-### تعديل ثابت
+### Changing a constant
 
 ```meem
 const limit = 10
@@ -428,7 +428,7 @@ exit code: 2
   hint: constants do not change after they are defined; use an ordinary variable if you want to change the value.
 ```
 
-### مخصص من نوع آخر
+### An allocator of another type
 
 ```meem
 m = new(1, 5)
@@ -445,7 +445,7 @@ exit code: 2
   hint: the allocators: system, default, arena(parent), tracker(parent), fixed_buffer(slice).
 ```
 
-### فك مؤشر قيمته لاشيء (تشغيل)
+### Dereferencing a pointer whose value is nil (runtime)
 
 ```meem
 m pointer[i64] = nil
@@ -460,7 +460,7 @@ exit code: 3
   print(deref(m))
 ```
 
-### جملة غير بسيطة بعد خاتمه
+### A non-simple statement after closure
 
 ```meem
 closure if true:
@@ -478,7 +478,7 @@ exit code: 2
   hint: the form is:  closure free(p)   or   closure x = 0   or   closure f() iferr e:   or   closure f() iferr _   or   closure try f()
 ```
 
-### تعديل متغير عام في دالة
+### Changing a global variable inside a function
 
 ```meem
 counter list[i64] = [0]
@@ -499,7 +499,7 @@ exit code: 2
   hint: add the line "global x" at the start of the function to change the global variable, or pick another name if you want a local one.
 ```
 
-### نوع غير معروف
+### An unknown type
 
 ```meem
 x Numeric = 1
@@ -516,7 +516,7 @@ exit code: 2
   hint: the available types: i64, f64 (and the other widths), str, char, bool, map, list, array, or the name of a defined struct.
 ```
 
-### صيغة نوع غير صحيحة
+### An invalid type form
 
 ```meem
 q list[i64, str] = []
@@ -533,7 +533,7 @@ exit code: 2
   hint: the form is: list[item_type]
 ```
 
-### حقل إلزامي متروك
+### A required field left out
 
 ```meem
 struct point:
@@ -553,7 +553,7 @@ exit code: 2
   hint: pass its value in order or by name (point(y = ...)), or give it a default value in the definition: y i64 = ...
 ```
 
-### قيم مسمّاة لغير هيكل
+### Named values for something that is not a struct
 
 ```meem
 func add(a i64, b i64) i64:
@@ -572,11 +572,11 @@ exit code: 2
   hint: pass the arguments in order, or use '==' if you meant a comparison.
 ```
 
-### نتيجة جديد مهملة (خطأ)
+### An ignored result of new (error)
 
 ```meem
 new(5)
-print("تم")
+print("done")
 ```
 
 ```error
@@ -590,7 +590,7 @@ exit code: 2
   hint: assign the pointer to a variable: p = new(...)
 ```
 
-### عملية بتات على غير عدد64
+### A bit operation on something that is not an integer
 
 ```meem
 print(1.5 & 1)
@@ -607,7 +607,7 @@ exit code: 2
   hint: the bitwise operations are on integers (in two's complement).
 ```
 
-### مدمجة تحجز بلا مخصص في بلا_افتراضي
+### A builtin that allocates with no allocator in no_default
 
 ```meem
 no_default
@@ -625,7 +625,7 @@ exit code: 2
   hint: pass the allocator last: str(..., a).
 ```
 
-### نسخ على غير حاوية
+### copy on something that is not a container
 
 ```meem
 print(copy(5))
@@ -642,7 +642,7 @@ exit code: 2
   hint: single values are copied on assignment on their own.
 ```
 
-### الوحدة لا تحوي الاسم
+### The module does not contain the name
 
 ```meem
 import math
@@ -660,10 +660,10 @@ exit code: 2
   hint: what it holds: sqrt, pow, abs, abs_int, floor, ceil, round, trunc, round_to, min, max, min_int, max_int, sin, cos, tan, asin, acos, atan, atan2, to_radians, to_degrees, log, log10, log2, exp, gcd, lcm, is_nan, is_inf, format_float, format_int, pi, e
 ```
 
-### العامل .. ملغى
+### The operator .. is removed
 
 ```meem
-print("ا" .. "ب")
+print("a" .. "b")
 ```
 
 ```error
@@ -672,12 +672,12 @@ exit code: 2
 --- stderr ---
 
 [lexical error E0005] line 1:11 - the '..' operator was removed from the language: use "+" between two strings, or a comma inside print
-   1 | print("ا" .. "ب")
+   1 | print("a" .. "b")
      |           ^~
   hint: "the number " + str(5) or print("the number ", 5)
 ```
 
-### نص غير مغلق
+### An unclosed string
 
 ```meem
 print("mrhba)
@@ -694,7 +694,7 @@ exit code: 2
   hint: add a " at the end of the text.
 ```
 
-### تعبير غير مكتمل
+### An incomplete expression
 
 ```meem
 x = 1 +
@@ -712,7 +712,7 @@ exit code: 2
   hint: complete the expression with a value or a variable (after '=' or '+', say).
 ```
 
-### وحدة في موضع قيمة
+### A module in the place of a value
 
 ```meem
 import math
@@ -731,7 +731,7 @@ exit code: 2
   hint: write what you want from it after the dot: math.name or math.function(...)
 ```
 
-### نوع بلا أنواع عناصر يأخذها
+### A type with no element types to take
 
 ```meem
 x i64[str] = 1
@@ -748,7 +748,7 @@ exit code: 2
   hint: the brackets are for containers and pointers only: list[i64] map[str, i64] array[i64, 3] pointer[i64]
 ```
 
-### مقارنة غير مدعومة
+### An unsupported comparison
 
 ```meem
 enum color:
@@ -768,7 +768,7 @@ exit code: 2
   hint: declare 'impl Comparable' in the type's definition and define  func <(a color, b color) bool
 ```
 
-### هيكل معرّف مرتين
+### A struct defined twice
 
 ```meem
 struct point:
@@ -788,7 +788,7 @@ exit code: 2
   hint: struct names are unique in the whole program even when they are defined inside different functions; pick another name.
 ```
 
-### مقارنة نوعين مختلفين
+### Comparing two different types
 
 ```meem
 print(1 == "1")
@@ -804,10 +804,10 @@ exit code: 2
      |         ^~
 ```
 
-### عناصر من أنواع مختلفة
+### Elements of different types
 
 ```meem
-q = [1, "اثنان", 3]
+q = [1, "two", 3]
 ```
 
 ```error
@@ -816,11 +816,11 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0187] line 1:5 - every item of the list must be of the same type (expected 'i64' and found 'str')
-   1 | q = [1, "اثنان", 3]
+   1 | q = [1, "two", 3]
      |     ^
 ```
 
-### مصفوفة بحجم مخالف
+### An array of the wrong size
 
 ```meem
 m array[i64, 3] = [1, 2]
@@ -837,10 +837,10 @@ exit code: 2
   hint: how many items are in the brackets must equal the size written in the type.
 ```
 
-### متغير الحلقة بنوع آخر
+### The loop variable of another type
 
 ```meem
-z = "نص"
+z = "text"
 for z in range(0, 3):
     print(z)
 ```
@@ -856,7 +856,7 @@ exit code: 2
   hint: pick another name for the loop variable.
 ```
 
-### هيكل يحوي نفسه
+### A struct that contains itself
 
 ```meem
 struct node:
@@ -875,7 +875,7 @@ exit code: 2
   hint: to refer to a struct of the same type use pointer[node], and for several of them list[node].
 ```
 
-### دمج على غير قائمة نصوص
+### join on something that is not a list of strings
 
 ```meem
 print(join([1, 2], ","))
@@ -892,11 +892,11 @@ exit code: 2
   hint: convert the items into strings first with str() and add them to a list of strings.
 ```
 
-### اضف على غير قائمة
+### append on something that is not a list
 
 ```meem
-n = "نص"
-append(n, "س")
+n = "text"
+append(n, "x")
 ```
 
 ```error
@@ -905,11 +905,11 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0042] line 2:1 - 'append' only works with lists but 'n' is of type 'str'
-   2 | append(n, "س")
+   2 | append(n, "x")
      | ^
 ```
 
-### خطوة مدى صفر
+### A range step of zero
 
 ```meem
 for z in range(0, 10, 0):
@@ -927,10 +927,10 @@ exit code: 2
   hint: use a positive step to count up, or a negative one to count down.
 ```
 
-### أمر في موضع قيمة
+### A command in the place of a value
 
 ```meem
-x = print("ا")
+x = print("a")
 ```
 
 ```error
@@ -939,7 +939,7 @@ exit code: 2
 --- stderr ---
 
 [semantic error E0068] line 1:5 - 'print' is a command, not a function that returns a value
-   1 | x = print("ا")
+   1 | x = print("a")
      |     ^~~~~
   hint: use it as a statement of its own only.
 ```
@@ -947,7 +947,7 @@ exit code: 2
 
 ## lexical
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0001` | '\u…' is half a surrogate pair, not a character | 2 | `lexer.py (unescape)` | — |
 | `E0002` | the character '…' is not supported | 2 | `lexer.py (tokenize)` | `tests/programs/errors/comment_hash_removed.me` |
@@ -966,7 +966,7 @@ exit code: 2
 
 ## syntax
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0009` | 'errors:' needs at least one error name on a following line | 2 | `parser.py (_parse_statement)` | — |
 | `E0010` | 'iferr' does not chain: handle the error once | 2 | `parser.py (parse_catch)` | — |
@@ -1019,7 +1019,7 @@ exit code: 2
 
 ## semantic
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0037` | '+' on two non-constant strings allocates from the default allocator | 2 | `semantic_analyzer.py (visit_BinaryOpNode)` | — |
 | `E0038` | '+=' on a str allocates from the default allocator | 2 | `semantic_analyzer.py (visit_AugAssignNode)` | — |
@@ -1342,7 +1342,7 @@ exit code: 2
 
 ## warning
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0259` | '…' is a standard module's name; the standard one was imported, not the file … | 2 | `modules.py (locate)` | — |
 | `E0260` | '…' is manual memory: a double free and use after free are only caught with --debug-mem | 0 | `semantic_analyzer.py (analyze_builtin)` | — |
@@ -1371,7 +1371,7 @@ exit code: 2
 
 ## codegen
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0277` | 'return' outside a function | 2 | `codegen.py (_execute_statement)` | — |
 | `E0278` | 'skip' outside a loop | 2 | `codegen.py (_execute_statement)` | — |
@@ -1420,7 +1420,7 @@ exit code: 2
 
 ## runtime
 
-| المعرّف | الرسالة | رمز الخروج | المصدر | مثال يسببها |
+| ID | Message | Exit code | Source | An example that causes it |
 |---|---|---|---|---|
 | `E0319` | 'c_str' on a str whose value is nil (was it freed with free?) | 3 | `lowlevel.py (emit)` | — |
 | `E0320` | the slice is longer than its block: its length is %lld items and the block is %lld bytes | 3 | `lowlevel.py (emit)` | — |
@@ -1503,4 +1503,4 @@ exit code: 2
 | `E0494` | fs: the file was used after it was closed | 3 | `stdlib/fs.me` | `tests/programs/errors/file_after_closing_it.me` |
 | `E0534` | a key of type '…' is not in the map | 3 | `codegen.py (emit_missing_key_error)` | — |
 
-الرسائل: 528، ولها مثال من البرامج المرجعية: 282.
+Messages: 528, of which 282 have an example among the reference programs.

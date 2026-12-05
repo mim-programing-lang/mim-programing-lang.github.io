@@ -1,6 +1,6 @@
 ---
-// ملاحظات الموقع على مدمجة في صفحة المدمجات (المولَّدة من الكتاب المرجعي): رسائل الفهرس التي تذكرها بمعرّفاتها،
-// وملاحظة الحجز والأداء من قياسات 0.10.0 (src/data/builtin-notes.json). يضيفها المولّد في آخر قسم كل مدمجة.
+// The site's notes on a builtin on the builtins page (generated from the handbook): the catalog messages that name it,
+// and the allocation note from the 0.10.0 measurements (src/data/builtin-notes.json). The generator adds them at the end of each builtin's section.
 import { slug } from 'github-slugger';
 import hb from '../generated/handbook.json';
 import notes from '../data/builtin-notes.json';
@@ -14,15 +14,15 @@ const note = (notes.notes as Record<string, string>)[name];
 ---
 
 {(errors.length > 0 || note) && (
-  <aside class="builtin-notes not-content" aria-label={`ملاحظات الموقع على ${name}`}>
+  <aside class="builtin-notes not-content" aria-label={`Site notes on ${name}`}>
     {errors.length > 0 && (
       <p>
-        <strong>رسائلها في الفهرس:</strong>{' '}
-        {errors.map((e, i) => <>{i ? '، ' : ''}<a href={`/docs/errors/catalog/#${e.id}`}><code dir="ltr">{e.id}</code></a></>)}
+        <strong>Its messages in the catalog:</strong>{' '}
+        {errors.map((e, i) => <>{i ? ', ' : ''}<a href={`/docs/errors/catalog/#${e.id}`}><code dir="ltr">{e.id}</code></a></>)}
       </p>
     )}
     {note && (
-      <p id={`alloc-${slug(name)}`}><strong>الحجز والأداء:</strong> {note}</p>
+      <p id={`alloc-${slug(name)}`}><strong>Allocation and performance:</strong> {note}</p>
     )}
   </aside>
 )}

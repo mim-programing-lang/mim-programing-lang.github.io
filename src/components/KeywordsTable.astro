@@ -1,7 +1,7 @@
 ---
 import language from '../generated/language.json';
 const kinds: Record<string, string> = {
-  control: 'تحكم', loop: 'تكرار', jump: 'قفز', definition: 'تعريف', declaration: 'تصريح', logic: 'منطق',
+  control: 'control', loop: 'loop', jump: 'jump', definition: 'definition', declaration: 'declaration', logic: 'logic',
 };
 const rows = [
   ...language.keywords.map((k) => ({ word: k.word, aliases: k.aliases, kind: k.kind, role: k.role, description: k.description, block: k.opens_block, contextual: k.contextual })),
@@ -11,7 +11,7 @@ const rows = [
 
 <table>
   <thead>
-    <tr><th>الكلمة</th><th>الصنف</th><th>الدور (<code>role</code>)</th><th>الوصف</th><th>تفتح كتلة</th><th>سياقية</th></tr>
+    <tr><th>Word</th><th>Kind</th><th>Role (<code>role</code>)</th><th>Description</th><th>Opens a block</th><th>Contextual</th></tr>
   </thead>
   <tbody>
     {rows.map((r) => (
@@ -20,8 +20,8 @@ const rows = [
         <td>{kinds[r.kind] ?? r.kind}</td>
         <td><code dir="ltr">{r.role}</code></td>
         <td>{r.description}</td>
-        <td>{r.block ? 'نعم' : 'لا'}</td>
-        <td>{r.contextual ? 'نعم' : 'لا'}</td>
+        <td>{r.block ? 'yes' : 'no'}</td>
+        <td>{r.contextual ? 'yes' : 'no'}</td>
       </tr>
     ))}
   </tbody>

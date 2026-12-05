@@ -25,7 +25,7 @@ const dev = isAfterRelease(ex.version, hb.release);
 const catalogIds = new Set((hb.catalog as { id: string }[]).map((c) => c.id));
 const printedIds = [...new Set([...`${ex.stderr}${ex.stdout}`.matchAll(/\[[^\]\n]* (E\d{4})\]/g)].map((m) => m[1]))].filter((i) => catalogIds.has(i));
 const lines = (s: string) => s.replace(/\n$/, '').split('\n');
-const command = ['meem', ...ex.flags, 'برنامج.م'].join(' ');
+const command = ['meem', ...ex.flags, 'program.me'].join(' ');
 // «جرّب هذا المثال» في صفحات التعلم وحدها، وللأمثلة الآمنة في الملعب وحدها (scripts/lib/playground.mjs).
 const tryable = pageSlug(Astro).startsWith('learn/') && (pg.examples as { id: string }[]).some((e) => e.id === id);
 ---

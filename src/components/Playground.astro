@@ -60,7 +60,7 @@ const label = (e: { id: string; title: string }) => `${e.title} — ${e.id.repla
       <li>{T('زمن التشغيل: 8 ثوانٍ.', 'Run time: 8 seconds.')}</li>
       <li>{T('حجم الشيفرة: 64 ك.ب.', 'Code size: 64 kB.')}</li>
       <li>{T('المخرج: 64 ك.ب، وما زاد عليها يُقطع.', 'Output: 64 kB, and anything beyond that is cut.')}</li>
-      {en ? <li>No files, no network, no command-line arguments, no environment variables, and no input. The available modules: <code>رياضيات</code> and <code>عشوائي</code>.</li> : <li>لا ملفات، ولا شبكة، ولا وسائط سطر أوامر، ولا متغيرات بيئة، ولا إدخال. الوحدات المتاحة: <code>رياضيات</code> و<code>عشوائي</code>.</li>}
+      {en ? <li>No files, no network, no command-line arguments, no environment variables, and no input. The available modules: <code>math</code> and <code>random</code>.</li> : <li>لا ملفات، ولا شبكة، ولا وسائط سطر أوامر، ولا متغيرات بيئة، ولا إدخال. الوحدات المتاحة: <code>رياضيات</code> و<code>عشوائي</code>.</li>}
       <li>{T('خيارات المجمّع:', 'Compiler options:')} <code dir="ltr">--no-unsafe --no-ffi --no-system --debug-mem</code>.</li>
       <li>{T('تُرسل الشيفرة إلى خادم التشغيل وحده، ولا تُحفظ في أي خدمة أخرى. ولا أدوات تحليل أو تتبّع في هذه الصفحة.', 'The code is sent to the run server only, and is not stored in any other service. There are no analytics or tracking tools on this page.')}</li>
     </ul>

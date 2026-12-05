@@ -15,7 +15,7 @@ const withExample = hb.catalog.filter((c: any) => c.examples.length).length;
 
 <label class="catalog-filter">
   <span>{en ? 'Filter the messages:' : 'تصفية الرسائل:'}</span>
-  <input type="search" id="catalog-filter" data-lang={en ? 'en' : 'ar'} placeholder={en ? 'Type part of the message (in Arabic) or the ID' : 'اكتب جزءاً من الرسالة أو المعرّف'} autocomplete="off" />
+  <input type="search" id="catalog-filter" data-lang={en ? 'en' : 'ar'} placeholder={en ? 'Type part of the message or the ID' : 'اكتب جزءاً من الرسالة أو المعرّف'} autocomplete="off" />
 </label>
 <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
 

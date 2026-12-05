@@ -1,5 +1,5 @@
 ---
-// خيارات سطر الأوامر كما يسردها «meem --list-options --json».
+// The command-line options as «meem --list-options --json» lists them.
 import data from '../generated/options.json';
 type Opt = { name: string; takes_value: boolean; value: string | null; value_optional: boolean; repeatable: boolean; scope: string; since: string | null; description: string };
 const options = ((data as { options: Opt[] } | null)?.options ?? []) as Opt[];
@@ -8,12 +8,12 @@ const options = ((data as { options: Opt[] } | null)?.options ?? []) as Opt[];
 {
   options.length ? (
     <table>
-      <thead><tr><th>الخيار</th><th>القيمة</th><th>الوصف</th><th>منذ</th></tr></thead>
+      <thead><tr><th>Option</th><th>Value</th><th>Description</th><th>Since</th></tr></thead>
       <tbody>
         {options.map((o) => (
           <tr>
             <td><code dir="ltr">{o.name}</code></td>
-            <td>{o.takes_value ? <><bdi>{o.value ?? 'قيمة'}</bdi>{o.value_optional ? ' (اختيارية)' : ''}{o.repeatable ? '، يتكرر' : ''}</> : '—'}</td>
+            <td>{o.takes_value ? <><bdi>{o.value ?? 'value'}</bdi>{o.value_optional ? ' (optional)' : ''}{o.repeatable ? ', repeatable' : ''}</> : '—'}</td>
             <td>{o.description}</td>
             <td>{o.since ? <bdi dir="ltr">{o.since}</bdi> : '—'}</td>
           </tr>
@@ -21,6 +21,6 @@ const options = ((data as { options: Opt[] } | null)?.options ?? []) as Opt[];
       </tbody>
     </table>
   ) : (
-    <p>المجمّع المستعمل لا يعرف <code dir="ltr">--list-options</code>.</p>
+    <p>The compiler used does not know <code dir="ltr">--list-options</code>.</p>
   )
 }

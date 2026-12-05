@@ -26,7 +26,7 @@ const files = walk(root).map((p) => {
   {files.map((f) => (
     <figure>
       <figcaption><bdi dir="ltr">{f.name}</bdi></figcaption>
-      {f.binary ? <p class="data-binary">{en ? `Binary file (${f.bytes} bytes): not shown.` : `ملف ثنائي (${f.bytes} بايتات): لا يُعرض.`}</p> : <pre dir="rtl">{f.text}</pre>}
+      {f.binary ? <p class="data-binary">{en ? `Binary file (${f.bytes} bytes): not shown.` : `ملف ثنائي (${f.bytes} بايتات): لا يُعرض.`}</p> : <pre dir="auto">{f.text}</pre>}
     </figure>
   ))}
 </div>

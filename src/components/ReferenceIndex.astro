@@ -13,16 +13,16 @@ const lang = contentLang(Astro);
 const en = lang === 'en';
 const L = (href: string) => localHref(lang, href);
 
-const moduleSlug: Record<string, string> = { رياضيات: 'math', عشوائي: 'random', مسارات: 'paths', ملفات: 'files', نظام: 'system', مجموعات: 'collections' };
+const moduleSlug: Record<string, string> = { math: 'math', random: 'random', path: 'paths', fs: 'files', os: 'system', collections: 'collections' };
 const KIND: Record<string, string> = en
   ? { control: 'control', loop: 'loop', jump: 'jump', declaration: 'declaration', definition: 'definition', logic: 'logic' }
   : { control: 'تحكم', loop: 'تكرار', jump: 'قفز', declaration: 'تصريح', definition: 'تعريف', logic: 'منطق' };
-const builtins = [...language.builtins].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+const builtins = [...language.builtins].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 ---
 
 <div class="ref-index">
   <h2 id="keywords">{en ? 'Keywords' : 'الكلمات المفتاحية'} ({language.keywords.length})</h2>
-  <p>{en ? 'Each word and its form are explained in' : 'شرح كل كلمة وصيغتها في'} <a href={L('/docs/language/lexicon/#الكلمات-المفتاحية')}>{en ? 'the lexicon' : 'المفردات'}</a>.</p>
+  <p>{en ? 'Each word and its form are explained in' : 'شرح كل كلمة وصيغتها في'} <a href={L('/docs/language/lexicon/#keywords')}>{en ? 'the lexicon' : 'المفردات'}</a>.</p>
   <div class="ref-table">
     <table>
       <thead><tr><th>{en ? 'Word' : 'الكلمة'}</th><th>{en ? 'Kind' : 'الصنف'}</th><th>{en ? 'Form (from the compiler)' : 'الصيغة'}</th></tr></thead>

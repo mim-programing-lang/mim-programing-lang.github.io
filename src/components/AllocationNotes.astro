@@ -4,7 +4,7 @@ import { slug } from 'github-slugger';
 import notes from '../data/builtin-notes.json';
 import { contentLang, localHref } from '../lib/i18n';
 const lang = contentLang(Astro);
-const entries = Object.entries((lang === 'en' ? notes.notes_en : notes.notes) as Record<string, string>).sort(([a], [b]) => a.localeCompare(b, 'ar'));
+const entries = Object.entries(notes.notes as Record<string, string>).sort(([a], [b]) => a.localeCompare(b, 'en'));
 ---
 
 {entries.map(([name, note]) => (

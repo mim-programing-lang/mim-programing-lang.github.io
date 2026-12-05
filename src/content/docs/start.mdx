@@ -18,8 +18,8 @@ template: splash
 Download the compiler archive from the [download](/download/) page, check its fingerprint there, then unpack it:
 
 ```sh
-tar -xJf meem-0.17.3-linux-x86_64.tar.xz
-export PATH="$PWD/meem-0.17.3-linux-x86_64:$PATH"
+tar -xJf meem-0.18.1-linux-x86_64.tar.xz
+export PATH="$PWD/meem-0.18.1-linux-x86_64:$PATH"
 ```
 
 The folder holds the compiler and everything it needs, so it needs neither Python nor installation. The second line makes the `meem` command available in this terminal. To make it available in every terminal, add the line to your shell's settings file (such as `~/.bashrc`) with the folder's full path.
@@ -35,7 +35,7 @@ The second command prints a single line saying that the self-test passed, or nam
 
 ## 3. Run your first program
 
-Write this in a file named `mrhba.m` (Meem source files end in `.me`):
+Write this in a file named `hello.me` (Meem source files end in `.me`):
 
 ```meem
 print("hello, world")

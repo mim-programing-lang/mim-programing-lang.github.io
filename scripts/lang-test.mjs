@@ -1,7 +1,7 @@
 // The English-only site, tested on the built site: the old /en/... and removed addresses redirect to their pages, a missing
 // address under /en/ ends at the same address without /en, every page is lang="en" dir="ltr" with left-to-right code, no
 // language button or automatic redirect is left, phones have no horizontal scroll, search finds English pages, the download
-// page keeps the editor link disabled, and the security policy holds. Runs in an Xvfb container (npm run test:lang), never
+// page links the compiler and the editor, and the security policy holds. Runs in an Xvfb container (npm run test:lang), never
 // on the desktop.
 import { chromium } from 'playwright';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -103,7 +103,7 @@ check('Security policy: no violation', csp.length === 0, csp.slice(0, 3).join(' 
 check('No JavaScript errors', pageErrs.length === 0, pageErrs.slice(0, 3).join(' | '));
 await ctx.close();
 
-// 5) The download page: the compiler 0.18.1 link works, the editor 0.6.0 links are written and not clickable.
+// 5) The download page: the compiler 0.18.1 and both editor 0.6.0 files are linked, and nothing is left disabled.
 {
   const c = await ctxFor({ locale: 'en-US' });
   const pg = await c.newPage();
@@ -113,7 +113,7 @@ await ctx.close();
     editorLinks: [...document.querySelectorAll('a[href]')].filter((a) => /meem-editor_0\.6\.0/.test(a.getAttribute('href'))).length,
     editorShown: document.querySelectorAll('.dl-disabled[aria-disabled="true"]').length,
   }));
-  check('Download: compiler 0.18.1 linked; editor 0.6.0 written but disabled', r.compiler >= 1 && r.editorLinks === 0 && r.editorShown === 2, JSON.stringify(r));
+  check('Download: compiler 0.18.1 and editor 0.6.0 (deb, AppImage) linked, none disabled', r.compiler >= 1 && r.editorLinks >= 2 && r.editorShown === 0, JSON.stringify(r));
   await c.close();
 }
 

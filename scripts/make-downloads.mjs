@@ -4,6 +4,7 @@
 //        [--info /مسار/bundle-info.json] [--dir /مسار/الحزمة-مفكوكة] [--url https://...]
 //   node scripts/make-downloads.mjs --slot editor-linux-deb --file /مسار/meem-editor_0.x_amd64.deb --version 0.x [--url ...]
 //   node scripts/make-downloads.mjs --slot editor-linux-appimage --file /مسار/meem-editor-0.x.AppImage --version 0.x [--url ...]
+//   --disabled  يبقي الملف معلناً والرابط معطّلاً (لم يُنشر بعد)
 //   --require «نص»  (يتكرر) متطلب يُضاف كما هو، من وثيقة الإصدار (مثلاً حزم التوزيعة التي يعتمد عليها deb)
 //   node scripts/make-downloads.mjs --slot <id> --clear     يعيد الخانة فارغة («قريباً»)
 //
@@ -72,6 +73,9 @@ Object.assign(slot, {
   url: opt('url') ?? '',
   requires,
 });
+// A slot filled from the published file is live: the «written but disabled» marks go, unless --disabled keeps them.
+if (args.includes('--disabled')) slot.disabled = true;
+else { delete slot.disabled; delete slot.note; }
 writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
 console.log(`[make-downloads] ${slot.id}: ${slot.fileName}، ${(slot.bytes / 1e6).toFixed(1)} م.ب، SHA-256 ${slot.sha256}${slot.url ? `، ${slot.url}` : '، بلا رابط («قريباً»)'}`);
 

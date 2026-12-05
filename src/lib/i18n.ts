@@ -1,19 +1,14 @@
-// لغتان: العربية في الجذر (rtl) والإنجليزية تحت /en/ (ltr).
-// المكوّن داخل المحتوى يتبع لغة المحتوى: صفحة إنجليزية لم تُترجم تُعرض بمحتواها العربي، فتبقى مكوّناتها عربية.
-// وما حول المحتوى (الرأس، التذييل، الشريط الجانبي) يتبع لغة الواجهة.
+// The site is English only since Meem 0.18.1 (the language itself became English). These helpers stay so the components
+// keep one shape: every page is English, and internal links have no language prefix.
 import type { AstroGlobal } from 'astro';
 
-export type Lang = 'ar' | 'en';
+export type Lang = 'en';
 
-type Route = { locale?: string; entryMeta?: { lang?: string } };
-const route = (Astro: AstroGlobal) => (Astro.locals as { starlightRoute?: Route }).starlightRoute;
+export const contentLang = (_Astro: AstroGlobal): Lang => 'en';
+export const uiLang = (_Astro: AstroGlobal): Lang => 'en';
 
-export const contentLang = (Astro: AstroGlobal): Lang => (route(Astro)?.entryMeta?.lang === 'en' ? 'en' : 'ar');
-export const uiLang = (Astro: AstroGlobal): Lang => (route(Astro)?.locale === 'en' ? 'en' : 'ar');
+/** An internal link: kept as it is (there is no /en/ prefix any more). */
+export const localHref = (_lang: Lang, href: string) => href;
 
-/** رابط داخلي بلغة: «/learn/» يصير «/en/learn/» للإنجليزية. */
-export const localHref = (lang: Lang, href: string) =>
-  lang === 'en' && href.startsWith('/') && !href.startsWith('/en/') && href !== '/en' ? `/en${href}` : href;
-
-/** مسار الصفحة بلا بادئة اللغة ولا الشرطتين: «/en/learn/print/» ← «learn/print». */
-export const pageSlug = (Astro: AstroGlobal) => Astro.url.pathname.replace(/^\/(en\/?)?|\/$/g, '');
+/** The page path without its slashes: «/learn/print/» -> «learn/print». */
+export const pageSlug = (Astro: AstroGlobal) => Astro.url.pathname.replace(/^\/|\/$/g, '');

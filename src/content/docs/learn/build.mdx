@@ -1,7 +1,7 @@
 ---
-title: "22. بناء ملف مستقل"
-description: "حوّل برنامج ميم إلى ملف تنفيذي واحد يعمل على جهاز ليس عليه ميم، بالأمر meem build."
-keywords: ["بناء", "build", "ملف تنفيذي", "ساكن", "حركي", "توزيع"]
+title: "22. Building a standalone executable"
+description: "Turn a Meem program into a single executable that runs on a machine without Meem, with the command meem build."
+keywords: ["build", "executable", "static", "dynamic", "distribution"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -14,39 +14,39 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تبني من برنامجك ملفاً تنفيذياً واحداً تعطيه لغيرك، فيشغّله دون أن يثبّت ميم.
+To build a single executable from your program that you can give to someone else, who runs it without installing Meem.
 
-## الشرح
+## Explanation
 
-- `meem برنامج.م` يترجم البرنامج ويشغّله فوراً، للتجربة.
-- `meem build برنامج.م -o برنامج` يكتب ملفاً تنفيذياً: `./برنامج` يعمل وحده.
-- الملف **ساكن** افتراضياً: فيه مكتبة C (musl) كلها، فلا يطلب شيئاً من الجهاز. و`--dynamic` يبنيه حركياً بمكتبة C للنظام (أصغر، وأسرع أحياناً في البرامج الكثيرة الحجز، لكنه يحتاج glibc على الجهاز).
-- وسائط البرنامج تأتي بعد `--` في التشغيل المباشر (`meem برنامج.م -- سلمى`)، وبعد اسم الملف المبني (`./برنامج سلمى`).
+- `meem برنامج.م` compiles the program and runs it straight away, for trying things out.
+- `meem build برنامج.م -o برنامج` writes an executable: `./برنامج` runs on its own.
+- The file is **static** by default: it contains the whole C library (musl), so it needs nothing from the machine. `--dynamic` builds it dynamically against the system's C library (smaller, and sometimes faster in allocation-heavy programs, but it needs glibc on the machine).
+- The program's arguments come after `--` in a direct run (`meem برنامج.م -- سلمى`), and after the file name for a built file (`./برنامج سلمى`).
 
 ```sh
 meem build عداد.م -o عداد
 ./عداد
 ```
 
-عند بناء هذا الموقع بُني المثال التالي فعلاً، وشُغّل الملف الناتج وحده، وطابق مخرجه مخرج التشغيل المباشر:
+When this site was built, the following example really was built, the resulting file was run on its own, and its output matched the output of the direct run:
 
 <Example file="lessons/18_بناء.م" title="عداد.م" />
 
-## تمرين
+## Exercise
 
-برنامج يحيّي الاسم الذي يُعطى له وسيطاً (`نظام.وسائط()`)، ويطبع طريقة الاستعمال إن لم يُعطَ اسماً. ابنه ثم شغّله: `./تحية سلمى`.
+A program that greets the name it is given as an argument (`نظام.وسائط()`), and prints how to use it if it is given no name. Build it, then run it: `./تحية سلمى`.
 
-<Solution file="lessons/18_حل.م" title="الحل" />
+<Solution file="lessons/18_حل.م" title="Solution" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-- برنامج يستدعي بـ `خارجي` مكتبة C غير مكتبة C القياسية (مثل zlib) لا يُبنى ساكناً: ابنه بـ `--dynamic`، ولتكن المكتبة مثبَّتة على الجهاز الذي يشغّله.
-- الملف المبني للينكس x86_64 وحده. ويندوز وماك غير متاحين في 1.0.
+- A program that uses `خارجي` to call a C library other than the standard C library (such as zlib) cannot be built statically: build it with `--dynamic`, and the library must be installed on the machine that runs it.
+- The built file is for Linux x86_64 only. Windows and macOS are not available in 1.0.
 
-## اقرأ أيضاً
+## See also
 
-[البناء: meem build](/docs/build/) · [خيارات سطر الأوامر](/docs/tools/options/)
+[Building: meem build](/docs/build/) · [Command-line options](/docs/tools/options/)
 
 <NextLesson />

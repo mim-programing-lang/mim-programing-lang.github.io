@@ -1,32 +1,32 @@
 ---
-title: "مشروع: دايكسترا وشجرة بحث"
-description: "أقصر مسار بخوارزمية دايكسترا وكومة ثنائية على شبكة 400×400، وشجرة بحث ثنائية بمؤشرات وتحرير عميق يدوي، بأداء قريب من C."
-keywords: ["دايكسترا", "dijkstra", "كومة", "شجرة بحث", "مؤشر", "خوارزميات", "مشروع"]
+title: "Project: Dijkstra and a search tree"
+description: "Shortest path with Dijkstra's algorithm and a binary heap on a 400×400 grid, and a binary search tree with pointers and manual deep freeing, with performance close to C."
+keywords: ["dijkstra", "heap", "search tree", "pointer", "algorithms", "project"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-**الفكرة:** شبكة 400×400 بأوزان عشوائية (بذرة ثابتة 42): أقصر مسار من الزاوية إلى الزاوية بدايكسترا وكومة صغرى. ثم شجرة بحث ثنائية بـ 200 ألف إدراج، وارتفاعها، وتحريرها كلها.
+**The idea:** a 400×400 grid with random weights (fixed seed 42): the shortest path from corner to corner with Dijkstra and a min-heap. Then a binary search tree with 200 thousand insertions, its height, and freeing all of it.
 
-## البرنامج
+## The program
 
 <Example file="projects/خوارزميات.م" title="خوارزميات.م" />
 
-## خطوة خطوة
+## Step by step
 
-1. **الكومة الصغرى فوق قائمة:** `ادفع` تضيف في الآخر ثم ترفع العنصر حتى يستقر، و`اسحب` تأخذ الأصغر وتُنزل الأخير مكانه. العناصر هياكل `عنصر_كومة` بالقيمة.
-2. **دايكسترا:** قائمة `بعد` بالمسافات، وكومة بالمرشحين، والجيران الأربعة في `مصفوفة[عدد64, 4]` ثابتة (-1 للمفقود).
-3. **الشجرة:** عقدة فيها `مؤشر[عقدة_شجرة]` يساراً ويميناً. `جديد(...)` يحجز عقدة، و`محتوى(م)` يصل إليها، و`لاشيء` للفارغ.
-4. **التحرير العميق:** `حرر` لا يتبع المؤشرات، فـ `احرق` تمشي في الشجرة وتحرّر كل عقدة بيدها.
-5. **الزمن:** يُطبع «صواب» لا الثواني، ليبقى الناتج ثابتاً.
+1. **A min-heap on top of a list:** `ادفع` (push) adds at the end then raises the element until it settles, and `اسحب` (pop) takes the smallest and moves the last one down in its place. The elements are `عنصر_كومة` structs, by value.
+2. **Dijkstra:** a list `بعد` of distances, a heap of candidates, and the four neighbours in a fixed `مصفوفة[عدد64, 4]` (-1 for a missing one).
+3. **The tree:** a node holds `مؤشر[عقدة_شجرة]` pointers to the left and right. `جديد(...)` (new) allocates a node, `محتوى(م)` (content) reaches it, and `لاشيء` (nothing) for an empty one.
+4. **Deep freeing:** `حرر` does not follow pointers, so `احرق` walks the tree and frees each node by hand.
+5. **Time:** it prints «صواب» (true), not the seconds, so that the output stays the same.
 
-## ما كان صعباً
+## What was hard
 
-- **لا أنواع معمَّمة:** الكومة تصلح لـ `عنصر_كومة` وحده؛ ولنوع آخر تُنسخ الشيفرة (أو تحمل القائمة فهارس إلى قائمة أخرى). الأنواع المعمّمة بعد 1.0.
-- **التحرير العميق يدوي:** لا شيء يحرّر الشجرة إلا `احرق`.
-- **تقرير `--debug-mem`** نسب نمو قائمة إلى سطر في المكتبة القياسية (`عشوائي.م`) لا إلى سطر البرنامج.
+- **No generic types:** the heap works for `عنصر_كومة` only; for another type the code is copied (or the list holds indices into another list). Generic types come after 1.0.
+- **Deep freeing is manual:** nothing frees the tree except `احرق`.
+- **The `--debug-mem` report** attributed a list's growth to a line in the standard library (`عشوائي.م`), not to a line of the program.
 
-## ما تعلّمناه
+## What we learned
 
-- **الأداء بمستوى C:** في التقرير 0.27–0.31 ث للملف المبني، مقابل 0.29 ث لنسخة C مبنية بـ `gcc -O2`، وذروة 8.6 م.ب.
-- المؤشرات في ميم بسيطة بلا `خطر`: `جديد` و`محتوى` و`حرر`، والفحص عن `لاشيء` قبل الوصول.
+- **Performance on a par with C:** in the report, 0.27–0.31 s for the built file, against 0.29 s for a C version built with `gcc -O2`, and a peak of 8.6 MB.
+- Pointers in Meem are simple and need no `خطر`: `جديد`, `محتوى` and `حرر`, and a check for `لاشيء` before access.

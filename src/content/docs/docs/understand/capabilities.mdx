@@ -1,73 +1,73 @@
 ---
-title: "ماذا تستطيع ميم وما لا تستطيع"
-description: "ما تصلح له ميم 0.17.1 اليوم، وما لا تصلح له بعد، والحلول الالتفافية المجرَّبة، من تقرير التوجّه في مستودع المجمّع."
-keywords: ["قدرات", "حدود", "ماذا تستطيع", "لا تستطيع", "حلول التفافية", "شبكة", "json", "ملفات ثنائية"]
+title: "What Meem can and cannot do"
+description: "What Meem 0.17.1 is good for today, what it is not good for yet, and the workarounds that were tried, from the direction report in the compiler repository."
+keywords: ["capabilities", "limits", "what it can do", "cannot", "workarounds", "network", "json", "binary files"]
 ---
 
-import { betaLabel } from '../../../../../site.config.mjs';
+import { betaLabelEn } from '../../../../../site.config.mjs';
 
-مصدر هذه الصفحة الجزء الأول من «تقرير التوجّه 0.9.1» في مستودع المجمّع: كُتب لكل نوع برنامج حقيقي وشُغّل وقيس على 0.9.1، وما تغيّر بعده من `docs/memory-safety.md` وملاحظات الإصدارات من 0.10.0 إلى 0.17.1 هناك. والمشاريع الخمسة رُحّلت إلى صيغ 0.17 وأُعيد تشغيلها بـ 0.17.1 ونواتجها لم تتغير؛ أما أزمنتها فمن 0.9.1. ولا وعد فيها بما بعد 0.17.1.
+This page comes from part one of the «direction 0.9.1 report» in the compiler repository: a real program was written for each kind of program, run, and measured on 0.9.1; what changed after it comes from `docs/memory-safety.md` and the release notes from 0.10.0 to 0.17.1 there. The five projects were migrated to the 0.17 forms and rerun with 0.17.1, and their output did not change; their times are from 0.9.1. It promises nothing beyond 0.17.1.
 
-## ما تصلح له اليوم
+## What it is good for today
 
-| النوع | المثال المجرَّب | النتيجة |
+| Kind | The example that was tried | Result |
 |---|---|---|
-| أدوات سطر أوامر تعالج نصوصاً | [أكثر الكلمات تكراراً](/learn/projects/words/) | تعمل؛ الزمن بمستوى بايثون (0.70 ث مقابل 0.74)، والذاكرة أكثر بنحو 7 مرات |
-| معالجة ملفات CSV ونصية تتسع للذاكرة | [تلخيص ملف CSV](/learn/projects/sales/) | تعمل؛ 0.64 ث مقابل 0.54 لبايثون |
-| خوارزميات وهياكل بيانات | [دايكسترا وشجرة بحث](/learn/projects/algorithms/) | **بمستوى C**: 0.27–0.31 ث مقابل 0.29 لـ gcc -O2 |
-| تطبيقات تعليمية في الطرفية | [لعبة إكس-أو](/learn/projects/tictactoe/) | تعمل؛ 0.24 ث |
-| برامج نظامية صغيرة على الملفات | [عدّاد أسطر المجلدات](/learn/projects/linecount/) | تعمل؛ 0.02 ث لـ 64 ملفاً |
-| غلاف رفيع حول مكتبة C | بحث نمطي بـ regcomp وCRC-32 بـ zlib عبر `خارجي` | يعمل، بشرط أن يتولى كاتبه `خطر` والبايتات، وبناؤه حركي إجباري |
+| Command-line tools that process text | [Most frequent words](/learn/projects/words/) | Works; time on a par with Python (0.70 s against 0.74), with about 7 times the memory |
+| Processing CSV and text files that fit in memory | [Summarising a CSV file](/learn/projects/sales/) | Works; 0.64 s against 0.54 for Python |
+| Algorithms and data structures | [Dijkstra and a search tree](/learn/projects/algorithms/) | **On a par with C**: 0.27–0.31 s against 0.29 for gcc -O2 |
+| Teaching applications in the terminal | [Tic-tac-toe](/learn/projects/tictactoe/) | Works; 0.24 s |
+| Small systems programs on files | [Folder line counter](/learn/projects/linecount/) | Works; 0.02 s for 64 files |
+| A thin wrapper around a C library | Pattern search with regcomp, and CRC-32 with zlib, through `خارجي` | Works, provided its writer takes care of `خطر` and the bytes, and it must be built dynamically |
 
-وما يسهّل الكتابة: لغة صغيرة، ورسائل خطأ عربية بمعرّف ثابت وتلميح، ومعالجة أخطاء إلزامية بثلاث كلمات، وملف تنفيذي واحد بعشرات الكيلوبايتات بلا اعتماد، وكاشف ذاكرة يعمل افتراضياً في التشغيل المباشر ويذكر سطر الإنشاء وسطر التحرير، و`--debug-mem` يقول أي سطر لم يحرّر.
+What makes writing easier: a small language, Arabic error messages with a stable ID and a hint, mandatory error handling with three words, a single executable of tens of kilobytes with no dependencies, a memory detector that is on by default in a direct run and names the line of creation and the line of freeing, and `--debug-mem`, which says which line did not free.
 
-## ما صار ممكناً بعد 0.10.0
+## What became possible after 0.10.0
 
-| كان ناقصاً في 0.9.1 و0.10.0 | صار |
+| Missing in 0.9.1 and 0.10.0 | Now |
 |---|---|
-| قراءة ملف سطراً سطراً أو بكتل | `ملفات.افتح_للقراءة` و`اقرأ_سطر`، والكاتب `افتح_للكتابة` و`اكتب_سطر` (منذ 0.14.0) |
-| ملفات ثنائية وبايتات | `اقرأ_ملف_بايتات` و`اكتب_ملف_بايتات`، و`طول_بايت` و`جزء_بايت` و`بايتات_نص` (منذ 0.14.0) |
-| قيمة اختيارية لغير النص | `ن؟` لأي نوع (منذ 0.11.0، والهيكل والصف منذ 0.14.0) |
-| إرجاع أكثر من قيمة | الصف والتفكيك: `خ, ب = قسم(17, 5)` (منذ 0.14.0) |
-| أنواع معمَّمة (كومة أو شجرة لأي نوع) | الدوال المعمّمة (منذ 0.15.0)، والهياكل والتعدادات المعمّمة (منذ 0.16.0)، والسمات والقيود (منذ 0.17.0) |
-| مفتاح قاموس من هيكل، والمجموعات | كل نوع يحقق `قابل_للتجزئة` مفتاحاً، والوحدة `مجموعات` بكومة وطابور ومجموعة (منذ 0.17.0) |
+| Reading a file line by line or in chunks | `ملفات.افتح_للقراءة` (open for reading) and `اقرأ_سطر` (read line), and the writer `افتح_للكتابة` and `اكتب_سطر` (since 0.14.0) |
+| Binary files and bytes | `اقرأ_ملف_بايتات` and `اكتب_ملف_بايتات`, and `طول_بايت`, `جزء_بايت` and `بايتات_نص` (since 0.14.0) |
+| An optional value for anything but a string | `ن؟` for any type (since 0.11.0; structs and tuples since 0.14.0) |
+| Returning more than one value | Tuples and destructuring: `خ, ب = قسم(17, 5)` (since 0.14.0) |
+| Generic types (a heap or tree for any type) | Generic functions (since 0.15.0), generic structs and enums (since 0.16.0), and traits and constraints (since 0.17.0) |
+| A dictionary key made of a struct, and sets | Any type that implements `قابل_للتجزئة` (hashable) as a key, and the `مجموعات` module with a heap, a queue and a set (since 0.17.0) |
 
-لم تُعَد قياسات تقرير 0.9.1 بهذه الأدوات الجديدة.
+The 0.9.1 report's measurements have not been redone with these new tools.
 
-## ما لا تستطيعه بعد، والحلول الالتفافية
+## What it cannot do yet, and the workarounds
 
-مرتب بشدة أثره على برنامج حقيقي:
+Ordered by how hard it hits a real program:
 
-| ما لا تستطيعه | حل التفافي اليوم؟ |
+| What it cannot do | A workaround today? |
 |---|---|
-| الشبكة | **بكلفة:** sockets من libc عبر `خارجي` |
-| تشغيل أوامر وعمليات | **نعم:** `system()` من C |
-| الخيوط والتوازي | **خطِر:** pthread يعمل لحساب بلا حجز، والحجز من خيطين غير معرَّف |
-| JSON | **يدوياً فقط**، ولم يُجرَّب |
-| تعابير نمطية | **نعم:** regcomp وregexec من libc |
-| مكتبة تُستدعى من C | **لا** رسمياً |
-| الإغلاقات والدوال المتداخلة | **لا:** دالة في المستوى الأعلى وحالتها في هيكل |
-| دوال بعدد متغير من الوسائط، و`printf` من C | `اطبع` بالفواصل، و`رياضيات.نسق` و`نسق_عدد` |
-| الطرائق (`س.دالة()`) والواجهات | دوال تأخذ الهيكل |
-| هيكل بالقيمة إلى C أو منها | مؤشر إلى `هيكل_سي` |
-| واجهات رسومية | لم تُجرَّب |
+| Networking | **At a cost:** sockets from libc through `خارجي` |
+| Running commands and processes | **Yes:** `system()` from C |
+| Threads and parallelism | **Dangerous:** pthread works for computation without allocation, and allocating from two threads is undefined |
+| JSON | **By hand only**, and not tried |
+| Regular expressions | **Yes:** regcomp and regexec from libc |
+| A library callable from C | **No**, officially |
+| Closures and nested functions | **No:** a top-level function with its state in a struct |
+| Variadic functions, and `printf` from C | `اطبع` with commas, and `رياضيات.نسق` and `نسق_عدد` |
+| Methods (`س.دالة()`) and interfaces | Functions that take the struct |
+| A struct by value to or from C | A pointer to a `هيكل_سي` |
+| Graphical interfaces | Not tried |
 
-وما ظُنّ ناقصاً ووُجد موجوداً: `مدى` بخطوة، وتعديل حقل عنصر في قائمة مباشرة (`ق[0].ك += 10`)، والتكرار العميق، و`خطأ.لا_ذاكرة` من `حاول_احجز`.
+And what was thought to be missing but turned out to exist: `مدى` with a step, changing a field of a list element directly (`ق[0].ك += 10`), deep iteration, and `خطأ.لا_ذاكرة` (out of memory) from `حاول_احجز`.
 
-## ما يعمل لكنه مؤلم
+## What works but hurts
 
-- **البناء الساكن الافتراضي أبطأ** من `--dynamic` بـ 1.2 إلى 1.6 مرة في البرامج الكثيرة الحجز.
-- **فهرسة النص بالحرف `ن[ف]`** تمرّ على النص من أوله: 20 ألف فهرسة في 2.2 ث في 0.9.1 (و1.74 ث بدل 2.56 في قياس 0.11.0 على نص 20 ألف حرف)، و`لكل ح في ن` على النص نفسه في جزء من الألف من الثانية. امشِ على النص بـ `لكل` حين تستطيع.
-- **الذاكرة:** `حرر` لا يتبع ما في داخل الحاوية، ونمو `+=` يترك مخازن قديمة (تسرب محدود)، والملف المبني بلا كاشف لا يكشف الاستعمال بعد التحرير عبر اسم آخر. والكاشف الافتراضي في التشغيل المباشر أبطأ بـ 0% إلى 32%. التفصيل في [الذاكرة في ميم](/docs/understand/memory/).
-- **سياق الأخطاء رسالة لا بيانات بأنواعها**، و«نشأ في» لا مكدس كامل. التفصيل في [التعامل مع الأخطاء](/docs/understand/errors/).
-- **التشغيل المباشر** (`meem برنامج.م`) يحمل المجمّع كله: لا يقل عن نحو 95 م.ب لأي برنامج. والملف المبني بين 8 و76 م.ب في الأمثلة.
+- **The default static build is slower** than `--dynamic` by 1.2 to 1.6 times in allocation-heavy programs.
+- **Indexing a string by character, `ن[ف]`,** goes through the string from its start: 20 thousand indexings in 2.2 s in 0.9.1 (and 1.74 s instead of 2.56 in the 0.11.0 measurement on a 20-thousand-character string), while `لكل ح في ن` over the same string takes a fraction of a millisecond. Walk the string with `لكل` when you can.
+- **Memory:** `حرر` does not follow what is inside a container, growing with `+=` leaves old buffers behind (a bounded leak), and a built file without the detector does not catch use after free through another name. The detector that is on by default in a direct run is 0% to 32% slower. Details in [memory in Meem](/docs/understand/memory/).
+- **An error's context is a message, not typed data**, and «نشأ في» (originated in) is not a full stack. Details in [dealing with errors](/docs/understand/errors/).
+- **A direct run** (`meem برنامج.م`) loads the whole compiler: no less than about 95 MB for any program. A built file was between 8 and 76 MB in the examples.
 
-## البيئة المناسبة اليوم
+## Where it fits today
 
-**مناسبة:** أدوات طرفية على ملفات نصية تتسع للذاكرة، وتمارين الخوارزميات وهياكل البيانات، وتعليم البرمجة والذاكرة اليدوية بالعربية، وغلاف رفيع حول مكتبة C.
+**Suitable:** terminal tools on text files that fit in memory, algorithm and data-structure exercises, teaching programming and manual memory in Arabic, and a thin wrapper around a C library.
 
-**غير مناسبة بعد:** خادم أو برنامج طويل العمر (لم يُجرَّب، و`حرر` لا يتبع البنى المتداخلة)، وأي شيء شبكي أو متوازٍ بلا C، وأي مكتبة تُستدعى من لغة أخرى، وأي منصة غير لينكس x86_64.
+**Not suitable yet:** a server or a long-running program (not tried, and `حرر` does not follow nested structures), anything networked or parallel without C, any library called from another language, and any platform other than Linux x86_64.
 
-## اقرأ أيضاً
+## See also
 
-[ميم مقابل C وZig](/docs/understand/compare/) · [المشاريع الخمسة](/learn/projects/) · [{betaLabel}](/beta/)
+[Meem compared with C and Zig](/docs/understand/compare/) · [The five projects](/learn/projects/) · [{betaLabelEn}](/beta/)

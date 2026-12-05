@@ -1,40 +1,40 @@
 ---
-title: "مشروع: أكثر الكلمات تكراراً"
-description: "أداة سطر أوامر بميم تقرأ ملفاً نصياً وتعدّ كلماته وتطبع الأكثر تكراراً: قاموس، ورتب_ب، ومعالجة أخطاء."
-keywords: ["تكرار", "كلمات", "عد الكلمات", "قاموس", "رتب_ب", "مشروع"]
+title: "Project: most frequent words"
+description: "A Meem command-line tool that reads a text file, counts its words and prints the most frequent ones: a dictionary, رتب_ب, and error handling."
+keywords: ["frequency", "words", "word count", "dictionary", "project", "رتب_ب"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import DataFiles from '../../../../components/DataFiles.astro';
 
-**الفكرة:** `تكرار <ملف> [عدد_الأوائل]` يعدّ كلمات الملف، ويطبع عددها وعدد المختلف منها، ثم أكثرها تكراراً.
+**The idea:** `تكرار <ملف> [عدد_الأوائل]` counts the words in the file, prints how many there are and how many are distinct, then the most frequent ones.
 
-## البيانات
+## The data
 
 <DataFiles dir="projects/تكرار.files" />
 
-## البرنامج
+## The program
 
 <Example file="projects/تكرار.م" title="تكرار.م" />
 
-غيّرنا عن نسخة التقرير شيئين: حذفنا سطر «الزمن الداخلي» لأن ناتجه يتغير في كل تشغيل، وصحّحنا تعليق `نظف` الذي كان يقول «عرض بلا حجز».
+We changed two things from the report's version: we removed the «internal time» line because its output changes on every run, and we corrected the comment on `نظف` (clean), which said «a view, with no allocation».
 
-## خطوة خطوة
+## Step by step
 
-1. **الوسائط:** `اقرأ_الوسائط` ترجع `!قائمة[نص]`، وخطؤها `استعمال_خاطئ` من كتلة `اخطاء:`. و`رئيسي` تعالجه بـ `والا خ:` فتطبع طريقة الاستعمال.
-2. **القراءة:** `جرّب ملفات.اقرأ_سطور(مسار)` تقرأ الملف كله سطوراً، و`خاتمه حرر(سطور)` بجانبها تعيد القائمة عند الخروج.
-3. **العدّ:** كل سطر يُقسم بـ `تقسيم` إلى قطع، و`نظف` تحذف علامات الترقيم من آخر الكلمة بـ `جزء`، والقاموس `عداد` يعدّ.
-4. **الترتيب:** `رتب_ب(مدخلات, قبل)` بدالة مقارنة: الأكثر تكراراً أولاً، ثم بترتيب الحروف.
-5. **الطباعة:** `رياضيات.نسق_عدد` يحاذي الأعمدة بعرض ثابت.
+1. **Arguments:** `اقرأ_الوسائط` returns `!قائمة[نص]`, and its error is `استعمال_خاطئ` (wrong usage) from the `اخطاء:` block. `رئيسي` (main) handles it with `والا خ:` and prints how to use the program.
+2. **Reading:** `جرّب ملفات.اقرأ_سطور(مسار)` reads the whole file as lines, and the `خاتمه حرر(سطور)` next to it gives the list back on exit.
+3. **Counting:** each line is split into pieces with `تقسيم`, `نظف` removes punctuation from the end of a word with `جزء`, and the dictionary `عداد` counts.
+4. **Sorting:** `رتب_ب(مدخلات, قبل)` with a comparison function: the most frequent first, then alphabetical order.
+5. **Printing:** `رياضيات.نسق_عدد` aligns the columns to a fixed width.
 
-## ما كان صعباً
+## What was hard
 
-- **الكلفة الخفية (في 0.9.1):** `نظف` تستعمل `جزء` لأنه «عرض» بلا نسخ. لكن في 0.9.1 كان `طول(ن)` على العرض داخل الحلقة يحجز نسخة صغيرة في كل مرة، لا تُعاد ولا تُرى في الشيفرة، ولم يظهر ذلك إلا بـ `--debug-mem`. **في 0.10.0** لا تحجز العمليات على العرض شيئاً.
-- **الذاكرة:** على ملف 9 م.ب بلغت ذروة الملف المبني 69.6 م.ب، مقابل 10.7 لبرنامج بايثون المماثل: ميم تقرأ الملف كله وسطوره في الذاكرة (لم تكن فيها قراءة سطراً سطراً قبل 0.14.0)، وفوقها النسخ الخفية في 0.9.1. لم يُعَد هذا القياس بعد 0.9.1.
-- **الزمن:** 0.70 ث مبنياً ساكناً، و0.56 ث مبنياً بـ `--dynamic`، وبايثون 0.74 ث.
+- **The hidden cost (in 0.9.1):** `نظف` uses `جزء` because it is a «view» with no copying. But in 0.9.1, `طول(ن)` on the view inside the loop allocated a small copy every time, never given back and not visible in the code, and that only showed up with `--debug-mem`. **In 0.10.0**, operations on a view allocate nothing.
+- **Memory:** on a 9 MB file, the built program's peak was 69.6 MB, against 10.7 for the equivalent Python program: Meem reads the whole file and its lines into memory (there was no line-by-line reading before 0.14.0), and on top of that came the hidden copies in 0.9.1. This measurement has not been redone since 0.9.1.
+- **Time:** 0.70 s built statically, 0.56 s built with `--dynamic`, and Python 0.74 s.
 
-## ما تعلّمناه
+## What we learned
 
-- الأخطاء قيم: نسيان معالجة `!قائمة` خطأ ترجمة، فالبرنامج لا يصل إلى التشغيل وفيه فشل مهمَل.
-- `خاتمه حرر(...)` بجانب سطر الحجز تكفي في الحالات البسيطة، و`--debug-mem` يقول أي سطر لم يحرّر.
-- في حلقة طويلة على نصوص من `جزء`، احسب `طول` مرة واحدة واحفظه.
+- Errors are values: forgetting to handle `!قائمة` is a compile error, so the program never reaches run time with a neglected failure.
+- `خاتمه حرر(...)` next to the allocating line is enough in simple cases, and `--debug-mem` tells you which line did not free.
+- In a long loop over strings from `جزء`, compute `طول` once and keep it.

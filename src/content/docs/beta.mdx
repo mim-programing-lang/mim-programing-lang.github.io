@@ -1,134 +1,134 @@
 ---
-title: "جرّب 0.17.3 معنا"
-description: "ميم 0.17.3 إصدار تجريبي قبل 1.0: ما تغيّر منذ 0.10.0، ما نطلب اختباره، وكيف تبلّغ عن خطأ بقالب واحد، وما هو معروف، ومتى تصدر 1.0."
-keywords: ["تجربة", "تجريبي", "بيتا", "بلاغ", "بلاغات", "خطأ", "اختبار", "0.17", "0.17.3", "كاشف", "1.0"]
+title: "Try 0.17.3 with us"
+description: "Meem 0.17.3 is a beta release before 1.0: what changed since 0.10.0, what we ask you to test, how to report a bug with one template, what is already known, and when 1.0 comes."
+keywords: ["beta", "testing", "bug report", "reports", "bug", "test", "0.17", "0.17.3", "detector", "1.0"]
 template: splash
 ---
 
 import IssuesLink from '../../components/IssuesLink.astro';
 
-ميم **0.17.3** هي **النسخة التجريبية قبل 1.0**، ومعها محرر ميم 0.5.0 (وفيه ميم 0.17.3 مضمَّناً). الغاية أن يكتب أناس كثيرون برامج حقيقية بميم على أجهزتهم، فيظهر ما لا يكشفه الاختبار الآلي، قبل تجميد اللغة في 1.0. وبين 0.10.0 و0.17.3 تغيّرت اللغة كثيراً، وبعض ما تغيّر **يكسر** برامج 0.10. نزّلها من صفحة [التنزيل](/download/).
+Meem **0.17.3** is **the beta before 1.0**, together with the Meem editor 0.5.0 (which has Meem 0.17.3 built in). The aim is for many people to write real programs in Meem on their own machines, so that what automated testing misses comes to light before the language is frozen in 1.0. Between 0.10.0 and 0.17.3 the language changed a lot, and some of the changes **break** 0.10 programs. Download it from the [download](/download/) page.
 
-## ما تغيّر منذ 0.10.0
+## What changed since 0.10.0
 
-- **0.11:** النص لا يكون `لاشيء`، والغياب نوع اختياري `ن؟` يُفحص قبل الاستعمال؛ وللخطأ سياق («نشأ في» وسببه ورسالته). [الترحيل](/docs/migration/to-0-11/)
-- **0.12 (يكسر):** الأعداد بأحجامها: `عدد` و`كسر` أُزيلا، ويُكتب `عدد64` و`كسر64`، والتحويل صريح (`حلل(ن, عدد64)`). [الترحيل](/docs/migration/to-0-12/)
-- **0.13:** المجمّع يحرر المؤقتات بنفسه، و`--debug-mem=fail`. [الترحيل](/docs/migration/to-0-13/)
-- **0.14:** الصفوف والتفكيك، وقيم التعداد وعرضه، والقراءة سطراً سطراً والملفات الثنائية والنص بالبايت، و**التسريب المؤكد `E0472` خطأ ترجمة**. [الترحيل](/docs/migration/to-0-14/)
-- **0.15 و0.16:** التعداد بحمولة، والدوال والهياكل والتعدادات المعمّمة. [الترحيل](/docs/migration/to-0-15/)
-- **0.17 (يكسر):** السمات والقيود (`سمة` و`يحقق` كلمتان محجوزتان)، ومكتبة `مجموعات`، و`--strict-memory`؛ وسياسة التحذيرات: ثلاثة عشر تحذيراً صارت أخطاء ترجمة، وما لا يثبته المجمّع خلف `--warn-unproven`. [الترحيل](/docs/migration/to-0-17/)
-- **0.17.1 إلى 0.17.3:** تصحيح الكتاب المرجعي، ودوال تحرير `مجموعات`، و`==` على تعداد بحمولة لا يحقق `قابل_للمساواة` صار خطأ ترجمة (`E0536`) بدل نتيجة خاطئة صامتة.
+- **0.11:** a string cannot be `لاشيء` (nothing); absence is an optional type `ن؟`, checked before use; and an error has context («نشأ في», originated in, a cause and a message). [Migration](/docs/migration/to-0-11/)
+- **0.12 (breaking):** sized numbers: `عدد` and `كسر` were removed, you write `عدد64` and `كسر64`, and conversion is explicit (`حلل(ن, عدد64)`). [Migration](/docs/migration/to-0-12/)
+- **0.13:** the compiler frees temporaries by itself, and `--debug-mem=fail`. [Migration](/docs/migration/to-0-13/)
+- **0.14:** tuples and destructuring, enum values and widths, line-by-line reading, binary files and byte strings, and **the confirmed leak `E0472` is a compile error**. [Migration](/docs/migration/to-0-14/)
+- **0.15 and 0.16:** enums with a payload, and generic functions, structs and enums. [Migration](/docs/migration/to-0-15/)
+- **0.17 (breaking):** traits and constraints (`سمة` and `يحقق` are reserved words), the `مجموعات` (collections) library, and `--strict-memory`; and the warning policy: thirteen warnings became compile errors, and what the compiler cannot prove is behind `--warn-unproven`. [Migration](/docs/migration/to-0-17/)
+- **0.17.1 to 0.17.3:** handbook corrections, free functions in `مجموعات`, and `==` on an enum with a payload that does not implement `قابل_للمساواة` is now a compile error (`E0536`) instead of a silent wrong result.
 
-كل تغيير في [سجل التغييرات](/docs/changelog/)، والدروس الجديدة: [الصفوف](/learn/tuples/)، و[المعمّمة والسمات](/learn/generics/)، و[مكتبة مجموعات](/learn/collections/).
+Every change is in [the changelog](/docs/changelog/), and the new lessons: [tuples](/learn/tuples/), [generics and traits](/learn/generics/), and [the collections library](/learn/collections/).
 
-## ما نطلب اختباره
+## What we ask you to test
 
-بالترتيب، الأهم أولاً:
+In order, most important first:
 
-1. **التثبيت والتشغيل على جهازك:** فك الأرشيف، ثم `meem --version`، والفحص الذاتي (`meem --self-test`)، و`meem build`، على أي لينكس x86_64 فيه glibc 2.35 أو أحدث. اختُبرت الحزمة على دبيان 12 وأوبونتو 22.04 وحدهما، فكل توزيعة أخرى (Fedora، Arch، openSUSE، Mint…) تجربة جديدة.
-2. **برامج حقيقية:** أداة صغيرة تحتاجها (معالجة ملف نصي، حساب، لعبة في الطرفية)، لا أمثلة الكتاب. المهم: هل تُكتب بميم كما تتوقع، وأين اضطررت إلى التحايل.
-3. **رسائل الأخطاء:** حين يرفض المجمّع برنامجك، هل تقول الرسالة ما الخطأ وأين، وهل يصلحه التلميح؟ الرسالة الغامضة تستحق بلاغاً مستقلاً.
-4. **أحدث أجزاء اللغة:** الأعداد بأحجامها والنوع الاختياري، و[الصفوف](/learn/tuples/)، و[التعداد بحمولة](/docs/language/enums/)، و[المعمّمة والسمات](/docs/language/generics/)، و[الذاكرة](/docs/memory/) (`E0472` و`--warn-unproven` و`--strict-memory` والكاشف): هل تكتب بها ما تريد، وهل تدلك الرسالة على السطر؟ وهل يختلف ناتج `meem برنامج.م` عن `--release`؟
-5. **الوحدات القياسية:** `ملفات` (ومعها القارئ والكاتب والملفات الثنائية) و`نظام` و`مسارات` و`رياضيات` و`عشوائي` و`مجموعات`، على ملفات ومسارات عربية وكبيرة.
-6. **`meem build`:** هل يعمل الملف المبني على جهاز آخر ليس عليه ميم؟
-7. **الأدوات:** `--check --json` و`--fix`، لمن يكتب أداة أو إضافة لمحرر ([عقد الأدوات](/docs/tools/check-json/)).
+1. **Installing and running on your machine:** unpack the archive, then `meem --version`, the self-test (`meem --self-test`), and `meem build`, on any Linux x86_64 with glibc 2.35 or newer. The package was tested on Debian 12 and Ubuntu 22.04 only, so every other distribution (Fedora, Arch, openSUSE, Mint…) is a new trial.
+2. **Real programs:** a small tool you need (processing a text file, a calculation, a terminal game), not the handbook's examples. What matters: can it be written in Meem as you expect, and where did you have to work around something.
+3. **Error messages:** when the compiler rejects your program, does the message say what the error is and where, and does the hint fix it? An unclear message deserves its own report.
+4. **The newest parts of the language:** sized numbers and the optional type, [tuples](/learn/tuples/), [enums with a payload](/docs/language/enums/), [generics and traits](/docs/language/generics/), and [memory](/docs/memory/) (`E0472`, `--warn-unproven`, `--strict-memory` and the detector): can you write what you want with them, and does the message point you to the line? And does the output of `meem برنامج.م` differ from `--release`?
+5. **The standard modules:** `ملفات` (with the reader, the writer and binary files), `نظام`, `مسارات`, `رياضيات`, `عشوائي` and `مجموعات`, on Arabic and large files and paths.
+6. **`meem build`:** does the built file run on another machine that has no Meem?
+7. **The tools:** `--check --json` and `--fix`, for anyone writing a tool or an editor plugin ([the tools contract](/docs/tools/check-json/)).
 
-ليس مطلوباً: الأداء الدقيق، والسلوك داخل `خطر` (فهو غير معرَّف أصلاً).
+Not needed: precise performance, and behaviour inside `خطر` (which is undefined anyway).
 
-## كيف تبلّغ عن خطأ
+## How to report a bug
 
-البلاغات في مستودع [meem-feedback](https://github.com/mim-programing-lang/meem-feedback) على GitHub (يلزمك حساب في GitHub)، بلاغ واحد لكل خطأ. فيه قالب «بلاغ خلل» بالحقول نفسها التي في القالب أدناه، وقالب «اقتراح». قبل أن تكتب: ابحث في البلاغات المفتوحة، وفي «ما هو معروف» أسفل هذه الصفحة.
+Reports go in the [meem-feedback](https://github.com/mim-programing-lang/meem-feedback) repository on GitHub (you need a GitHub account), one report per bug. It has a «بلاغ خلل» (bug report) form with the same fields as the template below, and a «اقتراح» (suggestion) form; the forms are in Arabic. Before you write: search the open reports, and «what is already known» at the bottom of this page.
 
 <IssuesLink />
 
-### قالب البلاغ
+### The report template
 
-انسخه كما هو في نص البلاغ، واملأ كل قسم (واكتب «لا ينطبق» بدل حذف القسم):
+Copy it as it is into the body of the report, and fill in every section (write «not applicable» rather than deleting a section):
 
 ````markdown
-**العنوان:** [صنف البلاغ] وصف قصير (مثال: [سقوط] meem build يسقط على قائمة قواميس)
+**Title:** [category] a short description (example: [سقوط] meem build crashes on a list of dictionaries)
 
-### الإصدار والنظام
+### Version and system
 - `meem --version`:
-- النظام (`grep PRETTY_NAME /etc/os-release`):
+- System (`grep PRETTY_NAME /etc/os-release`):
 - glibc (`ldd --version | head -1`):
 
-### البرنامج
-أصغر برنامج يُظهر الخطأ (والملفات التي يقرؤها إن وُجدت):
+### The program
+The smallest program that shows the bug (and the files it reads, if any):
 
 ```ميم
 اطبع("...")
 ```
 
-### الأمر
+### The command
 ```sh
 meem برنامج.م
 ```
 
-### ما حدث
-stderr كاملاً كما هو، ورمز الخروج (`echo $?`):
+### What happened
+The whole of stderr as it is, and the exit code (`echo $?`):
 
 ```
 ```
 
-### ما توقعته
-سطر واحد.
+### What you expected
+One line.
 
-### للأخطاء عند الترجمة (رمز 2)
-خرج `meem --check --json برنامج.م`:
+### For compile errors (code 2)
+The output of `meem --check --json برنامج.م`:
 
 ```json
 ```
 ````
 
-| ما تُرفقه | لماذا |
+| What you attach | Why |
 |---|---|
-| `meem --version` | فيه الإيداع (مثل `0.17.3+abcdef0`)، فيعيّن الحزمة بعينها |
-| النظام وglibc | الحزمة مختبرة على دبيان 12 وأوبونتو 22.04 وحدهما |
-| البرنامج نصاً (الملف `.م`، لا صورة شاشة) | لإعادة الخطأ، والبرنامج الأصغر أسرع إصلاحاً |
-| stderr ورمز الخروج | أهم ما فيه معرّف الرسالة (`E0123` في `[خطأ دلالي E0123]`)، وتجد شرحه في [فهرس الأخطاء](/docs/errors/catalog/) |
-| `--check --json` | التشخيص كاملاً بموضعه ومعرّفه |
+| `meem --version` | It holds the commit (such as `0.17.3+abcdef0`), which identifies the exact package |
+| The system and glibc | The package was tested on Debian 12 and Ubuntu 22.04 only |
+| The program as text (the `.م` file, not a screenshot) | To reproduce the bug; a smaller program is fixed faster |
+| stderr and the exit code | The most important part is the message's ID (`E0123` in `[خطأ دلالي E0123]`), explained in the [error catalog](/docs/errors/catalog/) |
+| `--check --json` | The full diagnosis with its position and ID |
 
-**أصناف البلاغ** بحسب ما تراه:
+**Report categories**, by what you see (the category tag goes in the title, in Arabic):
 
-| ما تراه | الصنف (في العنوان) | الأولوية |
+| What you see | Category (in the title) | Priority |
 |---|---|---|
-| «خطأ داخلي في المجمّع» أو تتبع بايثون | [داخلي] | عليا |
-| البرنامج يسقط بإشارة (SIGSEGV، رمز 139) خارج `خطر` | [سقوط] | عليا |
-| ناتج يخالف الكتاب، أو برنامج صحيح يُرفض | [ناتج] | عالية |
-| `meem build` يعطي ناتجاً غير ناتج التشغيل المباشر | [بناء] | عالية |
-| رسالة لا تُفهم، أو تلميح يقود إلى خطأ آخر | [رسالة] | متوسطة |
-| شيء يصعب كتابته بميم | [لغة] | تُجمع لقرار 1.0 |
+| «خطأ داخلي في المجمّع» (internal compiler error) or a Python traceback | [داخلي] (internal) | Top |
+| The program crashes with a signal (SIGSEGV, code 139) outside `خطر` | [سقوط] (crash) | Top |
+| Output that contradicts the handbook, or a correct program rejected | [ناتج] (output) | High |
+| `meem build` gives output different from a direct run | [بناء] (build) | High |
+| A message that cannot be understood, or a hint that leads to another error | [رسالة] (message) | Medium |
+| Something hard to write in Meem | [لغة] (language) | Collected for the 1.0 decision |
 
-**الخصوصية:** لا يرسل المجمّع شيئاً إلى أي مكان. لكن البلاغ في GitHub **علني**، فاحذف من البرنامج والخرج ما لا تريد نشره: مسارات فيها اسمك، وأسرار في متغيرات البيئة، وبيانات حقيقية.
+**Privacy:** the compiler sends nothing anywhere. But a report on GitHub is **public**, so remove from the program and the output whatever you do not want published: paths with your name in them, secrets in environment variables, and real data.
 
-## ما هو معروف (لا يحتاج بلاغاً)
+## What is already known (no report needed)
 
-| المعروف | التفصيل |
+| Known | Details |
 |---|---|
-| لينكس x86_64 وحده، وglibc 2.35 أو أحدث | لا ماك ولا ويندوز ولا ARM ولا توزيعات musl، ولا في 1.0 |
-| الرخصة | [رخصة ميم](/license/) (الإصدار 1.0)، ونصها ضمن الحزمة: في مجلد المجمّع منذ 0.9.1 (`LICENSE` و`LICENSE.en`)، وفي حزمتي المحرر منذ 0.4.0 (`/usr/share/doc/meem-editor/`) ونافذة «حول» |
-| AppImage لا يسجّل نوع الملفات في النظام | لا أيقونة لملفات `.م` ولا ربط بالمحرر إلا بحزمة deb |
-| ترتيب النصوص بنقاط الترميز | لا ترتيب معجمي عربي |
-| لا `اتحاد` غير موسوم، ولا حساب عناوين على المؤشر، ولا تعدد أشكال حركي | بعد 1.0 (والمعمّم والتعداد بحمولة موجودان منذ 0.15–0.16) |
-| لا JSON ولا شبكة ولا تشغيل أوامر في المكتبة | لا قبل 1.0، و`خارجي` إلى C متاح |
-| النص المسمّى في حلقة طويلة يبقى حتى الخروج إن لم يُحرَّر | المؤقت بلا اسم يُحرَّر وحده منذ 0.13.0؛ والمسمّى يذكره `--warn-unproven` (`E0471`)، و`خاتمه حرر(ن)` يعيده ([الذاكرة في الحلقات الطويلة](/learn/memory/)) |
-| الملف المبني بلا كاشف | الاستعمال بعد التحرير عبر اسم آخر فيه سلوك غير معرَّف (ناتج قديم أو نفايات)، والتحرير المزدوج عبر اسم آخر يُسقطه. يكشفهما التشغيل المباشر و`meem build --debug` |
-| نمو `ن += ذيل` يترك المخزن القديم | تسرب محدود موثَّق: نحو لوغاريتم الطول للأساس 2 من المخازن، مجموعها نحو ضعفي الطول النهائي |
-| `حرر` لا يتبع ما في داخل الحاوية | قائمة قوائم، أو قائمة نصوص من `تقسيم`: للبنى المتداخلة الساحة |
-| الكاشف أبطأ | التشغيل المباشر من 0% إلى 32% أبطأ من `--release` في برامج القياس، وما يُحرَّر في وضعه لا يُعاد إلى النظام |
-| سلسلة استدعاء أعمق من 2000 إلى 3000 دالة متتابعة | خطأ ترجمة `E0385` «أعقد مما يدعمه المجمّع» (لا انهيار)، وهو حدّ موثَّق يبقى |
-| الملف الضخم بطيء الترجمة | 50 ألف سطر (5000 دالة): `--check` في 8 ث، والتشغيل أو البناء في 66 ث و1.4 غ.ب ذاكرة |
-| لا حدّ للمعالج والذاكرة في المجمّع | البرنامج يعمل بصلاحيات المستخدم كاملة ([ما يستطيعه البرنامج على جهازك](/docs/language/security/))؛ والخيارات `--no-system` و`--no-ffi` و`--no-unsafe` تقيّده |
-| أُصلح في 0.11 إلى 0.17.3 | القراءة سطراً سطراً والملفات الثنائية (0.14)؛ ونقر ملف `.م` مرتين في مديري الملفات المبنيين على GIO (GNOME) يعرفه نوع `text/x-meem` منذ محرر ميم 0.5.0؛ و`==` على تعداد بحمولة بلا `يحقق قابل_للمساواة` كان يرجع `خطاء` صامتاً وصار `E0536` (0.17.3) |
-| أُصلح في 0.10.0 | السقوط باستعمال قائمة أو قاموس بعد `حرر` (صار `E0428`)، والنسخ الخفية من العروض |
-| أُصلح بعد 0.8.0 | نص لا تتسع له الذاكرة كان يُسقط البرنامج (صار «نفدت الذاكرة» `E0427`)، وسلسلة الاستدعاء العميقة جداً كانت «خطأ داخلي» |
+| Linux x86_64 only, and glibc 2.35 or newer | No macOS, Windows, ARM or musl distributions, and not in 1.0 either |
+| The licence | The [Meem License](/license/) (version 1.0), and its text is inside the package: in the compiler's folder since 0.9.1 (`LICENSE` and `LICENSE.en`), and in both editor packages since 0.4.0 (`/usr/share/doc/meem-editor/`) and the «About» window |
+| The AppImage does not register the file type with the system | No icon for `.م` files and no association with the editor, except with the deb package |
+| Strings are sorted by code point | No Arabic dictionary order |
+| No untagged `اتحاد` (union), no pointer arithmetic, and no dynamic polymorphism | After 1.0 (generics and enums with a payload exist since 0.15–0.16) |
+| No JSON, networking or running commands in the library | Not before 1.0, and `خارجي` to C is available |
+| A named string in a long loop stays until exit if it is not freed | A temporary without a name is freed by itself since 0.13.0; a named one is mentioned by `--warn-unproven` (`E0471`), and `خاتمه حرر(ن)` gives it back ([memory in long loops](/learn/memory/)) |
+| A built file without the detector | Use after free through another name is undefined behaviour in it (old output or garbage), and a double free through another name crashes it. A direct run and `meem build --debug` catch both |
+| Growing with `ن += ذيل` leaves the old buffer behind | A documented, bounded leak: about the base-2 logarithm of the length in buffers, totalling about twice the final length |
+| `حرر` does not follow what is inside a container | A list of lists, or a list of strings from `تقسيم`: use an arena for nested structures |
+| The detector is slower | A direct run is 0% to 32% slower than `--release` on the benchmark programs, and memory freed in its mode is not returned to the system |
+| A call chain deeper than 2000 to 3000 consecutive functions | Compile error `E0385` «أعقد مما يدعمه المجمّع» (more complex than the compiler supports), not a crash; a documented limit that stays |
+| A huge file is slow to compile | 50 thousand lines (5000 functions): `--check` in 8 s, and running or building in 66 s with 1.4 GB of memory |
+| No CPU or memory limit in the compiler | A program runs with the user's full permissions ([what a program can do on your machine](/docs/language/security/)); the options `--no-system`, `--no-ffi` and `--no-unsafe` restrict it |
+| Fixed in 0.11 to 0.17.3 | Line-by-line reading and binary files (0.14); double-clicking a `.م` file in GIO-based file managers (GNOME) is recognised as `text/x-meem` since Meem editor 0.5.0; and `==` on an enum with a payload without `يحقق قابل_للمساواة` used to return `خطاء` silently and is now `E0536` (0.17.3) |
+| Fixed in 0.10.0 | The crash from using a list or dictionary after `حرر` (now `E0428`), and the hidden copies from views |
+| Fixed after 0.8.0 | A string too big for memory used to crash the program (now «نفدت الذاكرة», out of memory, `E0427`), and a very deep call chain used to be an «internal error» |
 
-## متى تصدر 1.0
+## When 1.0 comes
 
-تصدر 1.0 حين تتحقق هذه كلها:
+1.0 comes when all of these hold:
 
-1. **أربعة أسابيع على الأقل** بعد الإصدار التجريبي القادم.
-2. **خمسة مجرّبين على الأقل** غير صاحب المشروع.
-3. **ثلاث توزيعات على الأقل** جُرّبت عليها الحزمة.
-4. **لا بلاغ مفتوح من الأولوية العليا أو العالية** (`[داخلي]` و`[سقوط]` و`[ناتج]` و`[بناء]`).
+1. **At least four weeks** after the next beta release.
+2. **At least five testers** besides the project's owner.
+3. **At least three distributions** on which the package was tried.
+4. **No open report of top or high priority** (`[داخلي]`, `[سقوط]`, `[ناتج]` and `[بناء]`).

@@ -1,6 +1,6 @@
 ---
-title: "الوثائق المرجعية"
-description: "مرجع لغة ميم 0.17 من الكتاب المرجعي: اللغة، والمكتبة القياسية، والأخطاء، والأدوات، والذاكرة، والترحيل."
+title: "Reference documentation"
+description: "The reference for the Meem language 0.17, from the reference handbook: the language, the standard library, errors, tools, memory and migration."
 ---
 
 import VersionBanner from '../../../components/VersionBanner.astro';
@@ -8,30 +8,32 @@ import hb from '../../../generated/handbook.json';
 
 <VersionBanner />
 
-## الهدف
+## Goal
 
-المرجع الكامل للغة ميم. مصدره الوحيد **الكتاب المرجعي** في مستودع المجمّع (`docs/handbook/`، الإيداع <code dir="ltr">{hb.source.commit.slice(0, 7)}</code>). ولتتعلّم من الصفر ابدأ بـ [تعلّم ميم](/learn/).
+The complete reference for the Meem language. Its only source is the **reference handbook** in the compiler repository (`docs/handbook/`, commit <code dir="ltr">{hb.source.commit.slice(0, 7)}</code>). To learn from scratch, start with [Learn Meem](/learn/).
 
-## الأقسام
+The handbook is written in Arabic. The pages generated from it are shown in Arabic on this English site, with a notice, until they are translated; the pages written for the site itself (understanding Meem, coming from another language, the quick references) are in English.
 
-| القسم | ما فيه |
+## Sections
+
+| Section | What it holds |
 |---|---|
-| [افهم ميم](/docs/understand/capabilities/) | ماذا تستطيع ميم وما لا تستطيع، والذاكرة، والأخطاء، و«خطر»، والمقارنة بـ C وZig: صفحات قصيرة بأمثلة مشغَّلة |
-| [من لغة أخرى](/docs/from/c/) | ما يقابل مفاهيم [C](/docs/from/c/) و[Python](/docs/from/python/) و[Zig](/docs/from/zig/) في ميم |
-| [مراجع سريعة](/docs/reference/) | [فهرس المرجع](/docs/reference/) (الكلمات والأنواع والمدمجات والوحدات)، و[ورقة الغش](/docs/cheatsheet/)، و[الحجز والأداء](/docs/stdlib/allocation/) |
-| [اللغة](/docs/language/lexicon/) | المفردات، الأنواع، التعابير، العبارات، الدوال، الهياكل، الوحدات، الطبقة المنخفضة، استدعاء C، ما يستطيعه البرنامج، التعداد، معالجة الأخطاء، المعمّم والسمات |
-| [الذاكرة اليدوية](/docs/memory/) | المخصصات و`خاتمه`: مدخل مبسّط ثم المرجع |
-| [المكتبة القياسية](/docs/stdlib/) | المدمجات والوحدات (ومنها `مجموعات`)، بمثال لكل دالة |
-| [الأخطاء](/docs/errors/catalog/) | فهرس كل رسالة، والأخطاء الشائعة بسببها وإصلاحها |
-| [الأدوات](/docs/tools/options/) | خيارات سطر الأوامر، ومخطط خرج `--check --json` |
-| [الترحيل](/docs/migration/to-0-17/) | [سجل التغييرات](/docs/changelog/)، والترحيل إصداراً إصداراً من [0.16 إلى 0.17](/docs/migration/to-0-17/) حتى [0.9 إلى 0.10](/docs/migration/to-0-10/)، و[من 0.7 إلى 0.8](/docs/migration/to-0-8/)، ومن [0.6 إلى 0.7](/docs/migration/)، و[إلى معالجة الأخطاء](/docs/migration/errors/): ما تغيّر وما قد يكسر |
-| [المصطلحات](/docs/glossary/) | المصطلح العربي ومقابله ومعناه |
+| [Understand Meem](/docs/understand/capabilities/) | What Meem can and cannot do, memory, errors, «خطر», and the comparison with C and Zig: short pages with examples that were run |
+| [Coming from another language](/docs/from/c/) | What corresponds to the concepts of [C](/docs/from/c/), [Python](/docs/from/python/) and [Zig](/docs/from/zig/) in Meem |
+| [Quick references](/docs/reference/) | [The reference index](/docs/reference/) (keywords, types, builtins and modules), the [cheat sheet](/docs/cheatsheet/), and [allocation and performance](/docs/stdlib/allocation/) |
+| [The language](/docs/language/lexicon/) | Lexicon, types, expressions, statements, functions, structs, modules, the low-level layer, calling C, what a program can do, enums, error handling, generics and traits |
+| [Manual memory](/docs/memory/) | Allocators and `خاتمه`: a simple introduction, then the reference |
+| [Standard library](/docs/stdlib/) | The builtins and modules (including `مجموعات`, collections), with an example for each function |
+| [Errors](/docs/errors/catalog/) | A catalog of every message, and the common errors with their causes and fixes |
+| [Tools](/docs/tools/options/) | Command-line options, and the schema of the `--check --json` output |
+| [Migration](/docs/migration/to-0-17/) | [The changelog](/docs/changelog/), and migration release by release, from [0.16 to 0.17](/docs/migration/to-0-17/) back to [0.9 to 0.10](/docs/migration/to-0-10/), [from 0.7 to 0.8](/docs/migration/to-0-8/), [from 0.6 to 0.7](/docs/migration/), and [to error handling](/docs/migration/errors/): what changed and what may break |
+| [Glossary](/docs/glossary/) | Each Arabic term, its English equivalent, and its meaning |
 
-## الإصدارات
+## Releases
 
-يصف الكتاب الإصدار 0.17.3: الأعداد بأحجامها، والنوع الاختياري، والصفوف، والتعداد بحمولة، والمعمّم والسمات، ومكتبة `مجموعات`، والقراءة والكتابة سطراً سطراً، والتسريب المؤكد `E0472` خطأ ترجمة، وسياسة التحذيرات الجديدة. وكل ما أُضيف موسوم بإصداره («منذ 0.12.0» مثلاً)، وما لم يُنفَّذ بعد موسوم «مخطط». التنزيل الحالي على هذا الموقع 0.17.3، وما تغيّر بعد 0.10.0 إصداراً إصداراً في [صفحات الترحيل](/docs/migration/to-0-17/).
+The handbook describes release 0.17.3: sized numbers, the optional type, tuples, enums with a payload, generics and traits, the `مجموعات` (collections) library, line-by-line reading and writing, the confirmed leak `E0472` as a compile error, and the new warning policy. Everything added is marked with its release («منذ 0.12.0», since 0.12.0, for example), and what is not implemented yet is marked «مخطط» (planned). The current download on this site is 0.17.3, and what changed after 0.10.0, release by release, is in [the migration pages](/docs/migration/to-0-17/).
 
-## صفحات من خارج الكتاب
+## Pages from outside the handbook
 
-- [البناء: `meem build`](/docs/build/) و[الأداء](/docs/performance/) و[سجل التغييرات القديم](/docs/whats-new/): من وثائق أخرى في مستودع المجمّع، تصف 0.6.
-- [العدّ المرجعي](/docs/memory/refcount/): صفحة تاريخية تصف 0.6 وما قبله.
+- [Building: `meem build`](/docs/build/), [performance](/docs/performance/) and [the old changelog](/docs/whats-new/): from other documents in the compiler repository, describing 0.6.
+- [Reference counting](/docs/memory/refcount/): a historical page describing 0.6 and earlier.

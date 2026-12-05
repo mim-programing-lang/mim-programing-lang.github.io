@@ -1,7 +1,7 @@
 ---
-title: "14. الذاكرة في الحلقات الطويلة"
-description: "الذاكرة في الحلقات الطويلة: «خاتمه حرر» تعيد ما تبنيه في كل دورة، والنص المؤقت الذي لا تسنده يعود وحده، و--debug-mem يكشف ما بقي."
-keywords: ["ذاكرة", "ادارة الذاكرة", "حرر", "خاتمه", "تحرير"]
+title: "14. Memory in long loops"
+description: "Memory in long loops: «خاتمه حرر» gives back what you build in each round, a temporary string you do not assign returns on its own, and --debug-mem reveals what was left."
+keywords: ["memory", "memory management", "free", "loop", "حرر", "خاتمه"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,19 +14,19 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تطبّق [القواعد الثلاث](/learn/memory-basics/) في الحلقات الطويلة: ما يُبنى في كل دورة يُحرَّر في آخرها.
+To apply the [three rules](/learn/memory-basics/) in long loops: what is built in each round is freed at its end.
 
-## الشرح
+## Explanation
 
-كل نص تبنيه، وكل قائمة وقاموس، يأخذ مكاناً في الذاكرة من **مخصص**، وهو ما تُحجز منه الذاكرة وتُعاد إليه. وفي الحلقات:
+Every string you build, and every list and dictionary, takes a place in memory from an **allocator**, which is where memory is taken from and given back to. In loops:
 
-1. ما تبنيه (نص بـ`+` أو `نص(...)`، قائمة، قاموس) يبقى حتى نهاية البرنامج إن لم تحرره، ثم يعود كله عند الخروج. وفي برنامج قصير لا ضرر في ذلك.
-2. نص تبنيه **وتسنده إلى متغير داخل حلقة طويلة** حرّره بـ`خاتمه حرر(الاسم)` بعد إنشائه، فيعود في آخر كل دورة. (`حرر(س)` تعيد المكان فوراً، و`خاتمه جملة` تؤجّل الجملة إلى الخروج من الكتلة.)
-3. نص تبنيه **ولا تسنده** إلى متغير، بل تمرّره مباشرة إلى `اطبع` أو `طول` أو مقارنة، يعود وحده بعد استعماله (منذ 0.8.0): `اطبع("سطر " + نص(ع))` لا يحتاج `حرر`.
+1. What you build (a string with `+` or `نص(...)`, a list, a dictionary) stays until the end of the program if you do not free it, then it all returns on exit. In a short program that does no harm.
+2. A string you build **and assign to a variable inside a long loop**: free it with `خاتمه حرر(الاسم)` right after creating it, and it returns at the end of each round. (`حرر(س)` gives the space back immediately, and `خاتمه جملة` defers the statement until the block exits.)
+3. A string you build **and do not assign** to a variable, but pass straight to `اطبع`, `طول` or a comparison, returns on its own after use (since 0.8.0): `اطبع("سطر " + نص(ع))` needs no `حرر`.
 
-لترى ما بقي، شغّل البرنامج بالخيار `--debug-mem`: يطبع في آخره كل سطر حجز ولم يُحرَّر، بعدد كتله وحجمها، الأكبر أولاً. هذا البرنامج يبني ألف نص في حلقة بلا `حرر`:
+To see what was left, run the program with the `--debug-mem` option: at the end it prints every line that allocated and did not free, with its number of blocks and their size, largest first. This program builds a thousand strings in a loop without `حرر`:
 
 ```ميم nocheck
 ا = "س"
@@ -34,7 +34,7 @@ import NextLesson from '../../../components/NextLesson.astro';
     ن = "سطر " + نص(ع)
 ```
 
-وما يطبعه `meem برنامج.م --debug-mem` في آخره (من الكتاب المرجعي):
+And what `meem برنامج.م --debug-mem` prints at its end (from the reference handbook):
 
 ```text
 [ذاكرة] معلومة: كتل لم تُحرَّر من الافتراضي: 1000 (26890 بايت)، تعود للنظام عند الخروج
@@ -42,26 +42,28 @@ import NextLesson from '../../../components/NextLesson.astro';
   تلميح: الحجز المتكرر في سطر واحد (حلقة في الغالب) يُعاد بـ خاتمه حرر(...) بعد إنشائه، أو بساحة للمرحلة
 ```
 
-## المثال
+The report says, in Arabic: 1000 blocks (26890 bytes) were not freed from the default allocator and return to the system on exit; all of them come from line 3; and a hint that allocation repeated on one line (usually a loop) is given back with `خاتمه حرر(...)` after creation, or with an arena for the phase.
+
+## Example
 
 <HBExample id="learn/README.md#13" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-نسيان التحرير في حلقة طويلة يرفع ذروة استهلاك الذاكرة، ويكشفها الخيار `--debug-mem` بالسطر، ويذكرها `--warn-unproven` قبل التشغيل («لا دليل على تحرير»، [E0471](/docs/errors/catalog/#E0471)). وداخل دالة، نص محلي لا يُحرَّر ولا يُرجَع خطأ ترجمة [E0472](/docs/errors/catalog/#E0472). واستعمال نص بعد تحريره يكشفه الكاشف (يعمل افتراضياً حين تشغّل `meem برنامج.م`) خطأ تشغيل بسطره. وتحرير القيمة نفسها مرتين خطأ:
+Forgetting to free in a long loop raises the program's peak memory use, and the `--debug-mem` option reveals it by line, and `--warn-unproven` mentions it before running («لا دليل على تحرير», no proof of freeing, [E0471](/docs/errors/catalog/#E0471)). Inside a function, a local string that is neither freed nor returned is compile error [E0472](/docs/errors/catalog/#E0472). Using a string after freeing it is caught by the detector (on by default when you run `meem برنامج.م`) as a runtime error with its line. And freeing the same value twice is an error:
 
-<HBExample id="errors/common.md#31" label="يسبب الخطأ" section="تحرير مرتين" />
+<HBExample id="errors/common.md#31" label="Causes the error" section="تحرير مرتين" />
 
-<HBExample id="errors/common.md#32" label="يصلحه" section="تحرير مرتين" />
+<HBExample id="errors/common.md#32" label="Fixes it" section="تحرير مرتين" />
 
-## تمرين
+## Exercise
 
-ابنِ ألف نص في حلقة («سطر» ورقمه) واجمع أطوالها، وحرّر كل نص في آخر دورته بـ `خاتمه حرر`. شغّله بـ `--debug-mem`: إن لم يطبع تقرير ذاكرة فلا شيء باقٍ.
+Build a thousand strings in a loop («سطر» and its number) and add up their lengths, freeing each string at the end of its round with `خاتمه حرر`. Run it with `--debug-mem`: if it prints no memory report, nothing was left.
 
-<Solution file="lessons/13_حل.م" title="الحل" />
+<Solution file="lessons/13_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الدرس 10: ثلاث قواعد](/learn/memory-basics/) · [الذاكرة اليدوية](/docs/memory/) · [مرجع الذاكرة](/docs/memory/reference/)
+[Lesson 10: three rules](/learn/memory-basics/) · [Manual memory](/docs/memory/) · [Memory reference](/docs/memory/reference/)
 
 <NextLesson />

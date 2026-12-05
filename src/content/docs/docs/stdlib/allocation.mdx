@@ -1,47 +1,47 @@
 ---
-title: "الحجز والأداء في المدمجات"
-description: "ما يحجزه كل نوع من العمليات في ميم (مقيساً على 0.10.0)، ومن يحرّره، وما يبقى بلا محرِّر (نمو +=)، وملاحظات الأداء، من قياسات مستودع المجمّع."
-keywords: ["حجز", "ذاكرة", "اداء", "عرض", "جزء", "تقسيم", "مفاتيح", "حرر"]
+title: "Allocation and performance of builtins"
+description: "What each kind of operation allocates in Meem (measured on 0.10.0), who frees it, what is left with nobody to free it (growing with +=), and notes on performance, from measurements in the compiler repository."
+keywords: ["allocation", "memory", "performance", "view", "split", "keys", "free", "جزء", "تقسيم"]
 ---
 
 import AllocationNotes from '../../../../components/AllocationNotes.astro';
 
-مصدر هذه الصفحة جدول «الحجز دون ذكر مخصص» في تقرير التوجّه 0.9.1 بمستودع المجمّع، أعدنا قياسه على 0.10.0 بالطريقة نفسها: كل عملية في برنامج مستقل، مئة مرة، تحت `--debug-mem`. والقاعدة في 0.10.0: لا حجز إلا ما تراه في الشيفرة (مدمجة تبني شيئاً، أو `+`، أو قيمة حرفية)، والاستثناء الوحيد نمو `+=`، وهي باقية في 0.17.1.
+This page comes from the «allocation without naming an allocator» table in the direction 0.9.1 report in the compiler repository, which we measured again on 0.10.0 in the same way: each operation in its own program, a hundred times, under `--debug-mem`. The rule in 0.10.0: nothing is allocated except what you see in the code (a builtin that builds something, `+`, or a literal), and the only exception is growing with `+=`; it still holds in 0.17.1.
 
-**لم يُعَد هذا القياس على 0.17.1.** وما تغيّر بعد 0.10.0 بنص ملاحظات الإصدارات: منذ 0.13.0 يحرر المجمّع المؤقتات (ما لا اسم له) في كل موضع آمن، و`احذف` من القاموس ترجع القيمة المحذوفة؛ ومنذ 0.14.0 الحجز المحلي في دالة الذي لا يُحرَّر ولا يخرج منها خطأ ترجمة [E0472](/docs/errors/catalog/#E0472). و`عدد()` و`كسر()` في الجدول صارتا `حلل(ن, عدد64)` و`حلل(ن, كسر64)` منذ 0.12.0، ولم تُقس على العرض.
+## Who allocates, and who frees
 
-## من يحجز، ومن يحرّر
-
-| العملية | كم كتلة | من يحرّر |
+| Operation | Blocks | Who frees |
 |---|---|---|
-| `س = "ا" + نص(ع)` | 1 | أنت (`حرر(س)` أو ساحة). وممنوع في وحدة `بلا_افتراضي` |
-| دمج نصين يُمرَّر مباشرة إلى `اطبع` أو مقارنة | 0 | يُحرَّر وحده |
-| `نص(ع)`، `دمج_نصوص`، `قص`، `استبدال`، `حروف_كبيرة`، `رياضيات.نسق`، `اقرأ()`، `اقرأ_ملف` | 1 | أنت |
-| قائمة حرفية `[ع, ع]`، و`نسخ(ق)` | 2 (رأس وبيانات) | أنت |
-| قاموس حرفي `{"ك": ع}` | 4 | أنت |
-| قائمة قوائم `[[ع], [ع]]` | 6، و`حرر` الخارجية يترك 4 | أنت، عميقاً بيدك |
-| `تقسيم("ا,ب,ج", ",")` | 5 (القائمة و3 نصوص) | أنت، و`حرر(القائمة)` لا يحرّر نصوصها |
-| `مفاتيح(د)` | قائمة ونسخة لكل مفتاح | أنت |
-| `قيم(د)`، `نظام.وسائط()` | 2 | أنت |
-| إدراج مفتاح نصي جديد في قاموس | نسخة من المفتاح | القاموس، عند `احذف` أو `حرر` |
-| `ن += "ب"` متكرراً | يكبر بالتضاعف | **لا أحد:** المخزن القديم يبقى (مئة إلحاق تركت 4 مخازن) |
-| `د["ا"] = [ع]` فوق قائمة سابقة | 2 | أنت، قبل الإسناد (وإلا تسرّبت السابقة) |
-| عرض إلى `طول`، `==`، `<`، الفهرسة، `لكل`، مفتاح قاموس، `يوجد`، `عدد()`، `كسر()`، `يحوي`، `بحث`، `يبدأ_بـ` | 0 | — |
+| `س = "ا" + نص(ع)` | 1 | You (`حرر(س)` or an arena). Forbidden in a `بلا_افتراضي` module |
+| Joining two strings passed straight to `اطبع` or a comparison | 0 | Freed on its own |
+| `نص(ع)`, `دمج_نصوص`, `قص`, `استبدال`, `حروف_كبيرة`, `رياضيات.نسق`, `اقرأ()`, `اقرأ_ملف` | 1 | You |
+| A literal list `[ع, ع]`, and `نسخ(ق)` | 2 (header and data) | You |
+| A literal dictionary `{"ك": ع}` | 4 | You |
+| A list of lists `[[ع], [ع]]` | 6, and `حرر` on the outer list leaves 4 | You, deeply, by hand |
+| `تقسيم("ا,ب,ج", ",")` | 5 (the list and 3 strings) | You, and `حرر(the list)` does not free its strings |
+| `مفاتيح(د)` | a list and a copy of each key | You |
+| `قيم(د)`, `نظام.وسائط()` | 2 | You |
+| Inserting a new string key into a dictionary | a copy of the key | The dictionary, on `احذف` or `حرر` |
+| Repeated `ن += "ب"` | grows by doubling | **Nobody:** the old buffer stays (a hundred appends left 4 buffers) |
+| `د["ا"] = [ع]` over an earlier list | 2 | You, before the assignment (otherwise the earlier one leaks) |
+| A view passed to `طول`, `==`, `<`, indexing, `لكل`, a dictionary key, `يوجد`, `عدد()`, `كسر()`, `يحوي`, `بحث`, `يبدأ_بـ` | 0 | — |
 
-«العرض» ناتج `جزء` و`قص_الفراغات` و`مسارات.الامتداد` و`مسارات.المجلد` و`مسارات.اسم_الملف`: نص على بايتات نص آخر بلا نسخ، يعيش بعمر نصه الأصل. **وفي 0.9.1 كان** تمرير العرض إلى العمليات في الصف الأخير يحجز نسخة لا تُعاد في كل مرة (أبقى سطر واحد في [لعبة إكس-أو](/learn/projects/tictactoe/) 1.1 مليون كتلة حتى الخروج). أُزيل ذلك في 0.10.0: القياس نفسه يعطي 0 كتلة.
+A «view» is the result of `جزء`, `قص_الفراغات`, `مسارات.الامتداد`, `مسارات.المجلد` and `مسارات.اسم_الملف`: a string on the bytes of another string, with no copying, living as long as its original string. **In 0.9.1**, passing a view to the operations in the last row allocated a copy that was never given back, every time (one line in [tic-tac-toe](/learn/projects/tictactoe/) kept 1.1 million blocks until exit). That was removed in 0.10.0: the same measurement gives 0 blocks.
 
-**كيف تعرف:** `--debug-mem` يذكر السطر وعدد الكتل، لا العملية.
+**This measurement has not been redone on 0.17.1.** What changed after 0.10.0, in the words of the release notes: since 0.13.0 the compiler frees temporaries (anything without a name) wherever it is safe, and `احذف` (delete) on a dictionary returns the removed value; since 0.14.0 a local allocation in a function that is neither freed nor passed out of it is compile error [E0472](/docs/errors/catalog/#E0472). `عدد()` and `كسر()` in the table became `حلل(ن, عدد64)` and `حلل(ن, كسر64)` in 0.12.0, and were not measured on a view.
 
-## ملاحظات الأداء
+**How to tell:** `--debug-mem` names the line and the number of blocks, not the operation.
 
-- **فهرسة النص بالحرف `ن[ف]`** تمرّ على النص من أوله في كل نداء: 20 ألف فهرسة في 2.2 ث على نص واحد في 0.9.1 (و1.74 ث بدل 2.56 في قياس 0.11.0). و`لكل ح في ن` تمرّ عليه مرة واحدة.
-- **البناء الساكن الافتراضي (musl)** أبطأ من `--dynamic` (glibc) بـ 1.2 إلى 1.6 مرة في البرامج الكثيرة الحجز.
-- **الكاشف**، وهو افتراضي في التشغيل المباشر منذ 0.10.0، أبطأ من `--release` بـ 0% إلى 32% على برامج القياس في مستودع المجمّع، وما يُحرَّر في وضعه لا يُعاد إلى النظام. فبرنامج طويل العمل يحرّر كثيراً يُشغَّل بـ `--release` أو يُبنى بـ `meem build`.
+## Notes on performance
 
-## لكل مدمجة
+- **Indexing a string by character, `ن[ف]`,** goes through the string from its start on every call: 20 thousand indexings took 2.2 s on one string in 0.9.1 (and 1.74 s instead of 2.56 in the 0.11.0 measurement). `لكل ح في ن` goes through it once.
+- **The default static build (musl)** is slower than `--dynamic` (glibc) by 1.2 to 1.6 times in allocation-heavy programs.
+- **The detector**, which has been on by default in a direct run since 0.10.0, is 0% to 32% slower than `--release` on the benchmark programs in the compiler repository, and memory freed in its mode is not returned to the system. So a long-running program that frees a lot is run with `--release` or built with `meem build`.
+
+## For each builtin
 
 <AllocationNotes />
 
-## اقرأ أيضاً
+## See also
 
-[الذاكرة في ميم](/docs/understand/memory/) · [المدمجات](/docs/stdlib/builtins/) · [فهرس المرجع](/docs/reference/)
+[Memory in Meem](/docs/understand/memory/) · [Builtins](/docs/stdlib/builtins/) · [Reference index](/docs/reference/)

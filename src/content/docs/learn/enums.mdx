@@ -1,7 +1,7 @@
 ---
-title: "15. التعداد"
-description: "عرّف تعداداً بأسماء ثابتة، ومرّ عليه بـ«لكل»، وعالج كل أعضائه في «حالات»."
-keywords: ["تعداد", "تعدادات", "حالات", "حاله", "عضو"]
+title: "15. Enums"
+description: "Define an enum of fixed names, go through it with «لكل», and handle all its members in «حالات»."
+keywords: ["enum", "enums", "match", "case", "member", "تعداد", "حالات"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -15,39 +15,39 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تعرّف تعداداً لقيم ثابتة معروفة (الفصول، الاتجاهات، حالات لعبة)، وتعالج كل قيمه بـ `حالات`.
+To define an enum for a known set of fixed values (seasons, directions, the states of a game), and to handle all its values with `حالات` (match).
 
-## الشرح
+## Explanation
 
-- `تعداد الاسم:` في المستوى الأعلى، ثم عضو في كل سطر. الاسم نوع جديد، والعضو يُكتب `الاسم.العضو`.
-- رقم العضو موضعه من 0، و`عدد64(العضو)` يعطيه.
-- `لكل ف في فصل:` تمرّ على الأعضاء بترتيبها.
-- `حالات` على التعداد يجب أن تذكر كل عضو، أو تضيف `حاله _:` لما بقي. نسيان عضو خطأ ترجمة، فلا تفوتك حالة.
+- `تعداد الاسم:` (enum) at the top level, then one member per line. The name is a new type, and a member is written `الاسم.العضو`.
+- A member's number is its position from 0, and `عدد64(العضو)` gives it.
+- `لكل ف في فصل:` goes through the members in order.
+- `حالات` on an enum must name every member, or add `حاله _:` for the rest. Forgetting a member is a compile error, so no case slips past you.
 
-<Example file="lessons/14_تعداد.م" title="الفصول الأربعة" />
+<Example file="lessons/14_تعداد.م" title="The four seasons" />
 
-**التعداد بحمولة** (منذ 0.15.0): للعضو حقول بين قوسين، فيحمل كل عضو بياناته، و`حاله شكل.دائرة(نق):` في `حالات` تفكّها بأسمائها. الشرح في [التعداد](/docs/language/enums/):
+**Enums with a payload** (since 0.15.0): a member has fields in parentheses, so each member carries its own data, and `حاله شكل.دائرة(نق):` in `حالات` unpacks them by name. Details in [enums](/docs/language/enums/):
 
 <HBExample id="language/12-enums.md#5" section="التعداد" />
 
-## تمرين
+## Exercise
 
-إشارة مرور: تعداد `اشارة` (أحمر، أصفر، أخضر)، ودالة `التالية` تعطي الإشارة بعدها (أحمر ← أخضر ← أصفر ← أحمر). اطبع خمس خطوات تبدأ من الأحمر.
+A traffic light: an enum `اشارة` (أحمر red, أصفر yellow, أخضر green), and a function `التالية` that gives the next light (red ← green ← yellow ← red). Print five steps starting from red.
 
-<Solution file="lessons/14_حل.م" title="الحل" />
+<Solution file="lessons/14_حل.م" title="Solution" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-`حالات` لا تذكر كل الأعضاء:
+A `حالات` that does not name every member:
 
-<Example file="lessons/14_ناقصة.م" title="يسبب الخطأ" />
+<Example file="lessons/14_ناقصة.م" title="Causes the error" />
 
-والإصلاح: اذكر `حاله اتجاه.جنوب:`، أو أضف `حاله _:` لما بقي.
+The fix: add `حاله اتجاه.جنوب:`, or add `حاله _:` for the rest.
 
-## اقرأ أيضاً
+## See also
 
-[التعداد في المرجع](/docs/language/enums/) · [العبارات: حالات](/docs/language/statements/)
+[Enums in the reference](/docs/language/enums/) · [Statements: حالات](/docs/language/statements/)
 
 <NextLesson />

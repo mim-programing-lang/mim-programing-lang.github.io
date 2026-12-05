@@ -1,50 +1,50 @@
 ---
-title: "ابدأ من Python"
-description: "لمبرمج بايثون: ما يتشابه (المسافة البادئة والحلقات والقوائم والقواميس) وما يختلف في ميم (الأنواع الثابتة والقسمة والأخطاء والذاكرة)."
-keywords: ["بايثون", "python", "من بايثون", "مسافة بادئة", "انواع", "قسمة", "استثناءات"]
+title: "Coming from Python"
+description: "For Python programmers: what is similar (indentation, loops, lists and dictionaries) and what is different in Meem (static types, division, errors and memory)."
+keywords: ["python", "from python", "indentation", "types", "division", "exceptions"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import HBExample from '../../../../components/HBExample.astro';
 
-ستجد في ميم أشياء مألوفة: الكتل بالمسافة البادئة بعد `:`، و`لكل ... في`، والقوائم والقواميس بترتيب الإدراج. والفروق الكبيرة: الأنواع ثابتة تُفحص قبل التشغيل، والبرنامج يُترجم إلى ملف تنفيذي، والأخطاء قيم لا استثناءات، والذاكرة يدوية.
+You will find familiar things in Meem: blocks by indentation after `:`, `لكل ... في` (for ... in), and lists and dictionaries in insertion order. The big differences: types are static and checked before the program runs, the program is compiled to an executable, errors are values rather than exceptions, and memory is manual.
 
-## ما يقابل ماذا
+## What corresponds to what
 
-| في بايثون | في ميم |
+| In Python | In Meem |
 |---|---|
 | `if` / `elif` / `else` | `اذا` / `غير ذلك اذا` / `غير ذلك` |
 | `for x in range(1, 11):` | `لكل س في مدى(1, 11):` |
-| `while` و`break` و`continue` | `طالما` و`توقف` و`تجاوز` |
-| `def f(x: int) -> int:` | `داله ف(س عدد64) عدد64:` (الأنواع إلزامية، والأعداد بأحجامها) |
-| `list` و`dict` | `قائمة[نوع]` (نوع واحد) و`قاموس[مفتاح, قيمة]` |
-| `class` بحقول | `هيكل` بحقول، والدوال تأخذه معاملاً (لا طرائق) |
-| `import math` ثم `math.sqrt` | `استورد رياضيات` ثم `رياضيات.جذر` |
-| `print(a, b)` | `اطبع(ا, ب)`: **بلا مسافة** بين القيم؛ اكتبها أنت |
-| `try` / `except` | `!نوع` و`جرّب` و`والا` |
-| `None` و`Optional[int]` | `لاشيء` في نوع اختياري: `عدد64؟`، `نص؟` (منذ 0.11.0)، يُفحص قبل الاستعمال |
-| `return a, b` | صف: `داله ف() (ا عدد64, ب عدد64):` و`ا, ب = ف()` (منذ 0.14.0) |
+| `while`, `break` and `continue` | `طالما`, `توقف` and `تجاوز` |
+| `def f(x: int) -> int:` | `داله ف(س عدد64) عدد64:` (types are mandatory, and numbers have sizes) |
+| `list` and `dict` | `قائمة[نوع]` (one type) and `قاموس[مفتاح, قيمة]` |
+| a `class` with fields | a `هيكل` with fields, and functions take it as a parameter (no methods) |
+| `import math` then `math.sqrt` | `استورد رياضيات` then `رياضيات.جذر` |
+| `print(a, b)` | `اطبع(ا, ب)`: **no space** between the values; write it yourself |
+| `try` / `except` | `!نوع`, `جرّب` and `والا` |
+| `None` and `Optional[int]` | `لاشيء` (nothing) in an optional type: `عدد64؟`, `نص؟` (since 0.11.0), checked before use |
+| `return a, b` | a tuple: `داله ف() (ا عدد64, ب عدد64):` and `ا, ب = ف()` (since 0.14.0) |
 
-## ما يختلف
+## What is different
 
-**نوع المتغير ثابت** من أول قيمة:
+**A variable's type is fixed** by its first value:
 
-<HBExample id="errors/common.md#9" label="يسبب الخطأ" section="تغيير نوع المتغير" />
+<HBExample id="errors/common.md#9" label="Causes the error" section="تغيير نوع المتغير" />
 
-**`/` بين عددين صحيحين قسمة صحيحة** تقطع نحو الصفر (قريبة من `//` في بايثون، وتخالفها في الأعداد السالبة)، ومع كسر قسمة كسرية. ولا تخلط ميم متغيراً صحيحاً بكسر بلا تحويل (`كسر64(ن) / 2`):
+**`/` between two integers is integer division**, truncating toward zero (close to Python's `//`, but different for negative numbers), and with a float it is fractional division. Meem does not mix an integer variable and a float without a conversion (`كسر64(ن) / 2`):
 
-<Example file="lessons/02_حل.م" title="القسمة" />
+<Example file="lessons/02_حل.م" title="Division" />
 
-**لا استثناءات:** الدالة التي قد تفشل تقول ذلك في نوعها، ومعالجتها إلزامية عند الترجمة:
+**No exceptions:** a function that can fail says so in its type, and handling it is mandatory at compile time:
 
-<Example file="lessons/15_اخطاء.م" title="الخطأ قيمة" />
+<Example file="lessons/15_اخطاء.م" title="An error is a value" />
 
-**الذاكرة يدوية:** لا جامع قمامة. في برنامج قصير لا يضرك ذلك، فكل شيء يعود عند الخروج. وفي حلقة طويلة تحرّر ما تبنيه بـ `خاتمه حرر(...)`. ابدأ بـ [الذاكرة للمبتدئ: ثلاث قواعد](/learn/memory-basics/).
+**Memory is manual:** there is no garbage collector. In a short program that does you no harm, because everything returns on exit. In a long loop, you free what you build with `خاتمه حرر(...)`. Start with [memory for beginners: three rules](/learn/memory-basics/).
 
-## الأداء مقارنة ببايثون (قياسات 0.9.1)
+## Performance compared with Python (measurements on 0.9.1)
 
-في تقرير التوجّه: الخوارزميات أسرع بكثير (بمستوى C)، ومعالجة النصوص بمستوى بايثون في الزمن (0.70 ث مقابل 0.74)، لكن بذاكرة أكثر بنحو 7 مرات، لأن البرنامج قرأ الملف كله (لم تكن فيها قراءة سطراً سطراً قبل 0.14.0). التفصيل في [ماذا تستطيع ميم وما لا تستطيع](/docs/understand/capabilities/).
+In the direction report: algorithms are much faster (on a par with C), and text processing is on a par with Python in time (0.70 s against 0.74), but with about 7 times the memory, because the program read the whole file (there was no line-by-line reading before 0.14.0). Details in [what Meem can and cannot do](/docs/understand/capabilities/).
 
-## اقرأ أيضاً
+## See also
 
-[تعلّم ميم](/learn/) · [التعامل مع الأخطاء](/docs/understand/errors/) · [ورقة الغش](/docs/cheatsheet/)
+[Learn Meem](/learn/) · [Dealing with errors](/docs/understand/errors/) · [Cheat sheet](/docs/cheatsheet/)

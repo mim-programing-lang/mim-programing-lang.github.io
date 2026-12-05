@@ -1,62 +1,62 @@
 ---
-title: "سجل التغييرات (0.11 إلى 0.17.3)"
-description: "ما تغيّر في مجمّع ميم من 0.10.0 إلى 0.17.3 إصداراً إصداراً: ما يكسر، وما يُضاف، وما يُصلح، وما تغيّر في محرر ميم 0.5.0."
-keywords: ["سجل التغييرات", "جديد", "تغييرات", "اصدار", "0.17.3", "0.17", "ترقية"]
+title: "Changelog (0.11 to 0.17.3)"
+description: "What changed in the Meem compiler from 0.10.0 to 0.17.3, release by release: what breaks, what is added, what is fixed, and what changed in the Meem editor 0.5.0."
+keywords: ["changelog", "new", "changes", "release", "0.17.3", "0.17", "upgrade"]
 ---
 
-المصدر: `CHANGELOG.md` في مستودع المجمّع (الوسم `v0.17.3`)، وسجل تغييرات محرر ميم (الوسم `v0.5.0`)، ملخّصين. وما يكسر وكيف تُصلحه في صفحات الترحيل لكل إصدار. وما قبل 0.11 في [الترحيل من 0.9 إلى 0.10](/docs/migration/to-0-10/) و[سجل التغييرات القديم](/docs/whats-new/).
+Source: `CHANGELOG.md` in the compiler repository (tag `v0.17.3`) and the Meem editor's changelog (tag `v0.5.0`), summarised. What breaks and how to fix it is in each release's migration page. What came before 0.11 is in [migrating from 0.9 to 0.10](/docs/migration/to-0-10/) and [the old changelog](/docs/whats-new/).
 
 ## 0.17.3 (2026-11-15)
 
-إصلاحات قبل النشر الموحد. برنامج صحيح في 0.17.2 يُجمَّع كما هو.
+Fixes before the unified release. A correct 0.17.2 program compiles as it is.
 
-- **يكسر:** `==` و`!=` بين قيمتين من تعداد بحمولة لا يعلن `يحقق قابل_للمساواة` خطأ ترجمة [E0536](/docs/errors/catalog/#E0536)، وكانت تُقبل وترجع `خطاء` دائماً. و`==` بين قيمتين اختياريتين خطأ دلالي [E0537](/docs/errors/catalog/#E0537) بتلميح.
-- **يُضاف:** النوع المعمّم من وحدة يُكتب نوعاً: `مجموعات.كومة[عدد64]` في التصريح والمعامل والإرجاع والحقل.
-- **يُصلح:** رسائل كانت تسمّي أنواعاً مزالة (`E0217` و`E0238` و`E0181` و`E0447`)، وخطأ متتالٍ بعد تعذّر استنتاج معامل النوع.
+- **Breaking:** `==` and `!=` between two values of an enum with a payload that does not declare `يحقق قابل_للمساواة` (implements equatable) is compile error [E0536](/docs/errors/catalog/#E0536); it used to be accepted and always return `خطاء` (false). `==` between two optional values is semantic error [E0537](/docs/errors/catalog/#E0537), with a hint.
+- **Added:** a generic type from a module can be written as a type: `مجموعات.كومة[عدد64]` in a declaration, a parameter, a return type and a field.
+- **Fixed:** messages that named removed types (`E0217`, `E0238`, `E0181` and `E0447`), and a cascading error after a type parameter could not be inferred.
 
 ## 0.17.2 (2026-11-15)
 
-تصحيح للكتاب المرجعي، ولا تغيير في المجمّع ولا في اللغة.
+A correction of the reference handbook, with no change to the compiler or the language.
 
-- **يُضاف:** `حرر_كومة` و`حرر_طابور` و`حرر_مجموعة` في `مجموعات` ([الدرس 19](/learn/collections/)).
-- **يُصلح (الكتاب):** الإصدار الذي يصفه، والأسماء المزالة في شيفرته، وسياسة التحذيرات وعدّها (ثلاثة عشر وأحد عشر)، ورمز الخروج في فهرس الرسائل، ومصطلحات المعمّم والسمات.
+- **Added:** `حرر_كومة`, `حرر_طابور` and `حرر_مجموعة` in `مجموعات` ([lesson 19](/learn/collections/)).
+- **Fixed (the handbook):** the release it describes, removed names in its code, the warning policy and its counts (thirteen and eleven), the exit code in the message catalog, and the glossary terms for generics and traits.
 
 ## 0.17.1 (2026-11-14)
 
-لا تغيير في اللغة: `type_args` لكل مدمجة و`number-exponent` في `--list-keywords --json` للمحرر، ومواضع أربعة أخطاء على معامل النوع نفسه، ولا خطأ متتالٍ بعد خطأ في سطر يفتح كتلة.
+No change to the language: `type_args` for each builtin and `number-exponent` in `--list-keywords --json` for the editor, the positions of four errors on the type parameter itself, and no cascading error after an error on a line that opens a block.
 
 ## 0.17.0 (2026-11-14)
 
-- **يكسر:** `سمة` و`يحقق` كلمتان محجوزتان. وثلاثة عشر تحذيراً صارت أخطاء ترجمة، وأحد عشر لا تظهر إلا بـ `--warn-unproven` ([الترحيل](/docs/migration/to-0-17/)).
-- **يُضاف:** السمات والقيود والاشتقاق ([المعمّم](/docs/language/generics/))، ومكتبة [`مجموعات`](/docs/stdlib/collections/) بكومة وطابور ومجموعة، و`--strict-memory`.
+- **Breaking:** `سمة` (trait) and `يحقق` (implements) are reserved words. Thirteen warnings became compile errors, and eleven appear only with `--warn-unproven` ([migration](/docs/migration/to-0-17/)).
+- **Added:** traits, constraints and derivation ([generics](/docs/language/generics/)), the [`مجموعات`](/docs/stdlib/collections/) (collections) library with a stack, a queue and a set, and `--strict-memory`.
 
 ## 0.16.0 (2026-11-09)
 
-- **يُضاف:** الهياكل والتعدادات المعمّمة، ومعاملات النوع الصريحة (`زوج[نص, عدد64](...)`). ([الترحيل](/docs/migration/to-0-16/))
+- **Added:** generic structs and enums, and explicit type arguments (`زوج[نص, عدد64](...)`). ([migration](/docs/migration/to-0-16/))
 
 ## 0.15.0 (2026-11-10)
 
-- **يُضاف:** التعداد بحمولة وفكّه بـ `حالات`، والدوال المعمّمة بالاستنتاج من الوسائط. ولا تغيير كاسر. ([الترحيل](/docs/migration/to-0-15/))
+- **Added:** enums with a payload, unpacked with `حالات`, and generic functions inferred from their arguments. Nothing breaks. ([migration](/docs/migration/to-0-15/))
 
 ## 0.14.0 (2026-11-08)
 
-- **يكسر:** التسريب المؤكد [E0472](/docs/errors/catalog/#E0472) خطأ ترجمة، ومعامل أو متغير باسم مدمجة [E0474](/docs/errors/catalog/#E0474).
-- **يُضاف:** الصفوف والتفكيك، وقيم التعداد وعرضه، والحرفيات السداسية والثنائية، والهيكل المبهم في `خارجي`، والقارئ والكاتب والملفات الثنائية في `ملفات`، والنص بالبايت. ([الترحيل](/docs/migration/to-0-14/))
+- **Breaking:** the confirmed leak [E0472](/docs/errors/catalog/#E0472) is a compile error, and so is a parameter or variable named after a builtin ([E0474](/docs/errors/catalog/#E0474)).
+- **Added:** tuples and destructuring, enum values and widths, hexadecimal and binary literals, the opaque struct in `خارجي`, the reader, the writer and binary files in `ملفات`, and byte strings. ([migration](/docs/migration/to-0-14/))
 
 ## 0.13.0 (2026-11-07)
 
-- **يُضاف:** المجمّع يحرر المؤقتات، وتحذيرات الحجز (`E0471` و`E0472` و`E0473`)، و`احذف` ترجع المحذوف، و`نسخ` للنص، وتقرير `--debug-mem` بكل المواضع و`--debug-mem=fail` (رمز 4). ([الترحيل](/docs/migration/to-0-13/))
+- **Added:** the compiler frees temporaries, allocation warnings (`E0471`, `E0472` and `E0473`), `احذف` (delete) returns what it removed, `نسخ` (copy) for strings, and a `--debug-mem` report with every place and `--debug-mem=fail` (code 4). ([migration](/docs/migration/to-0-13/))
 
 ## 0.12.0 (2026-11-06)
 
-- **يكسر:** الأعداد بأحجامها: `عدد` و`كسر` و`حجم` أُزيلت، ويُكتب `عدد64` و`كسر64` و`طبيعي64`؛ والتحويل صريح يُفحص (`عدد8(ن)`)، و`حلل(ن, عدد64)` بدل `عدد(ن)`؛ ولا خلط بين صحيح وكسر بلا تحويل. ([الترحيل](/docs/migration/to-0-12/))
-- **يُضاف:** الأُسّ في الحرفيات (`1e9`)، و`--fast` بالتفاف معرَّف، و`عشوائي.نسبة()`.
+- **Breaking:** sized numbers: `عدد`, `كسر` and `حجم` were removed, and you write `عدد64`, `كسر64` and `طبيعي64`; conversion is explicit and checked (`عدد8(ن)`), `حلل(ن, عدد64)` (parse) replaces `عدد(ن)`, and an integer and a float do not mix without a conversion. ([migration](/docs/migration/to-0-12/))
+- **Added:** exponents in literals (`1e9`), `--fast` with defined wrapping, and `عشوائي.نسبة()` (random ratio).
 
 ## 0.11.0 (2026-11-02)
 
-- **يكسر:** النص لا يكون `لاشيء`، والغياب نوع اختياري `ن؟` يُفحص قبل الاستعمال؛ و`بحث` و`اقرأ` و`نظام.بيئة` ترجع اختيارياً؛ و`و` و`والا` و`خاتمه` كلمات محجوزة لا تكون أسماء. ([الترحيل](/docs/migration/to-0-11/))
-- **يُضاف:** سياق الخطأ (`مع` و`بسبب` و«نشأ في»)، ومجموعة الأخطاء في التوقيع، و`خاتمه ... والا`، والاستدعاء على عدة أسطر.
+- **Breaking:** a string cannot be `لاشيء` (nothing), and absence is an optional type `ن؟`, checked before use; `بحث`, `اقرأ` and `نظام.بيئة` return optionals; and `و`, `والا` and `خاتمه` are reserved words that cannot be names. ([migration](/docs/migration/to-0-11/))
+- **Added:** error context (`مع` with, `بسبب` because of, and «نشأ في» originated in), an error set in the signature, `خاتمه ... والا`, and calls spread over several lines.
 
-## محرر ميم 0.5.0
+## Meem editor 0.5.0
 
-فيه ميم 0.17.3 مضمَّناً بدل 0.10.0. ويُضاف: الانتقال إلى التعريف (F12)، وإعادة تسمية الرمز (F2)، وملفات المكتبة القياسية للقراءة فقط، وإكمال أعضاء التعداد وحقول الصف، وتلوين صيغ 0.12 إلى 0.17، وسياسة أمان للواجهة. ويُصلح: ملف `.م` يُعرف `text/x-meem` في مديري الملفات المبنيين على GIO (GNOME).
+It has Meem 0.17.3 built in instead of 0.10.0. Added: go to definition (F12), rename symbol (F2), standard library files opened read-only, completion of enum members and tuple fields, highlighting of the 0.12 to 0.17 forms, and a content security policy for the interface. Fixed: a `.م` file is recognised as `text/x-meem` in GIO-based file managers (GNOME).

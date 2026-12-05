@@ -11,7 +11,7 @@ const en = lang === 'en';
 <nav class="site-footer" aria-label={en ? 'Site links' : 'روابط الموقع'}>
   {footerNav.map((l) => <a href={localHref(lang, l.href)}>{navLabel(l.label, lang)}</a>)}
   {en ? (
-    <span>All rights reserved, except as granted by the <a href="/en/license/">Meem License</a>.</span>
+    <span>All rights reserved, except as granted by the <a href="/license/">Meem License</a>.</span>
   ) : (
     <span>جميع الحقوق محفوظة إلا ما تمنحه <a href="/license/">رخصة ميم</a>.</span>
   )}

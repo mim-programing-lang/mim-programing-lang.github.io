@@ -1,93 +1,93 @@
 ---
-title: "البناء: meem build"
-description: "الملف التنفيذي المستقل: الخيارات، الربط الساكن والحركي، سلسلة الربط، والحدود."
-keywords: ["بناء", "ملف تنفيذي", "ربط", "ساكن", "حركي", "رابط", "build"]
+title: "Building: meem build"
+description: "The standalone executable: options, static and dynamic linking, the linking chain, and the limits."
+keywords: ["build", "executable", "linking", "static", "dynamic", "linker"]
 ---
 
 import Example from '../../../components/Example.astro';
 
-المصدر: `docs/build.md` في مستودع المجمّع.
+Source: `docs/build.md` in the compiler repository (in Arabic); this page is its English translation as kept on the site.
 
 ```sh
 meem build برنامجي.م -o برنامجي
 ./برنامجي
 ```
 
-`meem build` يترجم البرنامج (وكل ما يستورده) إلى **ملف تنفيذي واحد** يعمل على جهاز ليس عليه ميم ولا بايثون ولا LLVM. سلوكه سلوك `meem برنامجي.م` نفسه: المخرجات، الإدخال من stdin، رموز الخروج (0، و3 لخطأ التشغيل)، رسائل أخطاء التشغيل، `خطا_قاتل`، و`خارجي`.
+`meem build` compiles the program (and everything it imports) into **a single executable** that runs on a machine without Meem, Python or LLVM. It behaves exactly like `meem برنامجي.م`: the output, input from stdin, exit codes (0, and 3 for a runtime error), runtime error messages, `خطا_قاتل` (fatal error), and `خارجي`.
 
-**المنصات:** لينكس x86_64 وحده، وعليه بُني واختُبر. ويندوز وماك غير متاحين في 1.0، لا للتشغيل ولا للبناء.
+**Platforms:** Linux x86_64 only, which is what it was built and tested on. Windows and macOS are not available in 1.0, neither for running nor for building.
 
 <Example file="learn/16-build/عدّاد.م" />
 
-## الخيارات
+## Options
 
-| الخيار | المعنى |
+| Option | Meaning |
 |---|---|
-| `-o ناتج` | اسم الملف الناتج. الافتراضي: اسم المصدر بلا امتداده، بجواره |
-| `--static` | ربط ساكن: ملف واحد بلا أي اعتماد. **الافتراضي** حين لا يستعمل البرنامج مكتبة C خارجية |
-| `--dynamic` | ربط حركي بمكتبة C للنظام. **يُختار تلقائياً** لبرنامج يستعمل عبر `خارجي` مكتبة C غير `libc` و`libm` |
-| `--emit-obj` | التوقف عند الملف الكائني (`ناتج.o`) بلا ربط |
-| `--target هدف` | `x86_64-linux-musl` (ساكن) أو `x86_64-linux-gnu` (حركي) |
-| `--link-arg وسيط` | وسيط إضافي للرابط؛ يتكرر |
-| (الافتراضي) | **محسَّن**: مسار O2 في LLVM، وفيه تضمين الدوال (منذ 0.6.0) |
-| `-O0` | بلا مسار O2: التحسين الخفيف الذي يُشغَّل به البرنامج مباشرة. أسرع بناءً، وأبطأ تنفيذاً |
-| `--cpu=native` | تعليمات معالج هذا الجهاز وميزاته. والملف **قد لا يعمل على معالج أقدم**: للبناء المحلي |
-| `-O` | مقبول للتوافق ولا أثر له (كان في 0.5.2 يشغّل مسار O1) |
-| `--json` | نتيجة البناء وتشخيصاته بصيغة JSON |
-| `--emit-ir=ملف` | حفظ شيفرة LLVM IR للبرنامج المبني |
+| `-o output` | The name of the output file. Default: the source name without its extension, next to it |
+| `--static` | Static linking: one file with no dependencies at all. **The default** when the program uses no external C library |
+| `--dynamic` | Dynamic linking against the system's C library. **Chosen automatically** for a program that uses, through `خارجي`, a C library other than `libc` and `libm` |
+| `--emit-obj` | Stop at the object file (`output.o`) without linking |
+| `--target target` | `x86_64-linux-musl` (static) or `x86_64-linux-gnu` (dynamic) |
+| `--link-arg argument` | An extra argument for the linker; can be repeated |
+| (default) | **Optimised**: LLVM's O2 pipeline, including function inlining (since 0.6.0) |
+| `-O0` | Without the O2 pipeline: the light optimisation used for a direct run. Faster to build, slower to run |
+| `--cpu=native` | This machine's processor instructions and features. The file **may not run on an older processor**: for local builds |
+| `-O` | Accepted for compatibility and has no effect (in 0.5.2 it ran the O1 pipeline) |
+| `--json` | The build result and diagnostics as JSON |
+| `--emit-ir=file` | Save the LLVM IR of the built program |
 
-ومعها خيارات الترجمة المعتادة: `--strict`، `--warn-unproven`، `--strict-memory`، `--debug-mem`، `--fast`، `--no-ffi`، `--full-buffered`، `--overlay`. (و`--deny-deprecated` أُزيل في 0.8.0، و`--wrap-overflow` حلّ محله `--fast` في 0.12.0.)
+Plus the usual compile options: `--strict`, `--warn-unproven`, `--strict-memory`, `--debug-mem`, `--fast`, `--no-ffi`, `--full-buffered`, `--overlay`. (`--deny-deprecated` was removed in 0.8.0, and `--fast` replaced `--wrap-overflow` in 0.12.0.)
 
-رموز الخروج: 0 بُني الملف، 2 خطأ ترجمة أو ربط (لا ملف)، 1 خطأ استعمال.
+Exit codes: 0 the file was built, 2 a compile or link error (no file), 1 a usage error.
 
-## الساكن والحركي
+## Static and dynamic
 
-**الساكن (الافتراضي).** الملف فيه البرنامج ومكتبة C (musl) كلها، فلا يعتمد على مكتبة C للنظام ولا على إصدارها. بنص وثيقة المجمّع (`docs/build.md`)، لا بتجربة هذا الموقع: «جُرّب على دبيان 12 وأوبونتو 22.04 وألباين 3.20 (x86_64)، وفي حاوية ليس فيها ملف واحد غيره. ما يطلبه من الجهاز نواة لينكس x86_64 وحدها؛ لم يُجرَّب على توزيعات أو أنوية أخرى». «مرحبا» 28 ك.ب (في 0.6؛ وبـ 0.10.0 قيس 29640 بايتاً).
+**Static (the default).** The file contains the program and the whole C library (musl), so it depends neither on the system's C library nor on its version. In the words of the compiler's document (`docs/build.md`), not from this site's own testing: «tried on Debian 12, Ubuntu 22.04 and Alpine 3.20 (x86_64), and in a container holding no other file at all. All it needs from the machine is a Linux x86_64 kernel; it has not been tried on other distributions or kernels». «مرحبا» (hello) is 28 kB (in 0.6; with 0.10.0 it measured 29640 bytes).
 
-**الحركي.** الملف يعتمد عند التشغيل على مكتبة C للنظام (glibc) وعلى كل مكتبة C يطلبها البرنامج. «مرحبا» 5 ك.ب (في 0.6؛ وبـ 0.10.0 قيس 6488 بايتاً).
+**Dynamic.** At run time the file depends on the system's C library (glibc) and on every C library the program asks for. «مرحبا» is 5 kB (in 0.6; with 0.10.0 it measured 6488 bytes).
 
-برنامج يستعمل مكتبة C خارج `libc` و`libm` (مثل `خارجي "z"`) يُربط حركياً بمكتبات النظام. الملف الناتج يحتاج تلك المكتبة مثبَّتة على الجهاز الذي يعمل عليه، ويحتاج glibc (فلا يعمل على ألباين) بإصدار لا يقل عن إصدار ما استعمله البرنامج من دوالها على جهاز البناء. `--static` معه خطأ ترجمة.
+A program that uses a C library outside `libc` and `libm` (such as `خارجي "z"`) is linked dynamically against the system's libraries. The resulting file needs that library installed on the machine it runs on, and needs glibc (so it does not run on Alpine) at a version no older than the version of the functions the program used on the build machine. `--static` with it is a compile error.
 
-الربط الحركي لا يحتاج `gcc` ولا ملفات التطوير: الرابط يربط بالمكتبات المشتركة نفسها. مكتبة في مكان غير معتاد: `--link-arg -L<مجلد>`.
+Dynamic linking needs neither `gcc` nor development files: the linker links against the shared libraries themselves. A library in an unusual place: `--link-arg -L<folder>`.
 
-## كيف يعمل
+## How it works
 
-1. المجمّع يولّد **ملفاً كائنياً** فيه البرنامج كله، ومعه دالة `main` مولَّدة تفعل ما يفعله المجمّع قبل التشغيل المباشر: تصنيف الحروف UTF-8، تفريغ stdout عند كل سطر حين لا يكون طرفية، وتشغيل البرنامج في خيط بمكدس 256 م.ب. وأول ما تفعله دالة البرنامج **حارس المكدس**: عودية بلا توقف تملأ المكدس فتبلغ الصفحة الحارسة تحته، ومعالج الإشارة (على مكدس بديل) يطبع «تجاوز عمق العودية» ويخرج برمز 3. الحارس نفسه في التشغيل المباشر (منذ 0.6.0؛ كان قبلها عدّاداً للاستدعاءات المتداخلة بحدّ 100000).
-2. **الرابط** يضيف مكتبة C. لا مكتبة تشغيل للغة ميم: كل دوال التشغيل (النصوص، القوائم، القواميس، عدّ المراجع، كاشف الذاكرة) مولَّدة في الملف الكائني، وهي نفسها في التشغيل المباشر.
+1. The compiler generates **an object file** holding the whole program, with a generated `main` function that does what the compiler does before a direct run: UTF-8 character classification, flushing stdout at every line when it is not a terminal, and running the program in a thread with a 256 MB stack. The first thing the program's function does is the **stack guard**: unbounded recursion fills the stack until it reaches the guard page below it, and the signal handler (on an alternate stack) prints «تجاوز عمق العودية» (recursion depth exceeded) and exits with code 3. The same guard exists in a direct run (since 0.6.0; before that it was a counter of nested calls with a limit of 100000).
+2. **The linker** adds the C library. Meem has no runtime library: all the runtime functions (strings, lists, dictionaries, reference counting, the memory detector) are generated into the object file, and they are the same ones used in a direct run.
 
-فروق عن التشغيل المباشر:
+Differences from a direct run:
 
-- `MEEM_RC_REPORT` يُقرأ **عند البناء** لا عند تشغيل الملف.
-- `Ctrl+C`: الإشارة تنهي العملية، والصدفة تبلّغ 130.
-- رموز `خارجي` تُفحص عند البناء (خطأ ترجمة بموضعه)، ثم يربطها الرابط.
+- `MEEM_RC_REPORT` is read **at build time**, not when the file runs.
+- `Ctrl+C`: the signal ends the process, and the shell reports 130.
+- `خارجي` symbols are checked at build time (a compile error at their position), then the linker links them.
 
-## سلسلة الربط
+## The linking chain
 
-بالترتيب: ما يحدده `MEEM_CC` (مجمّع C يُستعمل رابطاً)؛ ثم السلسلة المضمَّنة في الحزمة (أو `MEEM_TOOLCHAIN`)؛ ثم مجمّع C للنظام (`cc`، `gcc`، `clang`)، وهو يربط حركياً إلا مع `--static`.
+In order: whatever `MEEM_CC` names (a C compiler used as the linker); then the chain bundled with the package (or `MEEM_TOOLCHAIN`); then the system's C compiler (`cc`, `gcc`, `clang`), which links dynamically unless `--static` is given.
 
-المضمَّنة: الرابط mold 2.34.1 ومكتبة musl 1.2.5 الساكنة، كلتاهما برخصة MIT، ومع mold مكتبة `libatomic`. فالبناء يعمل بلا أي أداة أخرى على الجهاز.
+The bundled chain: the mold 2.34.1 linker and the static musl 1.2.5 library, both under the MIT licence, with the `libatomic` library alongside mold. So building works with no other tool on the machine.
 
-## الكاشف في الملف المبني: `--debug` و`--debug-mem`
+## The detector in a built file: `--debug` and `--debug-mem`
 
-الملف المبني **بلا كاشف ذاكرة** افتراضياً (منذ 0.10.0، والتشغيل المباشر `meem ب.م` بالكاشف). فالاستعمال بعد التحرير أو التحرير المزدوج عبر اسم آخر فيه سلوك غير معرَّف: ناتج قديم، أو نفايات، أو سقوط. `meem build ب.م --debug` يبني الكاشف في الملف: الاستعمال بعد التحرير والتحرير المزدوج أخطاء تشغيل بالرسائل نفسها ([E0429](/docs/errors/catalog/#E0429) و[E0430](/docs/errors/catalog/#E0430) و[E0431](/docs/errors/catalog/#E0431)...). و`--debug-mem` مثله ويضيف تقرير ما لم يُحرَّر عند النهاية على stderr. الملف بالكاشف أبطأ وأكبر.
+A built file has **no memory detector** by default (since 0.10.0, while a direct run `meem ب.م` has it). So use after free or a double free through another name in it is undefined behaviour: old output, garbage, or a crash. `meem build ب.م --debug` builds the detector into the file: use after free and double free become runtime errors with the same messages ([E0429](/docs/errors/catalog/#E0429), [E0430](/docs/errors/catalog/#E0430), [E0431](/docs/errors/catalog/#E0431)...). `--debug-mem` does the same and adds a report of what was not freed, at the end, on stderr. A file with the detector is slower and larger.
 
-## خرج `--json`
+## The `--json` output
 
-خرج `--check --json` نفسه ([عقد الأدوات](/docs/tools/check-json/)) ومعه الحقل `build`: `null` إن فشل البناء، وإلا وصف الناتج:
+The same output as `--check --json` ([the tools contract](/docs/tools/check-json/)) with a `build` field: `null` if the build failed, otherwise a description of the result:
 
-| الحقل | المعنى |
+| Field | Meaning |
 |---|---|
-| `build.output` | المسار الكامل للملف الناتج |
-| `build.object` | صواب مع `--emit-obj` |
-| `build.static` | صواب: ملف ساكن بلا اعتماد. خطاء: يعتمد على مكتبة C للنظام وعلى `libraries` |
-| `build.linker` | مسار الرابط الذي استُعمل |
-| `build.optimized` | صواب إن بُني بمسار O2 (الافتراضي منذ 0.6.0)، وخطاء مع `-O0` |
+| `build.output` | The full path of the output file |
+| `build.object` | true with `--emit-obj` |
+| `build.static` | true: a static file with no dependencies. false: it depends on the system's C library and on `libraries` |
+| `build.linker` | The path of the linker that was used |
+| `build.optimized` | true if built with the O2 pipeline (the default since 0.6.0), and false with `-O0` |
 
-## الحدود
+## Limits
 
-- **لينكس x86_64 وحده.** لا ARM ولا ويندوز ولا ماك.
-- **الحركي مربوط بجهاز البناء**: يطلب glibc بإصدار ما استعمله من دوالها هناك. الساكن لا قيد عليه.
-- **musl غير glibc**: دالة C موجودة في glibc وحدها تمرّ من فحص الرموز ثم يرفضها الرابط الساكن برسالة «رمز غير معرَّف»؛ الحل `--dynamic`. وتوزيع الذاكرة في musl أبطأ من glibc في البرامج الكثيرة الحجز.
-- **حزمة المجمّع نفسها** تطلب glibc 2.35 أو أحدث. التوزيعات المجرَّبة: أوبونتو 22.04 ودبيان 12. لا تعمل على توزيعات musl (ألباين)؛ الملف الساكن المبني هو الذي يعمل هناك.
-- **لا وسائط سطر أوامر للبرنامج**: اللغة لا تقرؤها بعد؛ الملف يتجاهل ما يُمرَّر له.
-- **رخصة musl (MIT)** تطلب إبقاء إشعار حقوقها عند توزيع ملف ساكن؛ نصه في `licenses/toolchain-musl-COPYRIGHT` داخل الحزمة.
+- **Linux x86_64 only.** No ARM, no Windows and no macOS.
+- **A dynamic file is tied to the build machine**: it asks for glibc at the version of the functions it used there. A static file has no such restriction.
+- **musl is not glibc**: a C function that exists only in glibc passes the symbol check, then the static linker rejects it with an «undefined symbol» message; the fix is `--dynamic`. And musl's memory allocation is slower than glibc's in allocation-heavy programs.
+- **The compiler package itself** needs glibc 2.35 or newer. The distributions tried: Ubuntu 22.04 and Debian 12. It does not run on musl distributions (Alpine); the static file it builds is what runs there.
+- **No command-line arguments for the program**: the language does not read them yet; the file ignores what it is given.
+- **The musl licence (MIT)** requires keeping its copyright notice when distributing a static file; its text is in `licenses/toolchain-musl-COPYRIGHT` inside the package.

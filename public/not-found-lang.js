@@ -1,10 +1,11 @@
-// GitHub Pages تخدم 404.html (العربية) لكل عنوان غير موجود، ومنه ما تحت /en/. فإن بدأ المسار بـ /en/ نُقل الزائر إلى
-// صفحة «غير موجودة» الإنجليزية /en/404/. يُحمَّل في 404.html وحده (src/content/docs/404.md)، قبل رسم الصفحة.
+// GitHub Pages serves 404.html for every missing address. The English pages used to live under /en/; the site is now
+// English at the root, so an old /en/... address that has no redirect page of its own goes to the same path without /en.
+// Loaded in 404.html only (src/content/docs/404.md), before the page is drawn.
 (function () {
   try {
     var path = location.pathname;
-    if ((path === '/en' || path.indexOf('/en/') === 0) && path.indexOf('/en/404') !== 0) location.replace('/en/404/');
+    if (path === '/en' || path.indexOf('/en/') === 0) location.replace(path.replace(/^\/en(\/|$)/, '/') + location.search + location.hash);
   } catch (e) {
-    // تبقى الصفحة العربية.
+    // the page stays as it is
   }
 })();

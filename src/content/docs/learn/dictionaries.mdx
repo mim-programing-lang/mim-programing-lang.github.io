@@ -1,7 +1,7 @@
 ---
-title: "7. القواميس"
-description: "اربط مفتاحاً بقيمة ومرّ على المفاتيح بترتيب إدراجها."
-keywords: ["قاموس", "قواميس", "مفتاح", "مفاتيح"]
+title: "7. Dictionaries"
+description: "Map a key to a value, and go through the keys in the order they were inserted."
+keywords: ["dictionary", "dictionaries", "key", "keys", "map"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,36 +14,36 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تربط مفتاحاً بقيمة، وتمرّ على المفاتيح بترتيب إدراجها.
+To map a key to a value, and to go through the keys in the order they were inserted.
 
-## الشرح
+## Explanation
 
-- **القاموس** يربط كل **مفتاح** بقيمة: `{"سارة": 30}`. تصل إلى القيمة بمفتاحها: `اعمار["سارة"]`.
-- إسناد قيمة إلى مفتاح جديد يضيفه إلى القاموس.
-- `لكل اسم في اعمار:` تمر على المفاتيح بترتيب إدراجها. و`مفاتيح(ق)` ترجع قائمة بها بالترتيب نفسه.
+- A **dictionary** maps each **key** to a value: `{"سارة": 30}`. You reach the value through its key: `اعمار["سارة"]`.
+- Assigning a value to a new key adds it to the dictionary.
+- `لكل اسم في اعمار:` goes through the keys in insertion order. `مفاتيح(ق)` (keys) returns them as a list in the same order.
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#7" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-قراءة مفتاح غير موجود خطأ تشغيل. تحقق منه بـ `يحوي` أولاً:
+Reading a key that does not exist is a runtime error. Check it with `يحوي` (contains) first:
 
-<HBExample id="errors/common.md#15" label="يسبب الخطأ" section="مفتاح غائب من القاموس" />
+<HBExample id="errors/common.md#15" label="Causes the error" section="مفتاح غائب من القاموس" />
 
-<HBExample id="errors/common.md#16" label="يصلحه" section="مفتاح غائب من القاموس" />
+<HBExample id="errors/common.md#16" label="Fixes it" section="مفتاح غائب من القاموس" />
 
-## تمرين
+## Exercise
 
-عدّ تكرار كل حرف في «مرحبا بالعالم» دون المسافة، واطبع العدد لكل حرف بترتيب أول ظهوره.
+Count how often each letter appears in «مرحبا بالعالم», ignoring the space, and print the count for each letter in the order it first appears.
 
-<Solution file="lessons/07_حل.م" title="الحل" />
+<Solution file="lessons/07_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الأنواع](/docs/language/types/) · [المدمجات: `مفاتيح` و`يحوي`](/docs/stdlib/builtins/)
+[Types](/docs/language/types/) · [Builtins: `مفاتيح` and `يحوي`](/docs/stdlib/builtins/)
 
 <NextLesson />

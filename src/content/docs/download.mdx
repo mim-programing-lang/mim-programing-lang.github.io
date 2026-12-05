@@ -1,33 +1,33 @@
 ---
-title: "التنزيل"
-description: "نزّل مجمّع ميم 0.17.3 ومحرر ميم 0.5.0 للينكس x86_64، مع بصمة SHA-256 لكل ملف وخطوات التثبيت."
-keywords: ["تحميل", "تنزيل", "تثبيت", "محرر", "deb", "AppImage", "sha256sum"]
+title: "Download"
+description: "Download the Meem compiler 0.17.3 and the Meem editor 0.5.0 for Linux x86_64, with a SHA-256 fingerprint for each file and the installation steps."
+keywords: ["download", "install", "editor", "deb", "AppImage", "sha256sum"]
 template: splash
 ---
 
 import Downloads from '../../components/Downloads.astro';
-import { betaLabel } from '../../../site.config.mjs';
+import { betaLabelEn } from '../../../site.config.mjs';
 
 <Downloads />
 
-:::note[0.17.3 إصدار تجريبي]
-ميم 0.17.3 هي النسخة التجريبية قبل 1.0، ومحرر ميم 0.5.0 يضم المجمّع 0.17.3 نفسه. وبينها وبين 0.10.0 تغييرات **تكسر** برامج 0.10: الأعداد بأحجامها (`عدد64` بدل `عدد`)، والنوع الاختياري، وسياسة التحذيرات. ما تغيّر في [سجل التغييرات](/docs/changelog/) وصفحات [الترحيل](/docs/migration/to-0-17/). وما نطلب اختباره، وكيف تبلّغ عن خطأ: [{betaLabel}](/beta/).
+:::note[0.17.3 is a beta release]
+Meem 0.17.3 is the beta before 1.0, and Meem editor 0.5.0 includes the same 0.17.3 compiler. Between it and 0.10.0 there are changes that **break** 0.10 programs: sized numbers (`عدد64` instead of `عدد`), the optional type, and the warning policy. What changed is in [the changelog](/docs/changelog/) and the [migration](/docs/migration/to-0-17/) pages. What we ask you to test, and how to report a bug: [{betaLabelEn}](/beta/).
 :::
 
-## المتطلبات
+## Requirements
 
-- **لينكس x86_64.** ويندوز وماك غير متاحين في 1.0.
-- **glibc 2.35 أو أحدث** (glibc مكتبة C الأساسية في لينكس): أوبونتو 22.04 ودبيان 12 وما بعدهما. لا تعمل الحزم على أقدم منها (أوبونتو 20.04، دبيان 11).
-- **المجمّع** لا يحتاج بايثون ولا مجمّع C ولا رابطاً. وفك الأرشيف يحتاج `xz-utils`، وهي مثبّتة عادة في أنظمة سطح المكتب، وإلا فثبّتها: `sudo apt install xz-utils`.
-- **المحرر بصيغة deb** (حزمة أوبونتو ودبيان) يعتمد على `libwebkit2gtk-4.1-0` و`libgtk-3-0` من مستودعات التوزيعة، ويثبّتهما `apt` معه.
-- **المحرر بصيغة AppImage** (ملف واحد يُشغَّل دون تثبيت) يحتاج `libfuse2`، أو التشغيل بالخيار `--appimage-extract-and-run`.
-- **الملف الذي يبنيه المجمّع** ساكن لا يطلب شيئاً على الجهاز الذي يشغّله.
+- **Linux x86_64.** Windows and macOS are not available in 1.0.
+- **glibc 2.35 or newer** (glibc is Linux's core C library): Ubuntu 22.04, Debian 12, and later. The packages do not run on anything older (Ubuntu 20.04, Debian 11).
+- **The compiler** needs neither Python nor a C compiler nor a linker. Unpacking the archive needs `xz-utils`, which is usually installed on desktop systems; otherwise install it: `sudo apt install xz-utils`.
+- **The editor as a deb** (an Ubuntu and Debian package) depends on `libwebkit2gtk-4.1-0` and `libgtk-3-0` from the distribution's repositories, and `apt` installs them with it.
+- **The editor as an AppImage** (a single file that runs without installation) needs `libfuse2`, or running it with the option `--appimage-extract-and-run`.
+- **The file the compiler builds** is static and needs nothing on the machine that runs it.
 
-## التثبيت والتشغيل
+## Installing and running
 
-### المجمّع
+### The compiler
 
-فك الأرشيف في أي مجلد، ثم شغّل `meem` من داخله. لا يحتاج تثبيتاً ولا صلاحيات مدير:
+Unpack the archive in any folder, then run `meem` from inside it. It needs no installation and no administrator rights:
 
 ```sh
 tar -xJf meem-0.17.3-linux-x86_64.tar.xz
@@ -35,34 +35,34 @@ meem-0.17.3-linux-x86_64/meem --version
 meem-0.17.3-linux-x86_64/meem برنامج.م
 ```
 
-يُنقل المجلد كما هو، ولا يُكتب فيه شيء عند التشغيل. وفيه نص الرخصة: `LICENSE` (العربي، وهو المرجع) و`LICENSE.en` (ترجمته الإنجليزية الإرشادية)، ورخص المكوّنات المضمَّنة في المجلد `licenses/`. الخطوة التالية: [البدء](/start/).
+The folder can be moved as it is, and nothing is written into it when it runs. It holds the licence text: `LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en` (its English translation, for guidance), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
 
-### محرر ميم (deb)
+### Meem editor (deb)
 
-لأوبونتو ودبيان:
+For Ubuntu and Debian:
 
 ```sh
 sudo apt install ./meem-editor_0.5.0_amd64.deb
 ```
 
-ثم افتح «محرر ميم» من قائمة التطبيقات، أو شغّله بالأمر `meem-editor`. ولفتح ملف: `meem-editor ملف.م`، وإن كان المحرر يعمل فُتح الملف في نافذته. وفي الحزمة نص الرخصة: `/usr/share/doc/meem-editor/LICENSE` (العربي، وهو المرجع) و`LICENSE.en`، والنص العربي في نافذة «حول».
+Then open «محرر ميم» (Meem editor) from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor ملف.م`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
 
-### محرر ميم (AppImage)
+### Meem editor (AppImage)
 
-لأي توزيعة فيها glibc 2.35 أو أحدث ومكتبات الواجهة:
+For any distribution with glibc 2.35 or newer and the interface libraries:
 
 ```sh
 chmod +x meem-editor_0.5.0_amd64.AppImage
 ./meem-editor_0.5.0_amd64.AppImage
 ```
 
-إن ظهرت الرسالة «Cannot mount AppImage» فثبّت `libfuse2`، أو شغّله بـ `./meem-editor_0.5.0_amd64.AppImage --appimage-extract-and-run`.
+If the message «Cannot mount AppImage» appears, install `libfuse2`, or run it with `./meem-editor_0.5.0_amd64.AppImage --appimage-extract-and-run`.
 
-## المشكلات المعروفة
+## Known issues
 
-- **AppImage لا يسجّل نوع ملفات `.م` في النظام:** لا أيقونة لها ولا ربط بالمحرر. ذلك في حزمة deb وحدها.
-- **الكاشف يجعل التشغيل المباشر أبطأ** (من 0% إلى 32% في برامج القياس) وأثقل ذاكرة. للقياس شغّل بـ `--release`، أو بزر «تشغيل سريع (--release)» في المحرر.
+- **The AppImage does not register the `.م` file type with the system:** no icon for these files, and no association with the editor. That comes with the deb package only.
+- **The detector makes a direct run slower** (0% to 32% on the benchmark programs) and heavier on memory. For measurements, run with `--release`, or with the «تشغيل سريع (--release)» (fast run) button in the editor.
 
-## الرخصة
+## Licence
 
-جميع الحقوق محفوظة إلا ما تمنحه [رخصة ميم](/license/). ونصها ضمن كل حزمة: `LICENSE` و`LICENSE.en` في مجلد المجمّع، وفي `/usr/share/doc/meem-editor/` للمحرر.
+All rights reserved, except as granted by the [Meem License](/license/). Its text is inside every package: `LICENSE` and `LICENSE.en` in the compiler's folder, and in `/usr/share/doc/meem-editor/` for the editor.

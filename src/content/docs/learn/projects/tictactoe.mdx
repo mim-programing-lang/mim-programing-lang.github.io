@@ -1,33 +1,33 @@
 ---
-title: "مشروع: لعبة إكس-أو"
-description: "لعبة إكس-أو في الطرفية ضد الحاسوب ببحث minimax كامل: تعداد، ولوح بمصفوفة ثابتة، وقراءة الإدخال والتحقق منه."
-keywords: ["اكس او", "لعبة", "minimax", "تعداد", "مصفوفة", "مشروع"]
+title: "Project: tic-tac-toe"
+description: "Tic-tac-toe in the terminal against the computer with a full minimax search: an enum, a board as a fixed array, and reading and validating input."
+keywords: ["tic-tac-toe", "game", "minimax", "enum", "array", "project", "اكس او"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-**الفكرة:** أنت X والحاسوب O. يقرأ البرنامج حركاتك من الإدخال (رقم خانة من 1 إلى 9 في كل سطر)، والحاسوب يبحث في كل الاحتمالات (minimax) فلا يخسر.
+**The idea:** you are X and the computer is O. The program reads your moves from the input (a square number from 1 to 9 on each line), and the computer searches every possibility (minimax), so it never loses.
 
-## البرنامج
+## The program
 
-في هذا التشغيل كُتبت الحركات مسبقاً في الإدخال، ومنها «س» وخانات مشغولة لترى رسائل التحقق:
+In this run, the moves were written into the input in advance, including «س» and occupied squares, so you can see the validation messages:
 
 <Example file="projects/اكس_او.م" title="اكس_او.م" />
 
-## خطوة خطوة
+## Step by step
 
-1. **التعداد `خانة`:** فارغة أو أنا أو حاسوب. و`حالات` على التعداد تُفحص عند الترجمة: نسيان حالة خطأ.
-2. **اللوح هيكل بمصفوفة ثابتة:** `مصفوفة[خانة, 9]`. والهيكل يُمرَّر بالقيمة، فكل استدعاء لـ `قيمة` يعمل على نسخته.
-3. **minimax:** `قيمة` تجرّب كل خانة فارغة وتستدعي نفسها للاعب الآخر، وتفضّل الفوز الأقرب (`10 - عمق`).
-4. **الإدخال:** `اقرأ_حركة` تقرأ حتى ينتهي الإدخال (`انتهى_الدخل()`)، و`حلل(سطر, عدد64) والا خ:` ترفض ما ليس رقماً، وتتحقق من المدى ومن أن الخانة فارغة.
+1. **The enum `خانة` (square):** empty, me, or computer. A `حالات` on the enum is checked at compile time: forgetting a case is an error.
+2. **The board is a struct with a fixed array:** `مصفوفة[خانة, 9]`. A struct is passed by value, so each call to `قيمة` works on its own copy.
+3. **minimax:** `قيمة` (value) tries every empty square and calls itself for the other player, preferring the nearest win (`10 - عمق`).
+4. **Input:** `اقرأ_حركة` reads until the input ends (`انتهى_الدخل()`), `حلل(سطر, عدد64) والا خ:` rejects anything that is not a number, and it checks the range and that the square is empty.
 
-## ما كان صعباً
+## What was hard
 
-- **نسخ خفية في الدالة الساخنة (في 0.9.1):** `رقم_في` كانت تكتب `عدد(جزء(ن, موضع, موضع + 1))` (اليوم `حلل(جزء(...), عدد64)`). في 0.9.1 كان `عدد()` على العرض يحجز نسخة لا تُعاد في كل نداء، وminimax يناديها عشرات الآلاف من المرات، فأبقى هذا السطر وحده في التقرير 1.1 مليون كتلة (20 م.ب) حتى الخروج، وكشفها `--debug-mem` بالسطر. **في 0.10.0** أُزيلت هذه النسخ: البرنامج نفسه بـ `--debug-mem` لا يذكر هذا السطر في تقريره، ولا بـ 0.17.1 (مشاهدة).
-- **الحل الالتفافي** (غير مشغَّل هنا): أن تُحسب خطوط الفوز أعداداً مرة واحدة في قائمة، بدل تحويل الأحرف في كل نداء.
+- **Hidden copies in the hot function (in 0.9.1):** `رقم_في` used to write `عدد(جزء(ن, موضع, موضع + 1))` (today `حلل(جزء(...), عدد64)`). In 0.9.1, `عدد()` on a view allocated a copy that was never given back on every call, and minimax calls it tens of thousands of times, so in the report this one line alone kept 1.1 million blocks (20 MB) until exit, and `--debug-mem` revealed it by line. **In 0.10.0** these copies are gone: the same program with `--debug-mem` does not mention this line in its report, nor with 0.17.1 (observed).
+- **The workaround** (not run here): compute the winning lines as numbers once, in a list, instead of converting characters on every call.
 
-## ما تعلّمناه
+## What we learned
 
-- التعداد مع `حالات` المكتملة يجعل منطق اللعبة واضحاً ومفحوصاً.
-- الهيكل بالقيمة يغني عن التراجع اليدوي في بحث كهذا.
-- عُدّت 56490 عقدة في هذه اللعبة، والزمن في التقرير 0.24 ث مبنياً.
+- An enum with a complete `حالات` makes the game's logic clear and checked.
+- A struct passed by value saves manual undoing in a search like this.
+- 56490 nodes were counted in this game, and the time in the report was 0.24 s built.

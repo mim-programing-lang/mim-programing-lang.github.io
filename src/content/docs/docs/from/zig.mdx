@@ -1,41 +1,41 @@
 ---
-title: "ابدأ من Zig"
-description: "لمبرمج Zig: ما يقابل المخصصات وdefer وerrdefer و!T وtry وcatch في ميم 0.17.1، وأين تخالف ميم نموذج Zig."
-keywords: ["zig", "من زيغ", "defer", "errdefer", "allocator", "arena", "comptime"]
+title: "Coming from Zig"
+description: "For Zig programmers: what corresponds to allocators, defer, errdefer, !T, try and catch in Meem 0.17.1, and where Meem departs from Zig's model."
+keywords: ["zig", "from zig", "defer", "errdefer", "allocator", "arena", "comptime"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-ميم أقرب إلى Zig من أي لغة تعليمية: المخصص قيمة تُمرَّر، و`خاتمه` تقابل `defer`، و`!نوع` تقابل `!T`. ولم يكن Zig مثبتاً على جهاز التحليل، فما يخص Zig هنا من وثائقه، **غير مجرَّب**.
+Meem is closer to Zig than to any teaching language: an allocator is a value that is passed around, `خاتمه` corresponds to `defer`, and `!نوع` corresponds to `!T`. Zig was not installed on the analysis machine, so what is said here about Zig comes from its documentation and is **not tried**.
 
-## ما يقابل ماذا
+## What corresponds to what
 
-| في Zig | في ميم |
+| In Zig | In Meem |
 |---|---|
-| `std.mem.Allocator` يُمرَّر | المخصص وسيطاً أخيراً، ويجوز تركه فيُمرَّر `الافتراضي` |
-| `ArenaAllocator` | `ساحة(الاصل)` و`اعد` |
+| passing a `std.mem.Allocator` | the allocator as the last argument, which may be left out, and then `الافتراضي` is passed |
+| `ArenaAllocator` | `ساحة(الاصل)` and `اعد` |
 | `FixedBufferAllocator` | `مخزن_ثابت` |
-| `GeneralPurposeAllocator` في التنقيح | الكاشف، افتراضي في `meem برنامج.م` وبـ `--debug` في `meem build`؛ و`--debug-mem` يضيف تقرير التسرب |
+| `GeneralPurposeAllocator` in debugging | the detector, on by default in `meem برنامج.م` and with `--debug` in `meem build`; `--debug-mem` adds the leak report |
 | `defer` / `errdefer` | `خاتمه` / `خاتمه_عند_خطأ` |
-| `!T`، `try`، `catch` | `!نوع`، `جرّب`، `والا` |
-| `error{...}` | كتلة `اخطاء:`، ومجموعة الأخطاء في التوقيع اختيارية: `!{غير_موجود, ممنوع} نص` (منذ 0.11.0) |
-| `?T` | `ن؟` (منذ 0.11.0)، و`والا` بديلاً |
-| `fn max(comptime T: type, ...)` | `داله اكبر[ن](ا ن, ب ن) ن:` بالاستنتاج من الوسائط (منذ 0.15.0) |
-| Debug / ReleaseFast | التشغيل المباشر بالكاشف / `meem build` أو `--release` بلا كاشف. وفحص الحدود والتجاوز في الوضعين، و`بلا_فحص` داخل `خطر` موضعياً |
+| `!T`, `try`, `catch` | `!نوع`, `جرّب`, `والا` |
+| `error{...}` | an `اخطاء:` (errors) block, and an optional error set in the signature: `!{غير_موجود, ممنوع} نص` (since 0.11.0) |
+| `?T` | `ن؟` (since 0.11.0), with `والا` (else) for a fallback |
+| `fn max(comptime T: type, ...)` | `داله اكبر[ن](ا ن, ب ن) ن:`, inferred from the arguments (since 0.15.0) |
+| Debug / ReleaseFast | a direct run with the detector / `meem build` or `--release` without it. Bounds and overflow are checked in both modes, and `بلا_فحص` inside `خطر` switches that off locally |
 
-<Example file="guide/ذاكرة_خاتمه.م" title="خاتمه مثل defer" />
+<Example file="guide/ذاكرة_خاتمه.م" title="خاتمه, like defer" />
 
-<Example file="guide/اخطاء_عند_خطأ.م" title="خاتمه_عند_خطأ مثل errdefer" />
+<Example file="guide/اخطاء_عند_خطأ.م" title="خاتمه_عند_خطأ, like errdefer" />
 
-## أين تخالف ميم نموذج Zig (0.17.1)
+## Where Meem departs from Zig's model (0.17.1)
 
-- **«لا حجز مخفي» قاعدة منذ 0.10.0، باستثناء واحد:** نمو `ن += ذيل` يترك المخزن القديم (تسرب محدود بنحو ضعفي الطول النهائي). وفي 0.9.1 كانت العمليات على «عرض» تحجز نسخاً لا تُعاد.
-- **الشريحة والنص:** النص `{مؤشر، طول، مالك}`، والعرض نص على بايتات نص آخر يعيش بعمره.
-- **لا `comptime`:** المعمّم بمعاملات نوع تُنسخ لكل تركيبة، والقيد سمة (`سمة` و`يحقق`، منذ 0.17.0)، لا شيفرة تُنفَّذ عند الترجمة.
-- **لا مخصصات يكتبها المستخدم**، ولا `resize` ولا محاذاة.
-- **الكاشف وقت التشغيل لا وقت الترجمة،** ولا يرى ذاكرة C، و`حرر` لا يتبع ما في داخل الحاوية (لا `deinit` عميق).
-- **لا تتبّع كامل للخطأ:** «نشأ في» بسطر أول `ارجع` أرجعه، وسطر «ثم» لكل `جرّب` مرّ به في التشغيل المباشر (منذ 0.11.0)؛ وZig له error return trace كامل في التنقيح.
+- **«No hidden allocation» is the rule since 0.10.0, with one exception:** growing with `ن += ذيل` leaves the old buffer behind (a bounded leak of about twice the final length). In 0.9.1, operations on a «view» allocated copies that were never given back.
+- **Slices and strings:** a string is `{pointer, length, owner}`, and a view is a string on the bytes of another string, living as long as it does.
+- **No `comptime`:** generics use type parameters copied for each combination, and a constraint is a trait (`سمة` and `يحقق`, since 0.17.0), not code run at compile time.
+- **No user-written allocators**, and no `resize` or alignment.
+- **The detector works at run time, not compile time,** it does not see C memory, and `حرر` does not follow what is inside a container (no deep `deinit`).
+- **No full error trace:** «نشأ في» (originated in) with the line of the first `ارجع` that returned it, and a «ثم» (then) line for each `جرّب` it passed through in a direct run (since 0.11.0); Zig has a full error return trace in debug builds.
 
-## اقرأ أيضاً
+## See also
 
-[الذاكرة في ميم](/docs/understand/memory/) · [التعامل مع الأخطاء](/docs/understand/errors/) · [ميم مقابل C وZig](/docs/understand/compare/)
+[Memory in Meem](/docs/understand/memory/) · [Dealing with errors](/docs/understand/errors/) · [Meem compared with C and Zig](/docs/understand/compare/)

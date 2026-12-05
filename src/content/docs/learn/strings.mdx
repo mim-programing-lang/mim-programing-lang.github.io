@@ -1,7 +1,7 @@
 ---
-title: "11. المزيد عن النصوص"
-description: "قسّم النص، وابحث فيه، واحذف الفراغات من طرفيه."
-keywords: ["نص", "نصوص", "تقسيم", "قص_الفراغات", "يحوي"]
+title: "11. More about strings"
+description: "Split a string, search it, and trim the spaces from both ends."
+keywords: ["string", "strings", "split", "trim", "contains", "تقسيم"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,38 +14,38 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تقسّم نصاً، وتبحث فيه، وتحذف الفراغات من طرفيه.
+To split a string, search it, and trim the spaces from both ends.
 
-## الشرح
+## Explanation
 
-- `تقسيم(ن, فاصل)` تقسّم النص إلى قائمة نصوص عند كل موضع يظهر فيه الفاصل.
-- `قص_الفراغات(ن)` ترجع النص بلا فراغات في أوله وآخره.
-- `يحوي(ن, جزء)` تجيب: هل يظهر الجزء في النص؟ و`يبدأ_بـ(ن, بادئة)` تجيب: هل يبدأ النص بها؟
+- `تقسيم(ن, فاصل)` (split) splits the string into a list of strings at every place the separator appears.
+- `قص_الفراغات(ن)` (trim) returns the string without spaces at its start and end.
+- `يحوي(ن, جزء)` (contains) answers: does the part appear in the string? And `يبدأ_بـ(ن, بادئة)` (starts with) answers: does the string start with it?
 
 <aside class="lesson-note">
 
-**ملاحظة:** `جزء` و`قص_الفراغات` ترجعان «عرضاً» على النص الأصل بلا نسخ، و`طول` والمقارنة والفهرسة على العرض لا تحجز شيئاً (منذ 0.10.0). لكن العرض يعيش بعمر نصه الأصل: لا تحرّر الأصل وأنت ما زلت تستعمل العرض. أما `تقسيم` فتحجز القائمة ونصاً لكل قطعة. التفصيل في [الحجز والأداء في المدمجات](/docs/stdlib/allocation/).
+**Note:** `جزء` (slice) and `قص_الفراغات` return a «view» onto the original string without copying, and `طول`, comparison and indexing on a view allocate nothing (since 0.10.0). But a view lives as long as its original string: do not free the original while you still use the view. `تقسيم`, on the other hand, allocates the list and a string for each piece. Details in [allocation and performance of builtins](/docs/stdlib/allocation/).
 
 </aside>
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#10" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-ظن أن `طول` يعدّ البايتات: إنه يعدّ نقاط الترميز، وعلامات التشكيل تُعدّ أيضاً. **نقطة الترميز** وحدة العدّ في النصوص ([المصطلحات](/docs/glossary/)).
+Thinking that `طول` (length) counts bytes: it counts code points, and diacritics count too. A **code point** is the counting unit for strings ([glossary](/docs/glossary/)).
 
-## تمرين
+## Exercise
 
-احذف الفراغات من طرفي «  ميم لغة عربية صغيرة  »، وقسّمها كلمات، واطبع عددها والكلمات التي تبدأ بالعين.
+Trim the spaces from both ends of «  ميم لغة عربية صغيرة  », split it into words, and print how many there are and the words that start with the letter «ع».
 
-<Solution file="lessons/10_حل.م" title="الحل" />
+<Solution file="lessons/10_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الأنواع: النص](/docs/language/types/) · [المدمجات](/docs/stdlib/builtins/)
+[Types: the string](/docs/language/types/) · [Builtins](/docs/stdlib/builtins/)
 
 <NextLesson />

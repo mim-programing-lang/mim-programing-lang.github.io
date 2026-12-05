@@ -1,7 +1,7 @@
 ---
-title: "2. المتغيرات والحساب"
-description: "احفظ قيمة باسم واحسب بها، وفرّق بين القسمة الصحيحة والكسرية."
-keywords: ["متغير", "متغيرات", "نوع", "انواع", "حساب", "قسمة"]
+title: "2. Variables and arithmetic"
+description: "Store a value under a name and calculate with it, and tell integer division from fractional division."
+keywords: ["variable", "variables", "type", "types", "arithmetic", "division"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,43 +14,43 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تحفظ قيمة باسم وتحسب بها، وأن تفرّق بين القسمة الصحيحة والقسمة الكسرية.
+To store a value under a name and calculate with it, and to tell integer division from fractional division.
 
-## الشرح
+## Explanation
 
-- **المتغير** اسم تعطيه لقيمة: `الطول = 7`.
-- لكل قيمة **نوع**: `7` عدد صحيح ونوعه `عدد64`، و`3.5` كسر ونوعه `كسر64` (الرقم حجمه بالبتات)، و`"ميم"` نص ونوعه `نص`. لا تكتب اسم النوع الآن: ميم تعرفه من القيمة.
-- يتحدد نوع المتغير بأول قيمة تعطيها له، أو تكتبه أنت بعد اسمه: `س عدد64 = 3`.
-- القسمة `/` بين عددين صحيحين تعطي عدداً صحيحاً، فتحذف ما بعد الفاصلة العشرية (بالتقريب نحو الصفر): `7 / 2` هو `3`.
-- ولا تخلط ميم صحيحاً بكسر بلا تحويل، فلا تخفي عنك أيهما أردت: لتحصل على `3.5` من المتغير `الطول` حوّله أولاً، `كسر64(الطول) / 2`. أما الرقم المكتوب نفسه فيأخذ النوع المطلوب، فـ `7 / 2.0` تعطي `3.5`.
+- A **variable** is a name you give to a value: `الطول = 7`.
+- Every value has a **type**: `7` is an integer of type `عدد64` (64-bit integer), `3.5` is a float of type `كسر64` (64-bit float), and `"ميم"` is text of type `نص` (string). The number in the type name is its size in bits. You do not write the type yet: Meem knows it from the value.
+- A variable's type is set by the first value you give it, or you write it after the name: `س عدد64 = 3`.
+- Division `/` between two integers gives an integer: it drops what comes after the decimal point (rounding toward zero): `7 / 2` is `3`.
+- Meem does not mix an integer and a float without a conversion, so it never hides which one you meant: to get `3.5` from the variable `الطول`, convert it first, `كسر64(الطول) / 2`. A number written directly takes the type it needs, so `7 / 2.0` gives `3.5`.
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#2" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-تغيير نوع المتغير بعد أول إسناد:
+Changing a variable's type after its first assignment:
 
-<HBExample id="errors/common.md#9" label="يسبب الخطأ" section="تغيير نوع المتغير" />
+<HBExample id="errors/common.md#9" label="Causes the error" section="تغيير نوع المتغير" />
 
-<HBExample id="errors/common.md#10" label="يصلحه" section="تغيير نوع المتغير" />
+<HBExample id="errors/common.md#10" label="Fixes it" section="تغيير نوع المتغير" />
 
-ومن الأخطاء أيضاً:
+Other mistakes:
 
-- قسمة متغير صحيح على كسر بلا تحويل: `الطول / 2.0` خطأ [E0458](/docs/errors/catalog/#E0458) «لا نوع يسعهما»؛ اكتب `كسر64(الطول) / 2`.
-- تسمية متغير باسم دالة مدمجة، فاسمها محجوز: `طول = 7` خطأ نحوي [E0474](/docs/errors/catalog/#E0474) «'طول' اسم دالة مدمجة ولا يكون اسم متغير أو معامل».
+- Dividing an integer variable by a float without a conversion: `الطول / 2.0` is error [E0458](/docs/errors/catalog/#E0458) «لا نوع يسعهما» (no type holds both); write `كسر64(الطول) / 2`.
+- Naming a variable after a builtin function, because that name is reserved: `طول = 7` is syntax error [E0474](/docs/errors/catalog/#E0474) «'طول' اسم دالة مدمجة ولا يكون اسم متغير أو معامل» ('طول' is a builtin function name and cannot be a variable or parameter name).
 
-## تمرين
+## Exercise
 
-مستطيل طوله 7 وعرضه 3: اطبع مساحته ومحيطه، ثم ناتج `7 / 2` و`7 / 2.0`، ولاحظ الفرق.
+A rectangle is 7 long and 3 wide: print its area and perimeter, then the results of `7 / 2` and `7 / 2.0`, and notice the difference.
 
-<Solution file="lessons/02_حل.م" title="الحل" />
+<Solution file="lessons/02_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الأنواع](/docs/language/types/) · [التعابير](/docs/language/expressions/)
+[Types](/docs/language/types/) · [Expressions](/docs/language/expressions/)
 
 <NextLesson />

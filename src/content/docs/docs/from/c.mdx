@@ -1,55 +1,55 @@
 ---
-title: "ابدأ من C"
-description: "لمبرمج C: ما يقابل مفاهيم C في ميم 0.17.1 (الأنواع والمؤشرات والذاكرة والأخطاء وstruct)، وما سيفاجئك، وما سيعجبك."
-keywords: ["c", "من سي", "مبرمج سي", "malloc", "free", "struct", "مؤشر", "printf"]
+title: "Coming from C"
+description: "For C programmers: what corresponds to C's concepts in Meem 0.17.1 (types, pointers, memory, errors and struct), what will surprise you, and what you will like."
+keywords: ["c", "from c", "c programmer", "malloc", "free", "struct", "pointer", "printf"]
 ---
 
 import Example from '../../../../components/Example.astro';
 
-ميم تُترجم مثل C إلى شيفرة آلة (عبر LLVM)، وذاكرتها يدوية. لكنها تفحص الحساب والفهرسة دائماً، وتكتب الأخطاء قيماً في التوقيع.
+Like C, Meem compiles to machine code (through LLVM), and its memory is manual. But it always checks arithmetic and indexing, and it writes errors as values in the signature.
 
-## ما يقابل ماذا
+## What corresponds to what
 
-| في C | في ميم |
+| In C | In Meem |
 |---|---|
-| `int8_t` .. `int64_t`، `uint8_t` .. `uint64_t`، `float`، `double`، `bool` | `عدد8` .. `عدد64`، `طبيعي8` .. `طبيعي64`، `كسر32`، `كسر64`، `منطقي`؛ والتوسيع ضمني والتضييق صريح يُفحص (`عدد8(ن)`) |
-| `char *` منتهٍ بصفر | `نص`: UTF-8 بطوله، و`طول` يعدّ **الأحرف** لا البايتات |
-| `struct` | `هيكل`: يُمرَّر بالقيمة؛ وإرجاع عدة قيم بصف: `(خارج عدد64, باقي عدد64)` |
-| `union` مع وسم | `تعداد` بحمولة: `دائرة(نق كسر64)`، وفكّه بـ `حالات` (منذ 0.15.0) |
-| مصفوفة ثابتة / مصفوفة تنمو | `مصفوفة[نوع, حجم]` (تُنسخ عند الإسناد) / `قائمة[نوع]` |
-| `malloc` / `free` | الحجز من مخصص (ضمني في الغالب) / `حرر(س)` |
-| `T *` و`NULL` | `مؤشر[نوع]` بـ `جديد` و`محتوى`، و`لاشيء`؛ **لا حساب عناوين** |
-| `void *` من مكتبة | `مؤشر_خام`، ولا يُقرأ إلا داخل `خطر` |
-| رمز إرجاع و`errno` | `!نوع` و`خطأ.اسم`، ومعالجته إلزامية |
-| `goto cleanup` | `خاتمه` و`خاتمه_عند_خطأ` |
+| `int8_t` .. `int64_t`, `uint8_t` .. `uint64_t`, `float`, `double`, `bool` | `عدد8` .. `عدد64`, `طبيعي8` .. `طبيعي64`, `كسر32`, `كسر64`, `منطقي`; widening is implicit and narrowing is explicit and checked (`عدد8(ن)`) |
+| zero-terminated `char *` | `نص`: UTF-8 with its length, and `طول` counts **characters**, not bytes |
+| `struct` | `هيكل` (struct): passed by value; several return values with a tuple: `(خارج عدد64, باقي عدد64)` |
+| a tagged `union` | an `تعداد` (enum) with a payload: `دائرة(نق كسر64)`, unpacked with `حالات` (since 0.15.0) |
+| fixed array / growable array | `مصفوفة[نوع, حجم]` (copied on assignment) / `قائمة[نوع]` |
+| `malloc` / `free` | allocation from an allocator (usually implicit) / `حرر(س)` |
+| `T *` and `NULL` | `مؤشر[نوع]` with `جديد` and `محتوى`, and `لاشيء`; **no pointer arithmetic** |
+| `void *` from a library | `مؤشر_خام`, readable only inside `خطر` |
+| a return code and `errno` | `!نوع` and `خطأ.اسم`, and handling them is mandatory |
+| `goto cleanup` | `خاتمه` and `خاتمه_عند_خطأ` |
 | `#include` | `استورد` |
-| `printf` | `اطبع` بالفواصل، و`رياضيات.نسق` و`نسق_عدد` للتنسيق |
-| تجاوز غير معرَّف | خطأ تشغيل برمز 3؛ والالتفاف صريح: `جمع_ملتف` وأخواتها لعملية، و`--fast` للبرنامج كله |
-| استدعاء مكتبة C | `خارجي` بأنواع C صريحة |
+| `printf` | `اطبع` with commas, and `رياضيات.نسق` and `نسق_عدد` for formatting |
+| undefined overflow | a runtime error with code 3; wrapping is explicit: `جمع_ملتف` (wrapping add) and its siblings for one operation, `--fast` for the whole program |
+| calling a C library | `خارجي` with explicit C types |
 
-<Example file="lessons/17_خارجي.م" title="دالتان من مكتبة C" />
+<Example file="lessons/17_خارجي.م" title="Two functions from a C library" />
 
-<Example file="guide/ذاكرة_تجاوز.م" title="التجاوز خطأ لا سلوك غير معرَّف" />
+<Example file="guide/ذاكرة_تجاوز.م" title="Overflow is an error, not undefined behaviour" />
 
-## ما سيفاجئك (من تجربة كتابة برامج حقيقية بـ 0.9.1، ومُراجَع على 0.17.1)
+## What will surprise you (from writing real programs with 0.9.1, reviewed on 0.17.1)
 
-- **وضعان كما في Zig:** `meem برنامج.م` يشغّله بكاشف ذاكرة يكشف الاستعمال بعد التحرير والتحرير المزدوج بسطريهما، و`meem build` يبني بلا كاشف، وفيه الاستعمال بعد التحرير عبر اسم آخر سلوك غير معرَّف كما في C. ابنِ بـ `--debug` لتبقي الكاشف.
-- **`حرر` لا يتبع:** تحرير قائمة قوائم يترك الداخلية، كـ `free` على مصفوفة مؤشرات.
-- **الأحرف قبل البايتات:** `طول` و`جزء` بالأحرف؛ والعمليات بالبايت بأسماء صريحة (`طول_بايت`، `جزء_بايت`، `بايتات_نص`، منذ 0.14.0).
-- **المعمّم بالنسخ:** `داله اكبر[ن](...)` و`هيكل زوج[ا, ب]:` يُنسخان لكل تركيبة أنواع، والقيد سمة (`[ن يحقق قابل_للمقارنة]`، منذ 0.17.0)؛ ولا تعدد أشكال حركي.
-- **`هيكل_سي` يُعرَّف قبل التصريح الذي يستعمله.**
-- **الخطأ قيمة بسياق صغير** (منذ 0.11.0): اسم ورسالة وسبب، و«نشأ في» بسطر أول `ارجع` أرجعه؛ لا تتبّع كامل للمكدس.
-- **لا `printf` ولا دوال بعدد متغير من الوسائط**، ولا هياكل بالقيمة إلى C.
-- **البناء الساكن (musl) أبطأ** من `--dynamic` في البرامج الكثيرة الحجز.
+- **Two modes, as in Zig:** `meem برنامج.م` runs the program with a memory detector that catches use after free and double free, naming both lines, while `meem build` builds without the detector, and in that file use after free through another name is undefined behaviour, as in C. Build with `--debug` to keep the detector.
+- **`حرر` does not follow:** freeing a list of lists leaves the inner lists, like `free` on an array of pointers.
+- **Characters before bytes:** `طول` and `جزء` work in characters; byte operations have explicit names (`طول_بايت`, `جزء_بايت`, `بايتات_نص`, since 0.14.0).
+- **Generics by copying:** `داله اكبر[ن](...)` and `هيكل زوج[ا, ب]:` are copied for each combination of types, and a constraint is a trait (`[ن يحقق قابل_للمقارنة]`, since 0.17.0); there is no dynamic polymorphism.
+- **A `هيكل_سي` must be defined before the declaration that uses it.**
+- **An error is a value with a small context** (since 0.11.0): a name, a message and a cause, and «نشأ في» (originated in) with the line of the first `ارجع` that returned it; there is no full stack trace.
+- **No `printf` and no variadic functions**, and no structs by value to C.
+- **The static build (musl) is slower** than `--dynamic` in allocation-heavy programs.
 
-## وما سيعجبك
+## And what you will like
 
-- الحدود والتجاوز مفحوصة افتراضياً، برسالة بالسطر والمعرّف.
-- `خاتمه` و`خاتمه_عند_خطأ` بترتيب صحيح عبر الدوال.
-- ملف تنفيذي ساكن بعشرات الكيلوبايتات، يُبنى في نحو ثانية.
-- أداء الشيفرة الخوارزمية بمستوى C ([دايكسترا وشجرة بحث](/learn/projects/algorithms/)).
-- `خارجي` سطر لكل دالة، والرمز يُفحص عند الترجمة.
+- Bounds and overflow are checked by default, with a message giving the line and the ID.
+- `خاتمه` and `خاتمه_عند_خطأ` run in the right order across functions.
+- A static executable of tens of kilobytes, built in about a second.
+- Algorithmic code performs on a par with C ([Dijkstra and a search tree](/learn/projects/algorithms/)).
+- `خارجي` is one line per function, and the symbol is checked at compile time.
 
-## اقرأ أيضاً
+## See also
 
-[الذاكرة في ميم](/docs/understand/memory/) · [ما هو خطر؟](/docs/understand/unsafe/) · [ميم مقابل C وZig](/docs/understand/compare/) · [استدعاء C](/docs/language/ffi/)
+[Memory in Meem](/docs/understand/memory/) · [What is خطر?](/docs/understand/unsafe/) · [Meem compared with C and Zig](/docs/understand/compare/) · [Calling C](/docs/language/ffi/)

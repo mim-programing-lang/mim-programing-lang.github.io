@@ -1,7 +1,7 @@
 ---
-title: "ورقة الغش"
-description: "ميم 0.17.1 في صفحة واحدة قابلة للطباعة: الأنواع، والتحكم، والدوال، والهياكل، والتعداد، والأخطاء، والذاكرة، والوحدات، والأوامر."
-keywords: ["ورقة غش", "ملخص", "مرجع سريع", "cheatsheet", "طباعة", "صيغ"]
+title: "Cheat sheet"
+description: "Meem 0.17.1 on one printable page: types, control flow, functions, structs, enums, errors, memory, modules and commands."
+keywords: ["cheat sheet", "summary", "quick reference", "cheatsheet", "print", "syntax"]
 tableOfContents: false
 ---
 
@@ -9,106 +9,106 @@ import Example from '../../../components/Example.astro';
 
 <div class="cheatsheet">
 
-ملخص للصيغ لا شرح لها؛ الشرح في [تعلّم ميم](/learn/) و[فهرس المرجع](/docs/reference/). اطبعها من المتصفح: تُطبع بلا القوائم.
+A summary of the syntax without explanations; the explanations are in [Learn Meem](/learn/) and the [reference index](/docs/reference/). Print it from your browser: it prints without the menus. The code is Meem's own, so it is in Arabic.
 
-## الأساسيات
+## The basics
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| طباعة | `اطبع("س = ", س)` (بلا فاصل بين القيم) |
-| تعليق | `# حتى آخر السطر` |
-| متغير ونوعه | `س = 5` · `س عدد64 = 5` (النوع ثابت من أول قيمة) |
-| ثابت | `ثابت حد = 100` |
-| الأنواع | `عدد64` (و`عدد8` `عدد16` `عدد32`) · `طبيعي8` .. `طبيعي64` و`بايت` · `كسر64` (و`كسر32`) · `نص` · `رمز` · `منطقي` (`صواب`/`خطاء`) |
-| اختياري | `ن؟`: قيمة أو `لاشيء` · `اذا س != لاشيء:` · `س والا بديل` |
-| صف | `داله قسم(ا عدد64, ب عدد64) (خارج عدد64, باقي عدد64):` · `خ, ب = قسم(17, 5)` · `ن.خارج` |
-| تحويل | `نص(5)` · `حلل("5", عدد64) والا 0` · `كسر64(7)` · تضييق يُفحص: `عدد8(ن)` |
-| قسمة | `7 / 2` = 3 (صحيحة) · `كسر64(ن) / 2` (صحيح وكسر لا يُخلطان بلا تحويل) · `7 % 2` = 1 |
-| إدخال | `س = اقرأ("رسالة: ") والا ""` (`لاشيء` عند نهاية الإدخال) |
+| Print | `اطبع("س = ", س)` (no separator between the values) |
+| Comment | `# to the end of the line` |
+| Variable and its type | `س = 5` · `س عدد64 = 5` (the type is fixed by the first value) |
+| Constant | `ثابت حد = 100` |
+| Types | `عدد64` (64-bit integer; also `عدد8` `عدد16` `عدد32`) · `طبيعي8` .. `طبيعي64` and `بايت` (unsigned) · `كسر64` (64-bit float; also `كسر32`) · `نص` (string) · `رمز` (character) · `منطقي` (boolean: `صواب`/`خطاء`) |
+| Optional | `ن؟`: a value or `لاشيء` (nothing) · `اذا س != لاشيء:` · `س والا بديل` |
+| Tuple | `داله قسم(ا عدد64, ب عدد64) (خارج عدد64, باقي عدد64):` · `خ, ب = قسم(17, 5)` · `ن.خارج` |
+| Conversion | `نص(5)` · `حلل("5", عدد64) والا 0` (parse) · `كسر64(7)` · checked narrowing: `عدد8(ن)` |
+| Division | `7 / 2` = 3 (integer) · `كسر64(ن) / 2` (an integer and a float do not mix without a conversion) · `7 % 2` = 1 |
+| Input | `س = اقرأ("رسالة: ") والا ""` (`لاشيء` at the end of input) |
 
-## التحكم
+## Control flow
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| شرط | `اذا ...:` · `غير ذلك اذا ...:` · `غير ذلك:` |
-| منطق | `و` · `او` · `!` |
-| حلقة عددية | `لكل ع في مدى(1, 11):` (لا تشمل 11) |
-| على قائمة أو قاموس أو نص | `لكل ع في ق:` |
-| طالما | `طالما شرط:` |
-| خروج / تخطٍّ | `توقف` · `تجاوز` |
-| مطابقة | `حالات س:` ثم `حاله قيمة:` و`حاله _:` |
+| Condition | `اذا ...:` (if) · `غير ذلك اذا ...:` (else if) · `غير ذلك:` (else) |
+| Logic | `و` (and) · `او` (or) · `!` (not) |
+| Counting loop | `لكل ع في مدى(1, 11):` (does not include 11) |
+| Over a list, dictionary or string | `لكل ع في ق:` |
+| While | `طالما شرط:` |
+| Break / continue | `توقف` · `تجاوز` |
+| Match | `حالات س:` then `حاله قيمة:` and `حاله _:` |
 
-## المجموعات
+## Collections
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| قائمة | `ق = [1, 2, 3]` · `ق قائمة[نص] = []` |
-| إضافة / طول / بحث | `اضف(ق, 4)` · `طول(ق)` · `بحث(ق, 2) والا -1` (`لاشيء` إن لم يوجد) |
-| ترتيب | `رتب(ق)` · `رتب_ب(ق, دالة_قبل)` |
-| قاموس | `د = {"ا": 1}` · `د["ب"] = 2` · `يوجد(د, "ا")` · `احذف(د, "ا")` (ترجع المحذوف) |
-| مصفوفة ثابتة | `م مصفوفة[عدد64, 4] = [0, 0, 0, 0]` |
-| نصوص | `تقسيم(ن, " ")` · `قص_الفراغات(ن)` · `جزء(ن, 0, 3)` · `يحوي(ن, "س")` · `دمج_نصوص(ا, ب)` |
+| List | `ق = [1, 2, 3]` · `ق قائمة[نص] = []` |
+| Add / length / search | `اضف(ق, 4)` · `طول(ق)` · `بحث(ق, 2) والا -1` (`لاشيء` if not found) |
+| Sort | `رتب(ق)` · `رتب_ب(ق, دالة_قبل)` |
+| Dictionary | `د = {"ا": 1}` · `د["ب"] = 2` · `يوجد(د, "ا")` · `احذف(د, "ا")` (returns what it removed) |
+| Fixed array | `م مصفوفة[عدد64, 4] = [0, 0, 0, 0]` |
+| Strings | `تقسيم(ن, " ")` · `قص_الفراغات(ن)` · `جزء(ن, 0, 3)` · `يحوي(ن, "س")` · `دمج_نصوص(ا, ب)` |
 
-## الدوال والهياكل والتعداد
+## Functions, structs and enums
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| دالة | `داله اسم(س عدد64, ص نص) عدد64:` ثم `ارجع ...` |
-| بلا قيمة | `داله اسم() فراغ:` |
-| هيكل | `هيكل نقطة:` ثم حقل في كل سطر: `س عدد64` |
-| إنشاء ووصول | `ن = نقطة(1, 2)` · `ن.س` · `ق[0].س += 1` |
-| تعداد | `تعداد لون:` ثم عضو في كل سطر · `لون.احمر` · `عدد64(لون.احمر)` = 0 |
-| تعداد بحمولة | `دائرة(نق كسر64)` عضواً · `شكل.دائرة(1.0)` · `حاله شكل.دائرة(نق):` |
-| معمّم | `داله اكبر[ن](ا ن, ب ن) ن:` · `هيكل زوج[ا, ب]:` · صريحاً: `زوج[نص, عدد64](...)` |
-| سمة وقيد | `هيكل نقطة يحقق قابل_للمقارنة:` · `داله اصغر[ن يحقق قابل_للمقارنة](ا ن, ب ن) ن:` |
+| Function | `داله اسم(س عدد64, ص نص) عدد64:` then `ارجع ...` |
+| No return value | `داله اسم() فراغ:` |
+| Struct | `هيكل نقطة:` then one field per line: `س عدد64` |
+| Create and access | `ن = نقطة(1, 2)` · `ن.س` · `ق[0].س += 1` |
+| Enum | `تعداد لون:` then one member per line · `لون.احمر` · `عدد64(لون.احمر)` = 0 |
+| Enum with a payload | `دائرة(نق كسر64)` as a member · `شكل.دائرة(1.0)` · `حاله شكل.دائرة(نق):` |
+| Generic | `داله اكبر[ن](ا ن, ب ن) ن:` · `هيكل زوج[ا, ب]:` · explicitly: `زوج[نص, عدد64](...)` |
+| Trait and constraint | `هيكل نقطة يحقق قابل_للمقارنة:` · `داله اصغر[ن يحقق قابل_للمقارنة](ا ن, ب ن) ن:` |
 
-## الأخطاء
+## Errors
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| أسماء أخطائك | `اخطاء:` ثم اسم في كل سطر |
-| دالة قد تفشل | `داله ف() !عدد64:` · `ارجع خطأ.اسم` |
-| قيمة بديلة | `ن = ف() والا 0` |
-| معالجة بكتلة | `ن = ف() والا خ:` ثم `حالات خ:` وآخر سطر هو القيمة |
-| تمرير الفشل | `ن = جرّب ف()` |
-| تنظيف عند الفشل وحده | `خاتمه_عند_خطأ ...` |
-| أخطاء التشغيل | فهرس خارج القائمة، قسمة على صفر، تجاوز عرض النوع: رمز 3، لا تُعالَج |
+| Your error names | `اخطاء:` then one name per line |
+| A function that can fail | `داله ف() !عدد64:` · `ارجع خطأ.اسم` |
+| Fallback value | `ن = ف() والا 0` |
+| Handling with a block | `ن = ف() والا خ:` then `حالات خ:`, and the last line is the value |
+| Passing the failure on | `ن = جرّب ف()` |
+| Clean-up on failure only | `خاتمه_عند_خطأ ...` |
+| Runtime errors | Index outside a list, division by zero, overflowing the type's width: code 3, cannot be handled |
 
-## الذاكرة
+## Memory
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| تحرير | `حرر(س)` |
-| عند الخروج من الكتلة | `خاتمه حرر(س)` (بعكس الترتيب، عند كل مخرج) |
-| ساحة | `س_ = ساحة(الافتراضي)` · `خاتمه اعد(س_)` · `تقسيم(ن, " ", س_)` |
-| مؤشر | `م = جديد(نقطة(1, 2))` · `محتوى(م).س` · `حرر(م)` |
-| كشف ما لم يُحرَّر | `meem برنامج.م --debug-mem` |
-| حجز محلي منسي في دالة | خطأ ترجمة `E0472`: `خاتمه حرر(ن)` أو `ارجع ن` |
+| Free | `حرر(س)` |
+| On leaving the block | `خاتمه حرر(س)` (in reverse order, on every exit) |
+| Arena | `س_ = ساحة(الافتراضي)` · `خاتمه اعد(س_)` · `تقسيم(ن, " ", س_)` |
+| Pointer | `م = جديد(نقطة(1, 2))` · `محتوى(م).س` · `حرر(م)` |
+| Find what was not freed | `meem برنامج.م --debug-mem` |
+| A forgotten local allocation in a function | compile error `E0472`: `خاتمه حرر(ن)` or `ارجع ن` |
 
-## الوحدات وC
+## Modules and C
 
-| الغرض | الصيغة |
+| Purpose | Syntax |
 |---|---|
-| وحدة قياسية | `استورد رياضيات` ثم `رياضيات.جذر(2.0)` |
-| مكتبة مجموعات | `استورد مجموعات` · `كومة_من([3, 1])` · `طابور_من(...)` · `مجموعة_من(...)` |
-| ملف بجوارك | `استورد مساعد` (يجلب `مساعد.م`) |
-| دالة من C | `خارجي داله طول_c(ن نص) طبيعي64 باسم "strlen"` |
-| ذاكرة خام | `خطر:` ثم `احجز_خام(عدد32, 4)` |
+| Standard module | `استورد رياضيات` then `رياضيات.جذر(2.0)` |
+| Collections library | `استورد مجموعات` · `كومة_من([3, 1])` (heap) · `طابور_من(...)` (queue) · `مجموعة_من(...)` (set) |
+| A file next to yours | `استورد مساعد` (loads `مساعد.م`) |
+| A function from C | `خارجي داله طول_c(ن نص) طبيعي64 باسم "strlen"` |
+| Raw memory | `خطر:` then `احجز_خام(عدد32, 4)` |
 
-## الأوامر
+## Commands
 
-| الغرض | الأمر |
+| Purpose | Command |
 |---|---|
-| شغّل | `meem برنامج.م` · بوسائط: `meem برنامج.م -- ا ب` |
-| ابنِ ملفاً مستقلاً | `meem build برنامج.م -o برنامج` · حركياً: `--dynamic` |
-| افحص بلا تشغيل | `meem --check برنامج.م` · للأدوات: `--check --json` |
-| صارم | `--strict` (التحذيرات أخطاء) · `--strict-memory` (ما لا يُثبت تحريره خطأ) |
-| ما لا يثبته المجمّع | `--warn-unproven` (خارج الوضع الافتراضي منذ 0.17) |
-| كاشف الذاكرة | افتراضي في `meem برنامج.م` · بلا كاشف: `--release` · في الملف المبني: `build --debug` · مع تقرير التسرب: `--debug-mem` |
-| منع الخطر | `--no-unsafe` · `--no-ffi` · `--no-system` |
-| الإصدار والفحص الذاتي | `meem --version` · `meem --self-test` |
+| Run | `meem برنامج.م` · with arguments: `meem برنامج.م -- ا ب` |
+| Build a standalone file | `meem build برنامج.م -o برنامج` · dynamically: `--dynamic` |
+| Check without running | `meem --check برنامج.م` · for tools: `--check --json` |
+| Strict | `--strict` (warnings become errors) · `--strict-memory` (whatever is not proven freed is an error) |
+| What the compiler cannot prove | `--warn-unproven` (out of the default mode since 0.17) |
+| Memory detector | on by default in `meem برنامج.م` · without it: `--release` · in a built file: `build --debug` · with the leak report: `--debug-mem` |
+| Forbid the unsafe | `--no-unsafe` · `--no-ffi` · `--no-system` |
+| Version and self-test | `meem --version` · `meem --self-test` |
 
-## كل ما سبق في برنامج
+## All of the above in one program
 
 </div>
 

@@ -1,21 +1,21 @@
 ---
-title: "صدرت ميم 0.17.3 ومحرر ميم 0.5.0"
-description: "النشر الموحد: مجمّع ميم 0.17.3 ومحرر ميم 0.5.0، بعد سبعة إصدارات منذ 0.10.0: الأعداد بأحجامها، والاختياري، والصفوف، والتعداد بحمولة، والمعمّم والسمات، ومكتبة مجموعات."
-keywords: ["خبر", "اصدار", "0.17.3", "محرر", "0.5.0", "جديد"]
+title: "Meem 0.17.3 and Meem editor 0.5.0 are out"
+description: "The unified release: the Meem compiler 0.17.3 and the Meem editor 0.5.0, after seven releases since 0.10.0: sized numbers, optionals, tuples, enums with a payload, generics and traits, and the collections library."
+keywords: ["news", "release", "0.17.3", "editor", "0.5.0", "new"]
 ---
 
-**2026-11-15.** صدرت **ميم 0.17.3** ومعها **محرر ميم 0.5.0** (وفيه ميم 0.17.3 مضمَّناً)، على [صفحة التنزيل](/download/). وهي النسخة التجريبية قبل 1.0، وما نطلب اختباره في [جرّب 0.17.3 معنا](/beta/).
+**2026-11-15.** **Meem 0.17.3** is out, together with **Meem editor 0.5.0** (which has Meem 0.17.3 built in), on the [download page](/download/). It is the beta before 1.0, and what we ask you to test is in [Try 0.17.3 with us](/beta/).
 
-بين 0.10.0 و0.17.3 سبعة إصدارات لم تُنشر قبل اليوم، وبعضها **يكسر** برامج 0.10:
+Between 0.10.0 and 0.17.3 there are seven releases that were not published before today, and some of them **break** 0.10 programs:
 
-- **الأعداد بأحجامها:** `عدد64` و`كسر64` بدل `عدد` و`كسر`، والتحويل صريح ([الترحيل إلى 0.12](/docs/migration/to-0-12/)).
-- **النوع الاختياري:** `ن؟` يُفحص قبل الاستعمال، ولا يكون النص `لاشيء` ([الترحيل إلى 0.11](/docs/migration/to-0-11/)).
-- **الصفوف والتعداد بحمولة والمعمّم والسمات:** دروس جديدة في [الصفوف](/learn/tuples/) و[المعمّمة والسمات](/learn/generics/)، والمرجع في [المعمّم](/docs/language/generics/).
-- **مكتبة `مجموعات`:** كومة وطابور ومجموعة ([الدرس 19](/learn/collections/)).
-- **الذاكرة:** المؤقتات تُحرَّر وحدها، والتسريب المؤكد `E0472` خطأ ترجمة، و`--strict-memory`.
-- **الإدخال والإخراج:** القراءة سطراً سطراً، والملفات الثنائية، والنص بالبايت.
-- **سياسة التحذيرات:** ثلاثة عشر تحذيراً صارت أخطاء ترجمة، وما لا يثبته المجمّع خلف `--warn-unproven`.
+- **Sized numbers:** `عدد64` and `كسر64` instead of `عدد` and `كسر`, and conversion is explicit ([migrating to 0.12](/docs/migration/to-0-12/)).
+- **The optional type:** `ن؟` is checked before use, and a string cannot be `لاشيء` (nothing) ([migrating to 0.11](/docs/migration/to-0-11/)).
+- **Tuples, enums with a payload, generics and traits:** new lessons on [tuples](/learn/tuples/) and [generics and traits](/learn/generics/), and the reference in [generics](/docs/language/generics/).
+- **The `مجموعات` (collections) library:** a stack, a queue and a set ([lesson 19](/learn/collections/)).
+- **Memory:** temporaries are freed by themselves, the confirmed leak `E0472` is a compile error, and `--strict-memory`.
+- **Input and output:** line-by-line reading, binary files and byte strings.
+- **The warning policy:** thirteen warnings became compile errors, and what the compiler cannot prove is behind `--warn-unproven`.
 
-ومحرر ميم 0.5.0: الانتقال إلى التعريف، وإعادة تسمية الرمز، وإكمال أعضاء التعداد وحقول الصف، وتلوين صيغ 0.17.
+And Meem editor 0.5.0: go to definition, rename symbol, completion of enum members and tuple fields, and highlighting of the 0.17 forms.
 
-التفصيل كله في [سجل التغييرات](/docs/changelog/). وكل أمثلة الموقع والكتاب المرجعي شُغّلت بأرشيف 0.17.3 عند بناء الموقع.
+All the details are in [the changelog](/docs/changelog/). Every example on the site and in the reference handbook was run with the 0.17.3 archive when the site was built.

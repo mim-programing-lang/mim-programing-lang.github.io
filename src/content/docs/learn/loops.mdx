@@ -1,7 +1,7 @@
 ---
-title: "5. الحلقات"
-description: "كرّر بـ«لكل» و«مدى» و«طالما»، وأوقف الحلقة بـ«توقف»."
-keywords: ["حلقة", "حلقات", "تكرار", "لكل", "طالما", "مدى", "توقف"]
+title: "5. Loops"
+description: "Repeat with «لكل» (for), «مدى» (range) and «طالما» (while), and stop a loop with «توقف» (break)."
+keywords: ["loop", "loops", "repeat", "for", "while", "range", "break", "لكل"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,34 +14,34 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تكرّر بـ `لكل` و`مدى` و`طالما`، وتوقف الحلقة بـ `توقف`.
+To repeat with `لكل` (for), `مدى` (range) and `طالما` (while), and to stop a loop with `توقف` (break).
 
-## الشرح
+## Explanation
 
-- **الحلقة** تكرّر كتلة من الأسطر.
-- `لكل ع في مدى(1, 11):` تمرّ على الأعداد من 1 إلى ما قبل 11.
-- `طالما شرط:` تكرّر ما دام الشرط صواباً.
-- `توقف` تخرج من الحلقة، و`تجاوز` تنتقل إلى الدورة التالية.
-- `مج += ع` اختصار لـ `مج = مج + ع`.
+- A **loop** repeats a block of lines.
+- `لكل ع في مدى(1, 11):` goes through the numbers from 1 up to, but not including, 11.
+- `طالما شرط:` repeats as long as the condition is true.
+- `توقف` (break) leaves the loop, and `تجاوز` (continue) moves to the next round.
+- `مج += ع` is short for `مج = مج + ع`.
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#5" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-`مدى(1, 10)` لا تشمل 10: آخر عدد فيها 9.
+`مدى(1, 10)` does not include 10: its last number is 9.
 
-## تمرين
+## Exercise
 
-اطبع مجموع الأعداد الزوجية من 1 إلى 20، ثم جدول ضرب 3 من 1 إلى 5.
+Print the sum of the even numbers from 1 to 20, then the 3 times table from 1 to 5.
 
-<Solution file="lessons/05_حل.م" title="الحل" />
+<Solution file="lessons/05_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[العبارات](/docs/language/statements/) · [المدمجة `مدى`](/docs/stdlib/builtins/)
+[Statements](/docs/language/statements/) · [The builtin `مدى`](/docs/stdlib/builtins/)
 
 <NextLesson />

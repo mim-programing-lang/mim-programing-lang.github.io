@@ -1,7 +1,7 @@
 ---
-title: "13. الملفات"
-description: "اكتب ملفاً واقرأ سطوره."
-keywords: ["ملف", "ملفات", "اكتب_ملف", "اقرأ_سطور"]
+title: "13. Files"
+description: "Write a file and read its lines."
+keywords: ["file", "files", "write", "read lines", "ملفات"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,38 +14,38 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تكتب ملفاً وتقرأ سطوره.
+To write a file and read its lines.
 
-## الشرح
+## Explanation
 
-- بعد `استورد ملفات` تكتب `ملفات.اكتب_ملف(مسار, نص)` النص في الملف: تنشئه إن لم يكن موجوداً، وتستبدل محتواه كله إن كان موجوداً، ولا تضيف سطراً جديداً في آخره.
-- و`ملفات.اقرأ_سطور(مسار)` ترجع قائمة بسطور الملف، فتقرأ الملف كله في الذاكرة.
-- ولملف كبير اقرأه سطراً سطراً (منذ 0.14.0): `ق = جرّب ملفات.افتح_للقراءة(مسار)` ثم `خاتمه ملفات.اغلق(ق)`، و`ملفات.اقرأ_سطر(ق)` ترجع السطر التالي أو `لاشيء` عند نهاية الملف. وللكتابة `ملفات.افتح_للكتابة` و`ملفات.اكتب_سطر`، وللملفات الثنائية `اقرأ_ملف_بايتات` و`اكتب_ملف_بايتات`. التفصيل في [الوحدة ملفات](/docs/stdlib/files/).
-- دوال `ملفات` قد تفشل (الملف غير موجود، أو لا إذن)، فاكتب قبلها `جرّب`.
-- الوحدة `ملفات` **تجريبية**.
+- After `استورد ملفات` (import files), `ملفات.اكتب_ملف(مسار, نص)` (write file) writes the text to the file: it creates the file if it does not exist, replaces its whole content if it does, and does not add a newline at the end.
+- `ملفات.اقرأ_سطور(مسار)` (read lines) returns a list of the file's lines, so it reads the whole file into memory.
+- For a large file, read it line by line (since 0.14.0): `ق = جرّب ملفات.افتح_للقراءة(مسار)` (open for reading) then `خاتمه ملفات.اغلق(ق)` (close), and `ملفات.اقرأ_سطر(ق)` (read line) returns the next line or `لاشيء` (nothing) at the end of the file. For writing there are `ملفات.افتح_للكتابة` and `ملفات.اكتب_سطر`, and for binary files `اقرأ_ملف_بايتات` and `اكتب_ملف_بايتات`. Details in [the files module](/docs/stdlib/files/).
+- The functions of `ملفات` can fail (the file does not exist, or there is no permission), so write `جرّب` (try) before them.
+- The `ملفات` module is **experimental**.
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#12" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-نسيان `جرّب` أو `والا` مع دالة قد تفشل: هذا خطأ ترجمة، ورسالته تقول ما تكتب. وانتبه: `جرّب` في المستوى الأعلى من الملف تنهي البرنامج برمز الخروج 3 إن فشلت الدالة.
+Forgetting `جرّب` or `والا` with a function that can fail: this is a compile error, and its message tells you what to write. And note: `جرّب` at the top level of the file ends the program with exit code 3 if the function fails.
 
-<HBExample id="errors/common.md#23" label="يسبب الخطأ" section="نتيجة دالة قد تفشل مهملة" />
+<HBExample id="errors/common.md#23" label="Causes the error" section="نتيجة دالة قد تفشل مهملة" />
 
-<HBExample id="errors/common.md#24" label="يصلحه" section="نتيجة دالة قد تفشل مهملة" />
+<HBExample id="errors/common.md#24" label="Fixes it" section="نتيجة دالة قد تفشل مهملة" />
 
-## تمرين
+## Exercise
 
-اكتب ثلاث مهام في ملف «مهام.txt» سطراً لكل مهمة، ثم اقرأها واطبع عددها وأطولها.
+Write three tasks to the file «مهام.txt», one line per task, then read them back and print how many there are and the longest one.
 
-<Solution file="lessons/12_حل.م" title="الحل" />
+<Solution file="lessons/12_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الوحدة `ملفات`](/docs/stdlib/files/) · [معالجة الأخطاء](/docs/language/errors/)
+[The `ملفات` module](/docs/stdlib/files/) · [Error handling](/docs/language/errors/)
 
 <NextLesson />

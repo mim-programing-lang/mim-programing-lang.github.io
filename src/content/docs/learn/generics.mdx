@@ -1,7 +1,7 @@
 ---
-title: "18. المعمّمة والسمات"
-description: "اكتب دالة أو هيكلاً واحداً لكل نوع بمعامل نوع، وقيّده بسمة مثل «قابل_للمقارنة»."
-keywords: ["معمم", "معممة", "معمّم", "سمة", "سمات", "يحقق", "قيد", "قابل_للمقارنة"]
+title: "18. Generics and traits"
+description: "Write one function or struct for every type with a type parameter, and constrain it with a trait such as «قابل_للمقارنة» (comparable)."
+keywords: ["generic", "generics", "trait", "traits", "constraint", "معمم", "سمة", "يحقق"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -15,43 +15,43 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تكتب الدالة أو الهيكل مرة واحدة فيعمل بأنواع كثيرة، وأن تطلب من النوع ما تحتاجه منه بسمة.
+To write a function or a struct once so that it works with many types, and to require what you need from the type with a trait.
 
-## الشرح
+## Explanation
 
-- **معامل النوع** اسم بين قوسين مربعين بعد اسم الدالة: `داله اول_او[ن](عناصر قائمة[ن], بديل ن) ن:`. و`ن` يقوم مقام نوع ما (منذ 0.15.0).
-- لا تكتب النوع عند النداء: المجمّع **يستنتجه** من الوسائط، وينسخ الدالة لكل نوع تُنادى به، فلا كلفة وقت التشغيل.
+- A **type parameter** is a name in square brackets after the function's name: `داله اول_او[ن](عناصر قائمة[ن], بديل ن) ن:` (first or a fallback). `ن` stands for some type (since 0.15.0).
+- You do not write the type at the call: the compiler **infers** it from the arguments, and copies the function for each type it is called with, so there is no run-time cost.
 
-<Example file="lessons/معمم_اول.م" title="دالة واحدة لكل نوع" />
+<Example file="lessons/معمم_اول.م" title="One function for every type" />
 
-- **الهيكل المعمّم** (منذ 0.16.0): `هيكل زوج[ا, ب]:` بحقول من نوعي `ا` و`ب`. والبناء يستنتجهما من القيم، أو تكتبهما صراحةً: `زوج[نص, كسر64](...)`.
+- A **generic struct** (since 0.16.0): `هيكل زوج[ا, ب]:` (pair) with fields of types `ا` and `ب`. Construction infers them from the values, or you write them explicitly: `زوج[نص, كسر64](...)`.
 
-<Example file="lessons/معمم_زوج.م" title="زوج من أي نوعين" />
+<Example file="lessons/معمم_زوج.م" title="A pair of any two types" />
 
-- **السمة** (منذ 0.17.0) قدرة يحققها النوع، مثل `قابل_للمساواة` (`==`) و`قابل_للمقارنة` (`<` و`>`) و`قابل_للتجزئة` (مفتاح قاموس). والأعداد والنصوص تحققها.
-- **القيد** `[ن يحقق قابل_للمقارنة]` يقول إن الدالة تقبل كل نوع يحقق السمة وحده.
-- هيكلك يحققها بإعلانها في تعريفه: `هيكل نسخة يحقق قابل_للمقارنة:`. وإن لم تكتب دوالها اشتقّها المجمّع حقلاً حقلاً بترتيب الحقول.
+- A **trait** (since 0.17.0) is an ability a type implements, such as `قابل_للمساواة` (equatable, `==`), `قابل_للمقارنة` (comparable, `<` and `>`) and `قابل_للتجزئة` (hashable, a dictionary key). Numbers and strings implement them.
+- The **constraint** `[ن يحقق قابل_للمقارنة]` says that the function accepts only types that implement the trait.
+- Your struct implements it by declaring it in its definition: `هيكل نسخة يحقق قابل_للمقارنة:`. If you do not write its functions, the compiler derives them field by field, in field order.
 
-<Example file="lessons/معمم_سمة.م" title="القيد والسمة المشتقة" />
+<Example file="lessons/معمم_سمة.م" title="The constraint and a derived trait" />
 
-## تمرين
+## Exercise
 
-اكتب دالة معمّمة `عد_مرات` تعدّ كم مرة تظهر قيمة في قائمة، لكل نوع يحقق `قابل_للمساواة`، وجرّبها على أعداد ونصوص وقيم منطقية.
+Write a generic function `عد_مرات` (count occurrences) that counts how many times a value appears in a list, for any type that implements `قابل_للمساواة`, and try it on numbers, strings and booleans.
 
-<Solution file="lessons/معمم_حل.م" title="الحل" />
+<Solution file="lessons/معمم_حل.م" title="Solution" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-تمرير نوع لا يحقق السمة التي يطلبها القيد ([E0521](/docs/errors/catalog/#E0521)):
+Passing a type that does not implement the trait the constraint asks for ([E0521](/docs/errors/catalog/#E0521)):
 
-<Example file="lessons/معمم_خطأ.م" title="يسبب الخطأ" />
+<Example file="lessons/معمم_خطأ.م" title="Causes the error" />
 
-والإصلاح كما يقول التلميح: `هيكل نقطة يحقق قابل_للمقارنة:`.
+The fix, as the hint says: `هيكل نقطة يحقق قابل_للمقارنة:`.
 
-## اقرأ أيضاً
+## See also
 
-[المعمّم في المرجع](/docs/language/generics/) · [الترحيل من 0.16 إلى 0.17](/docs/migration/to-0-17/) · [مكتبة مجموعات](/learn/collections/)
+[Generics in the reference](/docs/language/generics/) · [Migrating from 0.16 to 0.17](/docs/migration/to-0-17/) · [The collections library](/learn/collections/)
 
 <NextLesson />

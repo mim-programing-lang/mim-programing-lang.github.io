@@ -1,20 +1,19 @@
 ---
-title: "مشاريع صغيرة كاملة"
-description: "خمسة برامج حقيقية بميم، قيست على 0.9.1 وتعمل بـ 0.17.1: أداة كلمات، وتلخيص CSV، وخوارزميات، ولعبة إكس-أو، وعدّاد أسطر، بقياساتها وما كان صعباً فيها."
-keywords: ["مشاريع", "مشروع", "برامج كاملة", "امثلة حقيقية"]
+title: "Small complete projects"
+description: "Five real programs in Meem, measured on 0.9.1 and running with 0.17.1: a word tool, a CSV summary, algorithms, a tic-tac-toe game and a line counter, with their measurements and what was hard in them."
+keywords: ["projects", "project", "complete programs", "real examples"]
 ---
 
+After the lessons: five complete programs written to evaluate Meem 0.9.1 in the compiler repository (the «direction 0.9.1» report), each for a different kind of program. Every page has the program as it is, a step-by-step explanation, what was hard in it, and what we learned.
 
-بعد الدروس: خمسة برامج كاملة كُتبت لتقييم ميم 0.9.1 في مستودع المجمّع (تقرير «التوجّه 0.9.1»)، كل منها لنوع مختلف من البرامج. في كل صفحة: البرنامج كما هو، وشرح خطوة خطوة، وما كان صعباً فيه، وما تعلّمناه.
-
-| المشروع | النوع | الأسطر | الزمن في التقرير (مبنياً) | الذروة | للمقارنة |
+| Project | Kind | Lines | Time in the report (built) | Peak memory | For comparison |
 |---|---|---|---|---|---|
-| [أكثر الكلمات تكراراً](/learn/projects/words/) | أداة سطر أوامر ونصوص | 79 | 0.70 ث لملف 9 م.ب | 69.6 م.ب | بايثون: 0.74 ث، 10.7 م.ب |
-| [تلخيص ملف CSV](/learn/projects/sales/) | معالجة ملفات | 83 | 0.64 ث لـ 200 ألف سطر | 76.1 م.ب | بايثون: 0.54 ث، 10.9 م.ب |
-| [دايكسترا وشجرة بحث](/learn/projects/algorithms/) | خوارزميات وهياكل بيانات | 133 | 0.27–0.31 ث | 8.6 م.ب | gcc -O2: 0.29 ث |
-| [لعبة إكس-أو](/learn/projects/tictactoe/) | تطبيق تعليمي | 127 | 0.24 ث | 36.5 م.ب | — |
-| [عدّاد أسطر المجلدات](/learn/projects/linecount/) | برنامج نظامي صغير | 91 | 0.02 ث لـ 64 ملفاً | 8.7 م.ب | — |
+| [Most frequent words](/learn/projects/words/) | Command-line tool and text | 79 | 0.70 s for a 9 MB file | 69.6 MB | Python: 0.74 s, 10.7 MB |
+| [Summarising a CSV file](/learn/projects/sales/) | File processing | 83 | 0.64 s for 200 thousand lines | 76.1 MB | Python: 0.54 s, 10.9 MB |
+| [Dijkstra and a search tree](/learn/projects/algorithms/) | Algorithms and data structures | 133 | 0.27–0.31 s | 8.6 MB | gcc -O2: 0.29 s |
+| [Tic-tac-toe](/learn/projects/tictactoe/) | Teaching application | 127 | 0.24 s | 36.5 MB | — |
+| [Folder line counter](/learn/projects/linecount/) | Small systems program | 91 | 0.02 s for 64 files | 8.7 MB | — |
 
-الأزمنة والذروة من التقرير (ميم 0.9.1، ولم تُعَد بعدها)، على ملفات بياناته الكبيرة وجهازه (Intel i3، لينكس x86_64). أما الأمثلة في هذه الصفحات فتعمل على بيانات صغيرة ليُعرض ناتجها كاملاً، وكل منها شُغّل بميم 0.17.1 عند بناء الموقع، وبُني بـ `meem build` وطابق ناتجه. والبرامج مرحَّلة إلى صيغ 0.17 (`عدد64` و`كسر64` و`حلل` واسم «وسائط» بدل `و` المحجوزة) بلا تغيير في منطقها.
+The times and peaks come from the report (Meem 0.9.1, not re-measured since), on its large data files and its machine (Intel i3, Linux x86_64). The examples on these pages run on small data so that their whole output can be shown, and each was run with Meem 0.17.1 when the site was built, built with `meem build`, and its output matched. The programs are migrated to the 0.17 forms (`عدد64`, `كسر64`, `حلل`, and the name «وسائط» instead of the now reserved `و`), with no change to their logic.
 
-**الخلاصة (من تقرير 0.9.1):** ميم تصلح لأدوات الطرفية الصغيرة التي تقرأ ملفات نصية تتسع للذاكرة، ولتمارين الخوارزميات (بأداء قريب من C)، ولتعليم البرمجة والذاكرة اليدوية بالعربية. ومعالجة النصوص فيها بمستوى بايثون في الزمن، وبذاكرة أكثر بنحو سبع مرات. التفصيل في [ماذا تستطيع ميم وما لا تستطيع](/docs/understand/capabilities/).
+**The conclusion (from the 0.9.1 report):** Meem suits small terminal tools that read text files that fit in memory, algorithm exercises (with performance close to C), and teaching programming and manual memory in Arabic. Its text processing is on a par with Python in time, but with about seven times the memory. Details in [what Meem can and cannot do](/docs/understand/capabilities/).

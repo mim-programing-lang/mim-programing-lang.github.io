@@ -1,38 +1,38 @@
 ---
-title: "مشروع: تلخيص ملف CSV"
-description: "برنامج بميم يقرأ ملف مبيعات CSV، ويجمع الإيراد لكل منطقة ولكل شهر، ويعدّ الأسطر الفاسدة دون أن يتوقف."
-keywords: ["csv", "مبيعات", "تقسيم", "ملف", "اخطاء", "مشروع"]
+title: "Project: summarising a CSV file"
+description: "A Meem program that reads a CSV sales file, totals the revenue per region and per month, and counts the bad lines without stopping."
+keywords: ["csv", "sales", "split", "file", "errors", "project", "مبيعات"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import DataFiles from '../../../../components/DataFiles.astro';
 
-**الفكرة:** `مبيعات <ملف.csv>` يجمع لكل منطقة عدد الأسطر والكمية والإيراد، ويجد أفضل شهر. والأسطر الفاسدة تُعدّ ولا توقف البرنامج.
+**The idea:** `مبيعات <ملف.csv>` totals, for each region, the number of lines, the quantity and the revenue, and finds the best month. Bad lines are counted and do not stop the program.
 
-## البيانات
+## The data
 
-في الملف سطران فاسدان عمداً: سطر ناقص الحقول (9)، وسطر كميته كلمة لا عدد (10).
+The file has two deliberately bad lines: a line with missing fields (9), and a line whose quantity is a word, not a number (10).
 
 <DataFiles dir="projects/مبيعات.files" />
 
-## البرنامج
+## The program
 
 <Example file="projects/مبيعات.م" title="مبيعات.م" />
 
-## خطوة خطوة
+## Step by step
 
-1. **تحليل السطر:** `حلل_سطر` ترجع `!سجل` (كان اسمها `حلل`، فصار اسماً لمدمجة منذ 0.12.0). تقسم السطر بـ `تقسيم(سطر, ",")`، وترجع خطأها `حقول_ناقصة` إن لم تكن الحقول خمسة. وتحويل الأرقام بـ `جرّب حلل(الحقل, عدد64)` (و`كسر64` للسعر) يمرّر `صيغة_خاطئة` إن لم يكن الحقل عدداً.
-2. **السطر الفاسد لا يوقف البرنامج:** `حلل(سطر) والا خ:` تعدّ الفاسد، وتحفظ وصف أوله، ثم `تجاوز` إلى السطر التالي.
-3. **التجميع:** قاموس `مناطق` يحفظ موضع كل منطقة في القائمة `جدول`، ومصفوفة ثابتة `اشهر` من 13 خانة تجمع الإيراد لكل شهر.
-4. **الترتيب والطباعة:** `رتب_ب` بالإيراد، و`رياضيات.نسق` بخانتين.
+1. **Parsing a line:** `حلل_سطر` (parse line) returns `!سجل` (it used to be called `حلل`, which became the name of a builtin in 0.12.0). It splits the line with `تقسيم(سطر, ",")`, and returns its error `حقول_ناقصة` (missing fields) if there are not five fields. Converting the numbers with `جرّب حلل(الحقل, عدد64)` (and `كسر64` for the price) passes on `صيغة_خاطئة` (wrong format) if a field is not a number.
+2. **A bad line does not stop the program:** `حلل(سطر) والا خ:` counts the bad line, keeps a description of the first one, then `تجاوز` (continue) moves to the next line.
+3. **Totalling:** the dictionary `مناطق` keeps each region's position in the list `جدول`, and a fixed array `اشهر` of 13 slots totals the revenue for each month.
+4. **Sorting and printing:** `رتب_ب` by revenue, and `رياضيات.نسق` to two decimal places.
 
-## ما كان صعباً
+## What was hard
 
-- **تعديل عنصر في قائمة:** كتب صاحب التقرير `ق = جدول[م]` ثم `جدول[م] = ق`، ظناً أن تعديل حقل في عنصر قائمة غير ممكن. ثم وجد أن `جدول[م].كمية += س.كمية` يعمل مباشرة. النقص كان في الوثائق لا في اللغة.
-- **أجزاء `تقسيم`:** `خاتمه حرر(ح)` تعيد القائمة وحدها، أما نصوص أجزائها فتبقى. لا يذكر المجمّع ذلك افتراضياً، ومع `--warn-unproven` يحذّر بـ [E0473](/docs/errors/catalog/#E0473) في سطري `تقسيم`؛ وتلميحه: ابنها في ساحة واعدها بعد السطر.
-- **الذاكرة والزمن:** على 200 ألف سطر: 0.64 ث مبنياً ساكناً (0.48 حركياً) و76.1 م.ب، مقابل 0.54 ث و10.9 م.ب لبايثون.
+- **Changing an element of a list:** the report's author wrote `ق = جدول[م]` then `جدول[م] = ق`, thinking that changing a field of a list element was not possible. Then they found that `جدول[م].كمية += س.كمية` works directly. What was missing was in the documentation, not in the language.
+- **The parts of `تقسيم`:** `خاتمه حرر(ح)` gives back the list alone, and the strings of its parts stay. The compiler does not mention this by default; with `--warn-unproven` it warns with [E0473](/docs/errors/catalog/#E0473) on the two `تقسيم` lines, and its hint is to build them in an arena and give it back after the line.
+- **Memory and time:** on 200 thousand lines: 0.64 s built statically (0.48 dynamically) and 76.1 MB, against 0.54 s and 10.9 MB for Python.
 
-## ما تعلّمناه
+## What we learned
 
-- `والا خ:` مع `تجاوز` يجعل «سطر فاسد» حالة عادية تُعدّ، لا استثناء يوقف كل شيء.
-- مصفوفة ثابتة (`مصفوفة[كسر64, 13]`) تناسب عدداً معروفاً من الخانات، ولا تحجز من الكومة.
+- `والا خ:` with `تجاوز` makes «a bad line» an ordinary case that is counted, not an exception that stops everything.
+- A fixed array (`مصفوفة[كسر64, 13]`) suits a known number of slots, and allocates nothing from the heap.

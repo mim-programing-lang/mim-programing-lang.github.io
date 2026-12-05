@@ -1,7 +1,7 @@
 ---
-title: "3. الإدخال"
-description: "اقرأ سطراً يكتبه المستخدم وحوّله إلى عدد."
-keywords: ["اقرأ", "ادخال", "قراءة", "تحويل"]
+title: "3. Input"
+description: "Read a line the user types and convert it to a number."
+keywords: ["input", "read", "reading", "conversion", "اقرأ"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,37 +14,37 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تقرأ سطراً يكتبه المستخدم، وتحوّله إلى عدد.
+To read a line the user types, and convert it to a number.
 
-## الشرح
+## Explanation
 
-- `اقرأ("رسالة")` تعرض الرسالة، ثم تقرأ سطراً يكتبه المستخدم. نتيجتها من النوع `نص؟`: نص، أو `لاشيء` عند نهاية الإدخال. فاكتب لها بديلاً: `اقرأ("رسالة") والا ""`.
-- `حلل(النص, عدد64)` تحوّل نصاً إلى عدد صحيح. نتيجتها من النوع `!عدد64`، أي أن التحويل قد يفشل، فتعالج فشله في موضعه.
+- `اقرأ("رسالة")` (read) shows the message, then reads a line the user types. Its result has the type `نص؟` (optional string): a string, or `لاشيء` (nothing) at the end of input. So give it a fallback: `اقرأ("رسالة") والا ""`.
+- `حلل(النص, عدد64)` (parse) converts a string to an integer. Its result has the type `!عدد64`, meaning the conversion may fail, so you handle the failure where it happens.
 
-## المثال
+## Example
 
-تُشغَّل أمثلة الكتاب المرجعي بلا إدخال، فأرجعت `اقرأ` هنا `لاشيء`، وأعطت `والا ""` نصاً فارغاً:
+The handbook's examples run with no input, so `اقرأ` returned `لاشيء` here, and `والا ""` gave an empty string:
 
 <HBExample id="learn/README.md#3" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-`حلل(النص, عدد64)` من النوع `!عدد64`، لأن ما يكتبه المستخدم قد لا يكون عدداً. فاكتب قيمة بديلة للفشل: `حلل(اقرأ() والا "", عدد64) والا 0`.
+`حلل(النص, عدد64)` has the type `!عدد64`, because what the user types may not be a number. So give a fallback value for the failure: `حلل(اقرأ() والا "", عدد64) والا 0`.
 
-<HBExample id="errors/common.md#21" label="يسبب الخطأ" section="تحويل نص إلى عدد بلا معالجة الفشل" />
+<HBExample id="errors/common.md#21" label="Causes the error" section="تحويل نص إلى عدد بلا معالجة الفشل" />
 
-<HBExample id="errors/common.md#22" label="يصلحه" section="تحويل نص إلى عدد بلا معالجة الفشل" />
+<HBExample id="errors/common.md#22" label="Fixes it" section="تحويل نص إلى عدد بلا معالجة الفشل" />
 
-## تمرين
+## Exercise
 
-اقرأ عدداً من المستخدم واطبع ضعفه؛ وإن لم يكن ما كتبه عدداً فاعدّه 0 بـ `والا`. (في الحل كتب المستخدم 21.)
+Read a number from the user and print twice its value; if what they typed is not a number, treat it as 0 with `والا` (else). (In the solution, the user typed 21.)
 
-<Solution file="lessons/03_حل.م" title="الحل" />
+<Solution file="lessons/03_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[المدمجات: `اقرأ` و`حلل`](/docs/stdlib/builtins/) · [معالجة الأخطاء](/docs/language/errors/)
+[Builtins: `اقرأ` and `حلل`](/docs/stdlib/builtins/) · [Error handling](/docs/language/errors/)
 
 <NextLesson />

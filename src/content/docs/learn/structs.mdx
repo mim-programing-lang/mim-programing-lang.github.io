@@ -1,7 +1,7 @@
 ---
-title: "9. الهياكل"
-description: "اجمع بيانات شيء واحد في هيكل."
-keywords: ["هيكل", "هياكل", "حقل", "حقول"]
+title: "9. Structs"
+description: "Gather the data of one thing in a struct."
+keywords: ["struct", "structs", "field", "fields", "هيكل"]
 ---
 
 import HBExample from '../../../components/HBExample.astro';
@@ -14,34 +14,34 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تجمع بيانات شيء واحد في هيكل.
+To gather the data of one thing in a struct.
 
-## الشرح
+## Explanation
 
-- **الهيكل** نوع تعرّفه أنت، فيه **حقول**: لكل حقل اسم ونوع، وكل حقل في سطر.
-- تنشئ قيمة منه بكتابة اسمه ثم القيم بترتيب الحقول: `طالب("ليلى", 91)`.
-- و`ط.اسم` تقرأ الحقل `اسم` من القيمة `ط`.
+- A **struct** is a type you define yourself, made of **fields**: each field has a name and a type, one field per line.
+- You create a value of it by writing its name, then the values in field order: `طالب("ليلى", 91)`.
+- `ط.اسم` reads the field `اسم` from the value `ط`.
 
-## المثال
+## Example
 
 <HBExample id="learn/README.md#9" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-عدد القيم لا يطابق عدد الحقول:
+The number of values does not match the number of fields:
 
-<HBExample id="language/06-structs.md#2" label="يسبب الخطأ" section="الهياكل" />
+<HBExample id="language/06-structs.md#2" label="Causes the error" section="الهياكل" />
 
-## تمرين
+## Exercise
 
-عرّف هيكل `كتاب` (عنوان وصفحات)، وقائمة من ثلاثة كتب، واطبع مجموع الصفحات وأطول كتاب.
+Define a struct `كتاب` (book) with a title and a page count, make a list of three books, and print the total number of pages and the longest book.
 
-<Solution file="lessons/09_حل.م" title="الحل" />
+<Solution file="lessons/09_حل.م" title="Solution" />
 
-## اقرأ أيضاً
+## See also
 
-[الهياكل](/docs/language/structs/)
+[Structs](/docs/language/structs/)
 
 <NextLesson />

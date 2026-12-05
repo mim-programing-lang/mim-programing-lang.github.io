@@ -1,7 +1,7 @@
 ---
-title: "10. الذاكرة للمبتدئ: ثلاث قواعد"
-description: "ثلاث قواعد تكفي المبتدئ في ذاكرة ميم: ما تبنيه يُحجز، وحرّره مرة واحدة حين تنتهي منه، و«خاتمه» تحرّره عند الخروج. وكيف يخبرك الكاشف بالسطر."
-keywords: ["ذاكرة", "حرر", "خاتمه", "حجز", "تحرير", "كاشف", "مبتدئ", "debug-mem"]
+title: "10. Memory for beginners: three rules"
+description: "Three rules are enough for a beginner in Meem's memory: what you build is allocated, free it once when you are done with it, and «خاتمه» frees it on exit. And how the detector tells you the line."
+keywords: ["memory", "free", "allocation", "detector", "beginner", "debug-mem", "حرر", "خاتمه"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -14,67 +14,67 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تعرف ثلاث قواعد للذاكرة في ميم، وأن تقرأ رسالة الكاشف حين تخطئ فيها: أي سطر، وماذا حدث.
+To know three rules for memory in Meem, and to read the detector's message when you break one: which line, and what happened.
 
-## الشرح
+## Explanation
 
-لا جامع قمامة في ميم: الذاكرة التي يأخذها برنامجك تعيدها أنت، أو تعود كلها عند خروجه. ثلاث قواعد تكفيك الآن:
+Meem has no garbage collector: the memory your program takes, you give back, or it all returns when the program exits. Three rules are enough for now:
 
-1. **احجز:** ما تبنيه يأخذ مكاناً في الذاكرة: قائمة `[...]`، وقاموس `{...}`، ونص تبنيه بـ `+` أو `نص(...)`. أما النص المكتوب بين علامتي تنصيص كما هو فلا يُحجز.
-2. **حرّر:** حين تنتهي من شيء بنيته، أعده بـ `حرر(الاسم)`، **مرة واحدة**، و**لا تستعمله بعدها**.
-3. **خاتمه:** `خاتمه حرر(الاسم)` تكتبها بجانب سطر الحجز، فيُحرَّر الشيء وحده عند الخروج من الكتلة (آخر البرنامج، أو آخر كل دورة في حلقة). هكذا لا تنساه.
+1. **Allocate:** what you build takes a place in memory: a list `[...]`, a dictionary `{...}`, and a string you build with `+` or `نص(...)`. A string written between quotes as it is is not allocated.
+2. **Free:** when you are done with something you built, give it back with `حرر(الاسم)` (free), **once**, and **do not use it afterwards**.
+3. **خاتمه:** you write `خاتمه حرر(الاسم)` (defer free) next to the allocating line, and the thing is freed on its own when the block exits (the end of the program, or the end of each round of a loop). That way you do not forget it.
 
-<Example file="lessons/10ب_قواعد.م" title="القواعد الثلاث" />
+<Example file="lessons/10ب_قواعد.م" title="The three rules" />
 
-المثال شُغّل بالخيار `--debug-mem`، وهو يطبع في آخر البرنامج كل ما حُجز ولم يُحرَّر. ولم يطبع شيئاً، فكل ما حُجز عاد.
+The example was run with the `--debug-mem` option, which prints at the end of the program everything that was allocated and not freed. It printed nothing, so everything allocated came back.
 
-## كيف يخبرك الكاشف
+## How the detector tells you
 
-`meem برنامج.م` يشغّل برنامجك ومعه **كاشف الذاكرة**: يراقب ما تحجزه وما تحرّره. فإن خالفت القاعدة الثانية أوقف البرنامج برسالة فيها السطر.
+`meem برنامج.م` runs your program with the **memory detector**: it watches what you allocate and what you free. If you break the second rule, it stops the program with a message that names the line.
 
-استعمال قائمة بعد تحريرها:
+Using a list after freeing it:
 
-<Example file="lessons/10ب_بعد_حرر.م" title="استعمال بعد التحرير" />
+<Example file="lessons/10ب_بعد_حرر.م" title="Use after free" />
 
-`سطر 3:10` يعني السطر الثالث، الحرف العاشر. و`E0428` معرّف الخطأ، وشرحه في [فهرس الأخطاء](/docs/errors/catalog/#E0428).
+`سطر 3:10` means line 3, character 10. `E0428` is the error's ID, explained in the [error catalog](/docs/errors/catalog/#E0428).
 
-وإن وصلت إلى القائمة نفسها باسم آخر، فالكاشف يذكر أيضاً أين أُنشئت وأين حُرّرت:
+If you reach the same list through another name, the detector also says where it was created and where it was freed:
 
-<Example file="lessons/10ب_اسم_آخر.م" title="الاسم الآخر يرى القائمة المحرَّرة" />
+<Example file="lessons/10ب_اسم_آخر.م" title="The other name sees the freed list" />
 
-`نسخة = درجات` لا تنسخ القائمة: الاسمان لقائمة واحدة، فحين حُرّرت في السطر 3 لم يبق لـ `نسخة` شيء. ([E0429](/docs/errors/catalog/#E0429))
+`نسخة = درجات` does not copy the list: the two names are for one list, so when it was freed on line 3, nothing was left for `نسخة`. ([E0429](/docs/errors/catalog/#E0429))
 
-وإن نسيت التحرير في المستوى الأعلى من الملف، فلا خطأ: كل شيء يعود عند الخروج. لكن `--debug-mem` يخبرك بما بقي وسطره:
+If you forget to free at the top level of the file, there is no error: everything returns on exit. But `--debug-mem` tells you what was left and its line:
 
-<Example file="lessons/10ب_نسيان.م" title="نسيان التحرير" />
+<Example file="lessons/10ب_نسيان.م" title="Forgetting to free" />
 
-السطر 1 حجز القائمة (كتلتان: رأسها وبياناتها)، والسطر 2 حجز النص.
+Line 1 allocated the list (two blocks: its header and its data), and line 2 allocated the string.
 
-أما **داخل دالة** فالنسيان خطأ ترجمة (منذ 0.14.0): نص أو قائمة تبنيها في متغير محلي، ولا تحررها ولا ترجعها ولا تخرجها من الدالة، يضيع في كل نداء، فيرفضه المجمّع بالخطأ [E0472](/docs/errors/catalog/#E0472) ويقول في تلميحه ما تكتب: `خاتمه حرر(ن)` بعد الحجز، أو `ارجع ن` إن أردت أن يملكه المستدعي.
+**Inside a function**, though, forgetting is a compile error (since 0.14.0): a string or list you build in a local variable, and neither free nor return nor pass out of the function, is lost on every call, so the compiler rejects it with error [E0472](/docs/errors/catalog/#E0472), and its hint says what to write: `خاتمه حرر(ن)` after the allocation, or `ارجع ن` (return) if the caller should own it.
 
 <aside class="lesson-note">
 
-**تنبيه:** الكاشف يعمل حين تشغّل البرنامج بـ `meem برنامج.م`. أما الملف الذي تبنيه بـ `meem build` (درس [بناء ملف مستقل](/learn/build/)) فبلا كاشف ليكون أسرع، وفيه الاستعمال بعد التحرير عبر اسم آخر **سلوك غير معرَّف**: قد يطبع ما لا تتوقعه، وقد يسقط البرنامج. جرّب برنامجك بالتشغيل المباشر أولاً.
+**Note:** the detector works when you run the program with `meem برنامج.م`. A file you build with `meem build` (lesson [building a standalone executable](/learn/build/)) has no detector so that it is faster, and in it, use after free through another name is **undefined behaviour**: it may print something you do not expect, or crash the program. Try your program with a direct run first.
 
 </aside>
 
-## تمرين
+## Exercise
 
-أصلح البرنامج «نسيان التحرير» أعلاه بحيث لا يطبع `--debug-mem` شيئاً، بالقاعدة الثالثة.
+Fix the program «forgetting to free» above so that `--debug-mem` prints nothing, using the third rule.
 
-<Solution file="lessons/10ب_حل.م" title="الحل" />
+<Solution file="lessons/10ب_حل.م" title="Solution" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-- استعمال الشيء بعد `حرر`: خطأ تشغيل [E0428](/docs/errors/catalog/#E0428) بالاسم نفسه، و[E0429](/docs/errors/catalog/#E0429) باسم آخر. انقل `حرر` بعد آخر استعمال، أو استعمل `خاتمه حرر`.
-- تحرير الشيء نفسه مرتين: بالاسم نفسه [E0347](/docs/errors/catalog/#E0347) «تحرير حاوية قيمتها لاشيء»، وباسمين «تحرير مزدوج» ([E0350](/docs/errors/catalog/#E0350) للقائمة والقاموس، و[E0431](/docs/errors/catalog/#E0431) للنص).
-- بناء نص أو حاوية في متغير محلي داخل دالة ثم نسيانه: خطأ ترجمة [E0472](/docs/errors/catalog/#E0472). اكتب `خاتمه حرر(الاسم)` بجانب الحجز، أو أرجعه.
-- ظن أن `ب = ا` تنسخ القائمة: لنسخة مستقلة استعمل `نسخ(ا)`، وحرّر كلاً منهما.
+- Using something after `حرر`: runtime error [E0428](/docs/errors/catalog/#E0428) through the same name, and [E0429](/docs/errors/catalog/#E0429) through another name. Move `حرر` after the last use, or use `خاتمه حرر`.
+- Freeing the same thing twice: through the same name, [E0347](/docs/errors/catalog/#E0347) «تحرير حاوية قيمتها لاشيء» (freeing a container whose value is nothing), and through two names a «تحرير مزدوج» (double free) ([E0350](/docs/errors/catalog/#E0350) for a list or dictionary, and [E0431](/docs/errors/catalog/#E0431) for a string).
+- Building a string or a container in a local variable inside a function and then forgetting it: compile error [E0472](/docs/errors/catalog/#E0472). Write `خاتمه حرر(الاسم)` next to the allocation, or return it.
+- Thinking that `ب = ا` copies the list: for an independent copy use `نسخ(ا)` (copy), and free each of them.
 
-## اقرأ أيضاً
+## See also
 
-[الذاكرة في ميم](/docs/understand/memory/) · [الذاكرة في الحلقات الطويلة](/learn/memory/)
+[Memory in Meem](/docs/understand/memory/) · [Memory in long loops](/learn/memory/)
 
 <NextLesson />

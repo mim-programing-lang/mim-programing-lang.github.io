@@ -1,7 +1,7 @@
 ---
-title: "فهرس المرجع"
-description: "كل ما في لغة ميم 0.17.1 في صفحة واحدة: الكلمات المفتاحية الست والثلاثون، والأنواع، والدوال المدمجة الثلاث والسبعون، ووحدات المكتبة القياسية بدوالها."
-keywords: ["فهرس", "مرجع", "كلمات مفتاحية", "انواع", "مدمجات", "دوال", "وحدات", "مكتبة قياسية"]
+title: "Reference index"
+description: "Everything in the Meem 0.17.1 language on one page: the thirty-six keywords, the types, the seventy-three builtin functions, and the standard library modules with their functions."
+keywords: ["index", "reference", "keywords", "types", "builtins", "functions", "modules", "standard library"]
 ---
 
 import ReferenceIndex from '../../../components/ReferenceIndex.astro';
@@ -9,6 +9,6 @@ import Generated from '../../../components/Generated.astro';
 
 <Generated command="meem --list-keywords --json، meem --list-types، meem --list-module" />
 
-كل ما في اللغة بأسمائه، مولَّد من خرج المجمّع نفسه عند بناء الموقع، وكل اسم يحيل إلى شرحه. وللمحة سريعة: [ورقة الغش](/docs/cheatsheet/). وللمصطلحات بالعربية والإنجليزية: [المصطلحات](/docs/glossary/).
+Everything in the language by name, generated from the compiler's own output when the site was built, and every name links to its explanation. The names and their short descriptions come from the compiler, so they are in Arabic. For a quick overview: the [cheat sheet](/docs/cheatsheet/). For the terms in Arabic and English: the [glossary](/docs/glossary/).
 
 <ReferenceIndex />

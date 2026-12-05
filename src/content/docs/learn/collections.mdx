@@ -1,7 +1,7 @@
 ---
-title: "19. مكتبة مجموعات"
-description: "استعمل الكومة والطابور والمجموعة من الوحدة القياسية «مجموعات»: أضف واسحب وافحص العضوية."
-keywords: ["مجموعات", "مجموعة", "كومة", "طابور", "عضوية", "بلا تكرار"]
+title: "19. The collections library"
+description: "Use the standard module «مجموعات» (collections), the stack, the queue and the set: add, take out, and check membership."
+keywords: ["collections", "set", "stack", "queue", "مجموعات", "كومة", "طابور"]
 ---
 
 import Example from '../../../components/Example.astro';
@@ -15,47 +15,47 @@ import NextLesson from '../../../components/NextLesson.astro';
 
 <LessonMeta />
 
-## الهدف
+## Goal
 
-أن تختار البنية التي تناسب ما تفعله: الكومة لآخر ما دخل، والطابور لأول ما دخل، والمجموعة للعضوية بلا تكرار.
+To choose the structure that fits what you are doing: the stack for the last thing in, the queue for the first thing in, and the set for membership without repetition.
 
-## الشرح
+## Explanation
 
-- بعد `استورد مجموعات` تبني البنية من قائمة: `كومة_من` و`طابور_من` و`مجموعة_من`. نوع العنصر يُستنتج من القائمة، فهي هياكل معمّمة مكتوبة بميم (منذ 0.17.0).
-- ما يقرأ يأخذ البنية نفسها (`اعلى`، `طول_كومة`، `يحوي_عنصر`)، وما يغيّرها يأخذ **مؤشراً** إليها (`ادفع`، `اسحب`، `اضف_اليها`). لذلك تُبنى بـ `جديد(...)`، وتُقرأ بـ `محتوى(...)`.
-- السحب من بنية فارغة يرجع `لاشيء`، فنتيجة `اسحب` و`اعلى` من النوع `ن؟`: اكتب لها بديلاً بـ `والا`.
-- **التحرير** (منذ 0.17.2): `حرر_كومة` و`حرر_طابور` و`حرر_مجموعة` تعيد ذاكرة البنية، فلا تُستعمل بعدها. وللمحجوزة بـ `جديد` حرّر محتواها ثم الخانة: اكتب `خاتمه حرر(ك)` ثم `خاتمه مجموعات.حرر_كومة(محتوى(ك))` بجانب سطر البناء، و`خاتمه` تُنفَّذ بعكس ترتيبها.
+- After `استورد مجموعات` (import collections), you build the structure from a list: `كومة_من` (stack from), `طابور_من` (queue from) and `مجموعة_من` (set from). The element type is inferred from the list, because they are generic structs written in Meem (since 0.17.0).
+- What only reads takes the structure itself (`اعلى` top, `طول_كومة` stack length, `يحوي_عنصر` contains), and what changes it takes a **pointer** to it (`ادفع` push, `اسحب` pop, `اضف_اليها` add). That is why it is built with `جديد(...)` (new) and read with `محتوى(...)` (contents).
+- Taking from an empty structure returns `لاشيء` (nothing), so the result of `اسحب` and `اعلى` has the type `ن؟`: give it a fallback with `والا` (else).
+- **Freeing** (since 0.17.2): `حرر_كومة`, `حرر_طابور` and `حرر_مجموعة` give the structure's memory back, so it is not used afterwards. For one allocated with `جديد`, free its contents and then the slot: write `خاتمه حرر(ك)` and then `خاتمه مجموعات.حرر_كومة(محتوى(ك))` next to the line that builds it; `خاتمه` runs in reverse order.
 
-الأمثلة هنا شُغّلت بالخيار `--debug-mem`، وسطر «كل الخانات حُرّرت» في آخرها يقول إن لا شيء بقي.
+The examples here were run with the `--debug-mem` option, and the line «كل الخانات حُرّرت» (all slots were freed) at their end says that nothing was left.
 
-**الكومة:** آخر ما يدخل أول ما يخرج.
+**The stack:** the last thing in is the first thing out.
 
-<Example file="lessons/مجموعات_كومة.م" title="التراجع خطوة خطوة" />
+<Example file="lessons/مجموعات_كومة.م" title="Undoing step by step" />
 
-**الطابور:** أول ما يدخل أول ما يخرج.
+**The queue:** the first thing in is the first thing out.
 
-<Example file="lessons/مجموعات_طابور.م" title="الدور" />
+<Example file="lessons/مجموعات_طابور.م" title="Waiting in line" />
 
-**المجموعة:** كل عنصر مرة واحدة، و`يحوي_عنصر` يجيب: هل هو فيها؟
+**The set:** each element appears once, and `يحوي_عنصر` answers: is it in there?
 
-<Example file="lessons/مجموعات_مجموعة.م" title="الزوار المختلفون" />
+<Example file="lessons/مجموعات_مجموعة.م" title="The different visitors" />
 
-## تمرين
+## Exercise
 
-عدّ الكلمات المختلفة في جملة بـ `تقسيم` ثم `مجموعة_من`. ثم احفظ المربعات التي مرّ بها لاعب على لوح في مجموعة من هيكل `مربع` يحقق `قابل_للتجزئة`، واسأل هل مرّ بمربع معيّن. وحرّر كل ما بنيته، فلا يطبع `--debug-mem` تقريراً (أجزاء `تقسيم` في ساحة تُعاد دفعة).
+Count the different words in a sentence with `تقسيم` (split) and then `مجموعة_من`. Then keep the squares a player passed through on a board in a set of a struct `مربع` (square) that implements `قابل_للتجزئة`, and ask whether the player passed through a given square. Free everything you built, so that `--debug-mem` prints no report (the parts from `تقسيم` go in an arena, given back at once).
 
-<Solution file="lessons/مجموعات_حل.م" title="الحل" />
+<Solution file="lessons/مجموعات_حل.م" title="Solution" />
 
-## الأخطاء الشائعة
+## Common mistakes
 
-مجموعة من هيكل لا يحقق `قابل_للتجزئة` ([E0521](/docs/errors/catalog/#E0521)):
+A set of a struct that does not implement `قابل_للتجزئة` ([E0521](/docs/errors/catalog/#E0521)):
 
-<Example file="lessons/مجموعات_خطأ.م" title="يسبب الخطأ" />
+<Example file="lessons/مجموعات_خطأ.م" title="Causes the error" />
 
-والإصلاح: `هيكل نقطة يحقق قابل_للتجزئة:`، فيشتق المجمّع التجزئة والمساواة من الحقول.
+The fix: `هيكل نقطة يحقق قابل_للتجزئة:`, so the compiler derives hashing and equality from the fields.
 
-## اقرأ أيضاً
+## See also
 
-[الوحدة مجموعات في المرجع](/docs/stdlib/collections/) · [المعمّمة والسمات](/learn/generics/) · [القوائم](/learn/lists/)
+[The collections module in the reference](/docs/stdlib/collections/) · [Generics and traits](/learn/generics/) · [Lists](/learn/lists/)
 
 <NextLesson />

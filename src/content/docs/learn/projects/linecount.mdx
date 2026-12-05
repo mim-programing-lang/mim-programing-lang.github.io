@@ -1,39 +1,39 @@
 ---
-title: "مشروع: عدّاد أسطر المجلدات"
-description: "برنامج نظامي صغير بميم يمشي في شجرة مجلد ويعدّ الملفات والأسطر لكل امتداد، ويتعامل مع الملفات الثنائية والممنوعة بالأخطاء."
-keywords: ["مجلد", "ملفات", "مسارات", "امتداد", "اسطر", "سرد_مجلد", "مشروع"]
+title: "Project: folder line counter"
+description: "A small Meem systems program that walks a folder tree and counts files and lines per extension, handling binary and forbidden files through errors."
+keywords: ["folder", "files", "paths", "extension", "lines", "project", "سرد_مجلد"]
 ---
 
 import Example from '../../../../components/Example.astro';
 import DataFiles from '../../../../components/DataFiles.astro';
 
-**الفكرة:** مثل `cloc` مصغّراً: يمشي في مجلد وما تحته، ويعدّ لكل امتداد عدد الملفات والأسطر والأحرف، ويعدّ الملفات الثنائية والممنوعة.
+**The idea:** like a small `cloc`: it walks a folder and everything under it, counts the files, lines and characters for each extension, and counts the binary and forbidden files.
 
-## البيانات
+## The data
 
-مجلد «وثائق» فيه مجلد فرعي، وملفات نصية بامتدادات مختلفة، وملف بلا امتداد، وملف ثنائي:
+A «وثائق» (documents) folder with a subfolder, text files with different extensions, a file with no extension, and a binary file:
 
 <DataFiles dir="projects/عداد_اسطر.files" />
 
-## البرنامج
+## The program
 
 <Example file="projects/عداد_اسطر.م" title="عداد_اسطر.م" />
 
-## خطوة خطوة
+## Step by step
 
-1. **المشي:** `امش` تقرأ أسماء المجلد بـ `ملفات.سرد_مجلد`. فإن رجعت الخطأ `ليس_مجلدا` فالمسار ملف، فتعدّه `عد_ملف`. و`حالات خ` تميّز `ممنوع` من غيره.
-2. **الملف:** `ملفات.اقرأ_ملف` ترفض غير UTF-8 بالخطأ `ليس_نصا`، فيُعدّ ثنائياً. والأسطر تُعدّ بالمرور على أحرف الملف.
-3. **الامتداد:** `مسارات.الامتداد(مسار) والا ""` (ترجع `نص؟` منذ 0.12.0) ثم `سجّل` تحفظه في الجدول **نسخةً** بـ `قص(امتداد, 0)`.
-4. **الحصيلة:** هيكل `حصيلة` يُحجز بـ `جديد`، ويُعدَّل عبر `محتوى(ح)` في كل الدوال.
+1. **Walking:** `امش` (walk) reads the folder's names with `ملفات.سرد_مجلد` (list folder). If that returns the error `ليس_مجلدا` (not a folder), the path is a file, so `عد_ملف` counts it. And `حالات خ` tells `ممنوع` (forbidden) apart from other errors.
+2. **The file:** `ملفات.اقرأ_ملف` rejects anything that is not UTF-8 with the error `ليس_نصا` (not text), so the file is counted as binary. Lines are counted by going through the file's characters.
+3. **The extension:** `مسارات.الامتداد(مسار) والا ""` (extension; it returns `نص؟` since 0.12.0), then `سجّل` (record) stores it in the table **as a copy** with `قص(امتداد, 0)`.
+4. **The totals:** a `حصيلة` (totals) struct is allocated with `جديد`, and changed through `محتوى(ح)` in every function.
 
-## ما كان صعباً
+## What was hard
 
-- **العرض المعلَّق، أسوأ ما في التقرير:** `مسارات.الامتداد` ترجع عرضاً على المسار. خُزّن العرض في الهيكل أولاً، ثم حُرّر المسار، فطُبع الامتداد فاسداً (`ss.` بدل `.md`) برمز خروج 0. ولم يكشفه `--debug-mem` في 0.9.1، بل أصلح الناتج فأخفى الخطأ. **في 0.10.0** يكشفه الكاشف الافتراضي في التشغيل المباشر خطأ [E0430](/docs/errors/catalog/#E0430) بسطري الإنشاء والتحرير، أما الملف المبني بلا كاشف فيبقى ناتجه غير معرَّف. والبرنامج هنا يحفظ نسخة بـ `قص`، فلا عرض معلَّق فيه.
-- **لا طريقة لمعرفة نوع الملف** (لا `stat`)، فالمجلد يُميَّز من الملف بخطأ `سرد_مجلد`.
-- **لا كشف للروابط الرمزية**، فحُدّد العمق بأربعين.
-- **`طول` يعدّ الأحرف لا البايتات**: العمود «الأحرف» لا «البايتات». ولم تكن في 0.9.1 دالة لعدد البايتات؛ ومنذ 0.14.0 تعطيه `طول_بايت`، والبرنامج هنا كما كُتب للتقرير.
+- **The dangling view, the worst thing in the report:** `مسارات.الامتداد` returns a view onto the path. The view was first stored in the struct, then the path was freed, and the extension was printed corrupted (`ss.` instead of `.md`) with exit code 0. `--debug-mem` did not catch it in 0.9.1; it actually fixed the output and so hid the error. **In 0.10.0**, the detector that is on by default in a direct run catches it as error [E0430](/docs/errors/catalog/#E0430), with the lines where the string was created and freed; in a file built without the detector, the output stays undefined. The program here keeps a copy with `قص`, so it has no dangling view.
+- **No way to find a file's type** (no `stat`), so a folder is told apart from a file by the error from `سرد_مجلد`.
+- **No detection of symbolic links**, so the depth is limited to forty.
+- **`طول` counts characters, not bytes**: the column is «characters», not «bytes». There was no function for the byte count in 0.9.1; since 0.14.0 `طول_بايت` gives it, and the program here is as it was written for the report.
 
-## ما تعلّمناه
+## What we learned
 
-- معالجة الأخطاء بـ `حالات خ` تجعل «مجلد أم ملف، مسموح أم ممنوع، نص أم ثنائي» فروعاً واضحة.
-- كل ما ترجعه `مسارات.الامتداد` و`المجلد` و`اسم_الملف` و`جزء` و`قص_الفراغات` عرض: إن عاش أطول من نصه الأصل فانسخه.
+- Handling errors with `حالات خ` turns «folder or file, allowed or forbidden, text or binary» into clear branches.
+- Everything that `مسارات.الامتداد`, `المجلد`, `اسم_الملف`, `جزء` and `قص_الفراغات` return is a view: if it must live longer than its original string, copy it.

@@ -4,9 +4,9 @@
   --meem-amber: #ffc233;
   --meem-dark: #1b1b22;
 
-  --meem-font-ui: 'Noto Sans Arabic', 'Noto Sans', system-ui, sans-serif;
-  /* خط الكود هو خط المحرر. */
-  --meem-font-code: 'Cairo', 'Noto Sans Arabic', ui-monospace, monospace;
+  --meem-font-ui: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Code: a monospace font; Arabic inside strings falls back to Noto Sans Arabic. */
+  --meem-font-code: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Arabic', monospace;
 
   --sl-font: var(--meem-font-ui);
   --sl-font-mono: var(--meem-font-code);

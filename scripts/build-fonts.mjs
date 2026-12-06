@@ -15,15 +15,16 @@ const fonts = [
     pick: (ch) => isArabic(ch),
   },
   {
-    family: 'Noto Sans', out: 'noto-sans', dir: 'notosans',
-    file: 'NotoSans[wdth,wght].ttf', axes: { wdth: 100, wght: { min: 400, max: 700 } },
+    // Text: Inter (OFL). Arabic letters (only inside example strings) fall back to Noto Sans Arabic.
+    family: 'Inter', out: 'inter', dir: 'inter',
+    file: 'Inter[opsz,wght].ttf', axes: { opsz: 14, wght: { min: 400, max: 800 } },
     pick: (ch) => !isArabic(ch),
   },
   {
-    // خط الكود: هو خط المحرر نفسه.
-    family: 'Cairo', out: 'cairo', dir: 'cairo',
-    file: 'Cairo[slnt,wght].ttf', axes: { slnt: 0, wght: { min: 400, max: 700 } },
-    pick: () => true,
+    // Code: JetBrains Mono (OFL), a monospace font made for code.
+    family: 'JetBrains Mono', out: 'jetbrains-mono', dir: 'jetbrainsmono',
+    file: 'JetBrainsMono[wght].ttf', axes: { wght: { min: 400, max: 700 } },
+    pick: (ch) => !isArabic(ch),
   },
 ];
 
@@ -61,7 +62,7 @@ for (const f of fonts) {
   css += `@font-face {
   font-family: '${f.family}';
   src: url('/fonts/${f.out}.woff2') format('woff2');
-  font-weight: 400 700;
+  font-weight: ${f.out === 'inter' ? '400 800' : '400 700'};
   font-style: normal;
   font-display: swap;
   unicode-range: ${unicodeRange(covered)};

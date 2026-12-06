@@ -20,8 +20,8 @@ export default defineEcConfig({
   plugins: [meemBidi({ keywords, aliases: grammar.aliases })],
   styleOverrides: {
     codeFontFamily: 'var(--sl-font-mono)',
-    codeFontSize: '0.95rem',
-    codeLineHeight: '1.9',
+    codeFontSize: '0.9rem',
+    codeLineHeight: '1.65',
     borderRadius: '0.5rem',
   },
 });

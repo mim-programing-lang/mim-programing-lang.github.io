@@ -32,7 +32,7 @@
   font-size: 0.92em;
 }
 
-/* خط Cairo أعلى من المعتاد: يُعطى الكود ارتفاع سطر يسع التشكيل. */
+/* Inline code line height. */
 .sl-markdown-content code {
   line-height: 1.6;
 }

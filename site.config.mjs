@@ -8,8 +8,7 @@ export const site = {
   name: 'Meem',
   command: 'meem',
   // The line on the home page and in the site description, and the slogan under it.
-  tagline: 'A safe, fast systems language with manual memory, compiled to standalone executables',
-  slogan: 'No limits to technology with Meem',
+  tagline: 'A simple, statically typed systems language with manual memory, compiled to small native executables',
   status: 'beta',
 };
 

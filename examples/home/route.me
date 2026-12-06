@@ -1,0 +1,22 @@
+import math
+
+struct Point:
+    x f64
+    y f64
+
+func distance(a Point, b Point) f64:
+    dx = b.x - a.x
+    dy = b.y - a.y
+    return math.sqrt(dx * dx + dy * dy)
+
+route = [
+    Point(0.0, 0.0),
+    Point(3.0, 4.0),
+    Point(6.0, 8.0),
+]
+closure free(route)  // no garbage collector
+
+total = 0.0
+for i in range(1, len(route)):
+    total += distance(route[i - 1], route[i])
+print("route length: ", total)

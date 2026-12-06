@@ -103,6 +103,24 @@ check('Security policy: no violation', csp.length === 0, csp.slice(0, 3).join(' 
 check('No JavaScript errors', pageErrs.length === 0, pageErrs.slice(0, 3).join(' | '));
 await ctx.close();
 
+// 4b) The redesign: at most five header links, the home title, no Arabic on the home page, and the Arabic licence
+// reachable only by its address (no link in the header, the sidebar menu or the footer).
+{
+  const c = await ctxFor({ locale: 'en-US' });
+  const pg = await c.newPage();
+  await pg.goto(base + '/', { waitUntil: 'load' });
+  const r = await pg.evaluate(() => ({
+    nav: [...document.querySelectorAll('.top-nav a')].map((a) => a.textContent.trim()),
+    title: document.title,
+    arabic: /[\u0600-\u06FF]/.test(document.body.innerText),
+    arabicLicence: document.querySelectorAll('header a[href^="/license/arabic"], .site-footer a[href^="/license/arabic"], .section-nav a[href^="/license/arabic"]').length,
+  }));
+  check('Header: at most five links', r.nav.length > 0 && r.nav.length <= 5, r.nav.join(', '));
+  check('Home title', r.title === 'Meem: a simple, statically typed systems language', r.title);
+  check('Home page: no Arabic text, no link to the Arabic licence', !r.arabic && !r.arabicLicence, JSON.stringify(r));
+  await c.close();
+}
+
 // 5) The download page: the compiler 0.18.1 and both editor 0.6.0 files are linked, and nothing is left disabled.
 {
   const c = await ctxFor({ locale: 'en-US' });

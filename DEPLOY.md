@@ -50,8 +50,19 @@ scripts/publish-pages.sh
 - **الكتاب المرجعي:** `handbook/` استيراد حرفي من وسم المجمّع (نثره عربي)، و`handbook-en/` ترجمته الإنجليزية التي تُولَّد منها
   صفحات المرجع (`scripts/gen-handbook-pages.mjs`). `MEEM_BIN=… node scripts/record-handbook.mjs` يعيد تسجيل أمثلته الـ320
   بالمجمّع الحقيقي، و`--check` يقارن فقط.
-- **عنوان الصفحة:** «الصفحة | Meem»، والرئيسية وحدها «Meem: a safe, fast systems language» (حقل `head` في
+- **عنوان الصفحة:** «الصفحة | Meem»، والرئيسية وحدها «Meem: a simple, statically typed systems language» (حقل `head` في
   `src/content/docs/index.mdx`).
+- **الواجهة (منذ 2026-12-06):** الشريط العلوي خمسة روابط على الأكثر (`topNav` في `src/nav.mjs`: Learn وDocs وDownload
+  وSupport وFeedback إلى `links.issues`)، والتذييل About وExamples وBeta testing وLicense. `/license/arabic/` بلا رابط في
+  القوائم. الرئيسية `src/components/HomeHero.astro`: عنوان وجملة، ومثال `examples/home/route.me` يُشغَّل ويُبنى بالمجمّع عند كل
+  بناء مع مخرجه، وأربع مزايا، والتثبيت في سطرين من رابط المجمّع في `downloads.json`. لا نص عربي في الأمثلة، ولا ذكر لأصل
+  اللغة في الصفحات التسويقية (الرئيسية، والتنزيل، والبدء، وحول، والتجريب، والدعم). صفحات الأخبار حُذفت وتنقل إلى سجل
+  التغييرات في المرجع.
+- **الخطوط:** Inter للنص وJetBrains Mono للشيفرة (OFL)، وNoto Sans Arabic احتياطاً لأي حرف عربي داخل نص. مقتطعة على
+  المحارف المستعملة: بعد إضافة محرف جديد شغّل `npm run fonts` (يفشل البناء على محرف بلا خط).
+- **الهوية:** `brand/language-logo.svg` في الترويسة والرئيسية، ومنه `public/favicon.svg`. الألوان في `src/styles/tokens.css`
+  للوضعين الفاتح والداكن.
+- **صور الرئيسية:** `bash scripts/home-shots-container.sh` (حاوية Xvfb) تكتب `screenshots/redesign/home-{desktop,phone}-{light,dark}.png`.
 - **الفحص:** `npm run test:lang` (في حاوية Xvfb) يجرّب التحويلات، والاتجاه في كل صفحة، والجوال، وروابط التنزيل،
   والبحث. و`search-test` و`test:playground` في الحاوية نفسها، لا على سطح المكتب.
 - **سير النشر** (`.github/workflows/deploy.yml`) يبني بلا مجمّع من `src/generated` المودَع، ويسبقه `npm run check:generated`.

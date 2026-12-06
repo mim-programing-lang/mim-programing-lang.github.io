@@ -104,7 +104,7 @@ print(byte_at("abc", 1))
 how many bytes the text holds in UTF-8 (not how many characters, as len gives), at no cost
 
 ```meem
-print(len("ميم"), " ", byte_len("ميم"))
+print(len("μεμ"), " ", byte_len("μεμ"))
 ```
 
 ```output
@@ -118,11 +118,11 @@ print(len("ميم"), " ", byte_len("ميم"))
 a part of the text by byte positions, a view with no allocation like sub; both ends must fall on a UTF-8 character boundary or it is a runtime error, so the text stays valid. What falls outside the text is clipped to its ends
 
 ```meem
-print(byte_slice("ميم: 3", 0, 6))
+print(byte_slice("μεμ: 3", 0, 6))
 ```
 
 ```output
-ميم
+μεμ
 ```
 
 ## `bytes`
@@ -157,14 +157,14 @@ The last allocator argument is optional (it is recognised by its type): what the
 - 'c_str' takes a str but '…' was found
 
 ```meem
-e = c_str("ميم")
+e = c_str("μεμ")
 danger:
     print(from_c_str(e), " ", e[0])
 free(e)
 ```
 
 ```output
-ميم 217
+μεμ 206
 ```
 
 ## `cause`
@@ -392,7 +392,7 @@ print(find("hello world", "wor"), " ", find([5, 7, 9], 9), " ", find([1], 4))
 the index of the part's first occurrence in the text in bytes (from the index `from` if passed), or nil when it is not there
 
 ```meem
-print(find_byte("ميم: 3", ":"), " ", find_byte("ميم", "x"))
+print(find_byte("μεμ: 3", ":"), " ", find_byte("μεμ", "x"))
 ```
 
 ```output
@@ -645,11 +645,11 @@ turns Latin letters into lower case
 The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
 
 ```meem
-print(lower("MEEM ميم"))
+print(lower("MEEM μεμ"))
 ```
 
 ```output
-meem ميم
+meem μεμ
 ```
 
 ## `message`
@@ -922,7 +922,7 @@ danger:
 
 **Form:** `sort(list)`
 
-sorts a list of integers, fractions or strings in place, ascending. A not-a-number fraction goes last; strings go by code point (not Arabic dictionary order)
+sorts a list of integers, fractions or strings in place, ascending. A not-a-number fraction goes last; strings go by code point (not a dictionary order)
 
 **Its errors:**
 
@@ -1035,13 +1035,13 @@ The last allocator argument is optional (it is recognised by its type): what the
 - 'str_from_bytes' takes a slice[byte], not '…'
 
 ```meem
-sh = bytes("ميم")
+sh = bytes("μεμ")
 print(str_from_bytes(sh) iferr "?")
 free(sh)
 ```
 
 ```output
-ميم
+μεμ
 ```
 
 ## `sub`
@@ -1192,11 +1192,11 @@ turns Latin letters into upper case
 The last allocator argument is optional (it is recognised by its type): what the builtin builds is allocated from it, and otherwise from the default one.
 
 ```meem
-print(upper("Meem ميم"))
+print(upper("Meem μεμ"))
 ```
 
 ```output
-MEEM ميم
+MEEM μεμ
 ```
 
 ## `values`

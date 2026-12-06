@@ -161,7 +161,7 @@ exit code: 2
 **Strings by the byte** (since 0.14.0): `len`, `sub`, `find` and `n[f]` work by character, for a string as a value; `byte_len`, `byte_at`, `byte_slice` (a view, cut on a UTF-8 character boundary) and `find_byte` work by the byte, for a string as data, and `bytes` and `str_from_bytes` convert between a string and `slice[byte]`. Numbers can also be written in hexadecimal `0xFF` and binary `0b1010`.
 
 ```meem
-n = "ميم: 3"
+n = "μεμ: 3"
 print(len(n), " ", byte_len(n), " ", byte_at(n, 0), " ", find_byte(n, ":"), " [", byte_slice(n, 0, 6), "]")
 sh = bytes(n)
 print(len(sh), " ", str_from_bytes(sh) iferr "?")
@@ -170,8 +170,8 @@ print(0xFF, " ", 0b1010, " ", 0x10 | 0b1)
 ```
 
 ```output
-6 9 217 6 [ميم]
-9 ميم: 3
+6 9 206 6 [μεμ]
+9 μεμ: 3
 255 10 17
 ```
 

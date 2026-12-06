@@ -11,7 +11,7 @@ import { betaLabelEn } from '../../../site.config.mjs';
 <Downloads />
 
 :::note[0.18.1 is a beta release]
-Meem 0.18.1 is the beta before 1.0, and Meem Editor 0.6.0 includes the same 0.18.1 compiler. Since 0.18 Meem is an English language (`.me` files, `//` comments, English keywords), so **every 0.17 program needs migrating**; the compiler's `scripts/ar2en.py` does it. What changed is in [the changelog](/docs/changelog/) and the [migration to 0.18](/docs/migration/to-0-18/) page. What we ask you to test, and how to report a bug: [{betaLabelEn}](/beta/).
+Meem 0.18.1 is the beta before 1.0, and Meem Editor 0.6.0 includes the same 0.18.1 compiler. Coming from an older release: read [the migration guide](/docs/migration/to-0-18/). What to test, and how to report a bug: [{betaLabelEn}](/beta/).
 :::
 
 ## Requirements
@@ -35,9 +35,9 @@ meem-0.18.1-linux-x86_64/meem --version
 meem-0.18.1-linux-x86_64/meem program.me
 ```
 
-The folder can be moved as it is, and nothing is written into it when it runs. It holds the licence text: `LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en` (its English translation, for guidance), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
+The folder can be moved as it is, and nothing is written into it when it runs. It holds the [licence](/license/) text (`LICENSE` and `LICENSE.en`), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
 
-### Meem editor (deb)
+### Meem Editor (deb)
 
 For Ubuntu and Debian:
 
@@ -45,9 +45,9 @@ For Ubuntu and Debian:
 sudo apt install ./meem-editor_0.6.0_amd64.deb
 ```
 
-Then open «Meem editor» from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor file.me`; if the editor is already running, the file opens in its window. The package holds the licence text: `/usr/share/doc/meem-editor/LICENSE` (the Arabic text, which is the authoritative one) and `LICENSE.en`, and the Arabic text is in the «About» window.
+Then open «Meem Editor» from the applications menu, or run it with the command `meem-editor`. To open a file: `meem-editor file.me`; if the editor is already running, the file opens in its window. The package holds the licence text in `/usr/share/doc/meem-editor/`.
 
-### Meem editor (AppImage)
+### Meem Editor (AppImage)
 
 For any distribution with glibc 2.35 or newer and the interface libraries:
 

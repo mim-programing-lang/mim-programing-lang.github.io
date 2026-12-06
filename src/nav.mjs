@@ -1,4 +1,4 @@
-import { betaLabel } from '../site.config.mjs';
+import { links } from '../site.config.mjs';
 
 // أقسام الموقع وأشرطتها الجانبية. المصدر الواحد للشريط العلوي وللشريط الجانبي.
 // كل قسم مجموعة عليا في sidebar؛ src/routeData.ts يُبقي في كل صفحة مجموعة قسمها وحدها.
@@ -66,21 +66,21 @@ export const sections = [
   },
 ];
 
-// روابط الشريط العلوي: الأقسام ثم الصفحات المفردة.
+// The top bar: five links at most. Everything else is in the sidebars or the footer.
 export const topNav = [
-  ...sections.map(({ label, href }) => ({ label, href })),
-  { label: 'Examples', href: '/try/' },
-  { label: 'Playground', href: '/playground/' },
+  { label: 'Learn', href: '/learn/' },
+  { label: 'Docs', href: '/docs/' },
   { label: 'Download', href: '/download/' },
   { label: 'Support', href: '/support/' },
+  { label: 'Feedback', href: links.issues, external: true },
 ];
 
-// روابط التذييل.
+// The footer links.
 export const footerNav = [
   { label: 'About', href: '/about/' },
-  { label: 'Download', href: '/download/' },
-  { label: betaLabel, href: '/beta/' },
-  { label: 'Support Meem', href: '/support/' },
+  { label: 'Examples', href: '/try/' },
+  { label: 'Beta testing', href: '/beta/' },
+  { label: 'License', href: '/license/' },
 ];
 
 /** The label as shown (the site is English only; kept so the components keep one shape). */

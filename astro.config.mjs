@@ -25,6 +25,9 @@ const removed = {
   '/docs/whats-new/': '/docs/changelog/',
   '/docs/memory/refcount/': '/docs/memory/',
   '/license/en/': '/license/',
+  // Release news pages, removed in the redesign: the changelog holds every release.
+  '/news/0-18-1/': '/docs/changelog/',
+  '/news/0-17-3/': '/docs/changelog/',
 };
 const redirects = {
   ...Object.fromEntries(pageSlugs(docsDir).filter((s) => s !== '404/').map((s) => [`/en/${s}`, `/${s}`])),
@@ -49,7 +52,7 @@ export default defineConfig({
       customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/site.css'],
       head: [
         // The fonts on the first screen (Latin text, code; Arabic only inside strings): loaded early so the font does not swap after drawing.
-        ...['noto-sans', 'cairo'].map((f) => ({
+        ...['inter', 'jetbrains-mono'].map((f) => ({
           tag: 'link',
           attrs: { rel: 'preload', href: `/fonts/${f}.woff2`, as: 'font', type: 'font/woff2', crossorigin: '' },
         })),

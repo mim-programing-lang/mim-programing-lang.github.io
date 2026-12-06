@@ -535,13 +535,13 @@ print(speed(second(8.0), metres(100.0)))`,stdout:``,stderr:`
    7 | print(speed(second(8.0), metres(100.0)))
      |             ^
   hint: 'metres' and 'second' are two different structs even when their fields match: a struct's type is its name, not the shape of its fields. Build the value with metres(...).
-`,exit:2,version:`0.18.1`},{id:`language/02-types.md#7`,title:`Types`,topic:`language`,code:`n = "ميم: 3"
+`,exit:2,version:`0.18.1`},{id:`language/02-types.md#7`,title:`Types`,topic:`language`,code:`n = "μεμ: 3"
 print(len(n), " ", byte_len(n), " ", byte_at(n, 0), " ", find_byte(n, ":"), " [", byte_slice(n, 0, 6), "]")
 sh = bytes(n)
 print(len(sh), " ", str_from_bytes(sh) iferr "?")
 free(sh)
-print(0xFF, " ", 0b1010, " ", 0x10 | 0b1)`,stdout:`6 9 217 6 [ميم]
-9 ميم: 3
+print(0xFF, " ", 0b1010, " ", 0x10 | 0b1)`,stdout:`6 9 206 6 [μεμ]
+9 μεμ: 3
 255 10 17
 `,stderr:``,exit:0,version:`0.18.1`},{id:`language/02-types.md#8`,title:`Types`,topic:`language`,code:`x = 1
 x = "text"`,stdout:``,stderr:`
@@ -1136,7 +1136,7 @@ print("lines: ", lines)`,stdout:`lines: 0
     m[1] = 5
     print(m[0] + m[1])
     free(m)`,stdout:`5
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#20`,title:`Builtins`,topic:`stdlib`,code:`print(find_byte("ميم: 3", ":"), " ", find_byte("ميم", "x"))`,stdout:`6 nil
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#20`,title:`Builtins`,topic:`stdlib`,code:`print(find_byte("μεμ: 3", ":"), " ", find_byte("μεμ", "x"))`,stdout:`6 nil
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#21`,title:`Builtins`,topic:`stdlib`,code:`danger:
     raw = alloc(byte, 256)
     m = fixed_buffer(raw)
@@ -1175,7 +1175,7 @@ print(keys(q))`,stdout:`[a, b]
 q = list_of([1, 2, 3], arena)
 print(q)
 reset(arena)`,stdout:`[1, 2, 3]
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#33`,title:`Builtins`,topic:`stdlib`,code:`print(lower("MEEM ميم"))`,stdout:`meem ميم
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#33`,title:`Builtins`,topic:`stdlib`,code:`print(lower("MEEM μεμ"))`,stdout:`meem μεμ
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#34`,title:`Builtins`,topic:`stdlib`,code:`m = new(41)
 print(deref(m) + 1)
 free(m)`,stdout:`42
@@ -1242,9 +1242,9 @@ Sara 30
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#5`,title:`Builtins`,topic:`stdlib`,code:`print(byte_at("abc", 1))`,stdout:`98
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#50`,title:`Builtins`,topic:`stdlib`,code:`print(starts_with("hello", "he"), " ", starts_with("hello", "llo"))`,stdout:`true false
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#51`,title:`Builtins`,topic:`stdlib`,code:`print(str(12) + str(0.5) + str(true))`,stdout:`120.5true
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#52`,title:`Builtins`,topic:`stdlib`,code:`sh = bytes("ميم")
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#52`,title:`Builtins`,topic:`stdlib`,code:`sh = bytes("μεμ")
 print(str_from_bytes(sh) iferr "?")
-free(sh)`,stdout:`ميم
+free(sh)`,stdout:`μεμ
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#53`,title:`Builtins`,topic:`stdlib`,code:`n = "hello world"
 print(sub(n, 6), "|", sub(n, 0, 5))`,stdout:`world|hello
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#54`,title:`Builtins`,topic:`stdlib`,code:`print(substr("hello world", 0, 5), "|", substr("hello", 2))`,stdout:`hello|llo
@@ -1260,25 +1260,25 @@ print(len(sh))
 free(sh)`,stdout:`4
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#58`,title:`Builtins`,topic:`stdlib`,code:`print(u16(65535))`,stdout:`65535
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#59`,title:`Builtins`,topic:`stdlib`,code:`print(u32(4000000000))`,stdout:`4000000000
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#6`,title:`Builtins`,topic:`stdlib`,code:`print(len("ميم"), " ", byte_len("ميم"))`,stdout:`3 6
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#6`,title:`Builtins`,topic:`stdlib`,code:`print(len("μεμ"), " ", byte_len("μεμ"))`,stdout:`3 6
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#60`,title:`Builtins`,topic:`stdlib`,code:`print(u64(9223372036854775807))`,stdout:`9223372036854775807
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#61`,title:`Builtins`,topic:`stdlib`,code:`danger:
     print(unchecked u8(256 + 7))`,stdout:`7
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#62`,title:`Builtins`,topic:`stdlib`,code:`print(upper("Meem ميم"))`,stdout:`MEEM ميم
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#62`,title:`Builtins`,topic:`stdlib`,code:`print(upper("Meem μεμ"))`,stdout:`MEEM μεμ
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#63`,title:`Builtins`,topic:`stdlib`,code:`q = {"a": 1, "b": 2}
 print(values(q))`,stdout:`[1, 2]
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#64`,title:`Builtins`,topic:`stdlib`,code:`print(wrapping(300, byte), " ", wrapping(-1, u16))`,stdout:`44 65535
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#65`,title:`Builtins`,topic:`stdlib`,code:`print(wrapping_add(i8(127), i8(1)), " ", wrapping_add(u8(250), 10))`,stdout:`-128 4
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#66`,title:`Builtins`,topic:`stdlib`,code:`print(wrapping_mul(u8(16), 16), " ", wrapping_mul(i64(4611686018427387904), 2))`,stdout:`0 -9223372036854775808
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#67`,title:`Builtins`,topic:`stdlib`,code:`print(wrapping_sub(u8(0), 1))`,stdout:`255
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#7`,title:`Builtins`,topic:`stdlib`,code:`print(byte_slice("ميم: 3", 0, 6))`,stdout:`ميم
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#7`,title:`Builtins`,topic:`stdlib`,code:`print(byte_slice("μεμ: 3", 0, 6))`,stdout:`μεμ
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#8`,title:`Builtins`,topic:`stdlib`,code:`sh = bytes("ab")
 print(sh)
 free(sh)`,stdout:`[97, 98]
-`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#9`,title:`Builtins`,topic:`stdlib`,code:`e = c_str("ميم")
+`,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/builtins.md#9`,title:`Builtins`,topic:`stdlib`,code:`e = c_str("μεμ")
 danger:
     print(from_c_str(e), " ", e[0])
-free(e)`,stdout:`ميم 217
+free(e)`,stdout:`μεμ 206
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/collections.md#1`,title:`The module collections`,topic:`stdlib`,code:`import collections
 print(stack_len(stack_of([1, 2, 3])))`,stdout:`3
 `,stderr:``,exit:0,version:`0.18.1`},{id:`stdlib/collections.md#2`,title:`The module collections`,topic:`stdlib`,code:`import collections

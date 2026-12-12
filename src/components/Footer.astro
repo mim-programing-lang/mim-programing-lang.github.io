@@ -11,7 +11,7 @@ const en = lang === 'en';
 <nav class="site-footer" aria-label={en ? 'Site links' : 'روابط الموقع'}>
   {footerNav.map((l) => <a href={localHref(lang, l.href)}>{navLabel(l.label, lang)}</a>)}
   {en ? (
-    <span>Open source (<a href="/license/">Apache-2.0</a>) · Source: <a href="https://github.com/mim-programing-lang/meem-compiler">meem-compiler</a>, <a href="https://github.com/mim-programing-lang/meem-editor">meem-editor</a></span>
+    <span>Open source (<a href="/license/">Apache-2.0</a>) · Source: <a href="https://github.com/Malk-Aldawsari/meem-compiler">meem-compiler</a>, <a href="https://github.com/Malk-Aldawsari/meem-editor">meem-editor</a></span>
   ) : (
     <span>جميع الحقوق محفوظة إلا ما تمنحه <a href="/license/">رخصة ميم</a>.</span>
   )}

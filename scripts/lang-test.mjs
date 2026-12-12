@@ -113,7 +113,7 @@ await ctx.close();
     nav: [...document.querySelectorAll('.top-nav a')].map((a) => a.textContent.trim()),
     title: document.title,
     arabic: /[\u0600-\u06FF]/.test(document.body.innerText),
-    openSource: document.body.innerText.includes('Open source (Apache-2.0)') && ['meem-compiler', 'meem-editor'].every((r) => document.querySelector(`.site-footer a[href="https://github.com/mim-programing-lang/${r}"]`)),
+    openSource: document.body.innerText.includes('Open source (Apache-2.0)') && ['meem-compiler', 'meem-editor'].every((r) => document.querySelector(`.site-footer a[href="https://github.com/Malk-Aldawsari/${r}"]`)),
     arabicLicence: document.querySelectorAll('header a[href^="/license/arabic"], .site-footer a[href^="/license/arabic"], .section-nav a[href^="/license/arabic"]').length,
   }));
   check('Header: at most five links', r.nav.length > 0 && r.nav.length <= 5, r.nav.join(', '));

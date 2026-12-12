@@ -29,8 +29,8 @@ if (donateUrl && !/^https:\/\/www\.paypal\.com\/[^\s"'<>]*$/.test(donateUrl)) {
 export const contactEmail = 'meemlang@outlook.sa';
 
 export const links = {
-  compilerRepo: '',
-  editorRepo: '',
+  compilerRepo: 'https://github.com/mim-programing-lang/meem-compiler',
+  editorRepo: 'https://github.com/mim-programing-lang/meem-editor',
   siteRepo: '',
   issues: 'https://github.com/mim-programing-lang/meem-feedback/issues',
   discussions: '',

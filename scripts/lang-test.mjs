@@ -45,7 +45,7 @@ walk(dist, '');
   }
   check(`Redirects: ${redirects.length} old addresses land on their pages`, bad.length === 0 && redirects.length > 0, bad.slice(0, 5).join(' | '));
   const must = [['/en/', '/'], ['/en/learn/print/', '/learn/print/'], ['/en/docs/stdlib/collections/', '/docs/stdlib/collections/'], ['/en/support/', '/support/'],
-    ['/docs/performance/', '/docs/understand/compare/'], ['/en/docs/whats-new/', '/docs/changelog/'], ['/docs/memory/refcount/', '/docs/memory/'], ['/license/en/', '/license/']];
+    ['/docs/performance/', '/docs/understand/compare/'], ['/en/docs/whats-new/', '/docs/changelog/'], ['/docs/memory/refcount/', '/docs/memory/'], ['/license/en/', '/license/'], ['/license/arabic/', '/license/']];
   for (const [from, to] of must) {
     await page.goto(base + from, { waitUntil: 'load' });
     await page.waitForURL((u) => pathOf(u.toString()) === to, { timeout: 3000 }).catch(() => {});
@@ -113,9 +113,11 @@ await ctx.close();
     nav: [...document.querySelectorAll('.top-nav a')].map((a) => a.textContent.trim()),
     title: document.title,
     arabic: /[\u0600-\u06FF]/.test(document.body.innerText),
+    openSource: document.body.innerText.includes('Open source (Apache-2.0)') && ['meem-compiler', 'meem-editor'].every((r) => document.querySelector(`.site-footer a[href="https://github.com/mim-programing-lang/${r}"]`)),
     arabicLicence: document.querySelectorAll('header a[href^="/license/arabic"], .site-footer a[href^="/license/arabic"], .section-nav a[href^="/license/arabic"]').length,
   }));
   check('Header: at most five links', r.nav.length > 0 && r.nav.length <= 5, r.nav.join(', '));
+  check('Home page and footer: «Open source (Apache-2.0)» and both source links', r.openSource, JSON.stringify(r.openSource));
   check('Home title', r.title === 'Meem: a simple, statically typed systems language', r.title);
   check('Home page: no Arabic text, no link to the Arabic licence', !r.arabic && !r.arabicLicence, JSON.stringify(r));
   await c.close();

@@ -53,8 +53,7 @@ scripts/publish-pages.sh
 - **عنوان الصفحة:** «الصفحة | Meem»، والرئيسية وحدها «Meem: a simple, statically typed systems language» (حقل `head` في
   `src/content/docs/index.mdx`).
 - **الواجهة (منذ 2026-12-06):** الشريط العلوي خمسة روابط على الأكثر (`topNav` في `src/nav.mjs`: Learn وDocs وDownload
-  وSupport وFeedback إلى `links.issues`)، والتذييل About وExamples وBeta testing وLicense. `/license/arabic/` بلا رابط في
-  القوائم. الرئيسية `src/components/HomeHero.astro`: عنوان وجملة، ومثال `examples/home/route.me` يُشغَّل ويُبنى بالمجمّع عند كل
+  وSupport وFeedback إلى `links.issues`)، والتذييل About وExamples وBeta testing وLicense. الرئيسية `src/components/HomeHero.astro`: عنوان وجملة، ومثال `examples/home/route.me` يُشغَّل ويُبنى بالمجمّع عند كل
   بناء مع مخرجه، وأربع مزايا، والتثبيت في سطرين من رابط المجمّع في `downloads.json`. لا نص عربي في الأمثلة، ولا ذكر لأصل
   اللغة في الصفحات التسويقية (الرئيسية، والتنزيل، والبدء، وحول، والتجريب، والدعم). صفحات الأخبار حُذفت وتنقل إلى سجل
   التغييرات في المرجع.
@@ -101,11 +100,12 @@ scripts/publish-pages.sh
 
 - بريد المشروع العام `contactEmail` في `site.config.mjs` (`meemlang@outlook.sa`): يظهر في «حول المشروع» (`Contact.astro`)
   وفي نص الرخصة. هو **البريد الوحيد** الذي يقبله فحص الخصوصية في الصفحات المبنية؛ أي بريد غيره يفشل البناء.
-- `/license/`: الترجمة الإنجليزية لرخصة ميم 1.0 (نص `LICENSE.en` من مستودع المجمّع حرفياً، `src/content/docs/license.mdx`) مع
-  سطر يقول إن النص العربي هو المرجع القانوني. والاقتباسات والفاصلة العليا مكتوبة تعبيرات MDX كي لا يحوّلها المعالج إلى “ ”.
-- `/license/arabic/`: «رخصة ميم (الإصدار 1.0)» العربية حرفياً كما أعطاها صاحب المشروع (2026-10-28)، `lang="ar"` `dir="rtl"`،
-  في `src/content/docs/license/arabic.mdx`؛ لا تمر عليها طبقة الصياغة. تطابق `LICENSE` في مستودع المجمّع سطراً سطراً.
-  لا يُغيَّر مضمون أي من النصين. التذييل وصفحة التنزيل يقولان «All rights reserved, except as granted by the Meem License» برابط إليها.
+- **الرخصة (منذ 2026-12-12، قرار المالك):** ميم مفتوحة المصدر برخصة Apache-2.0. `/license/` (`src/content/docs/license.mdx`)
+  فيها سطر الانتقال («Releases up to 0.19 were distributed under the earlier Meem License; from now on all Meem code is
+  Apache-2.0.»)، ثم سياسة العلامة من `TRADEMARKS.md` حرفياً (عنوانها درجة أدنى فقط)، ثم نص Apache-2.0 من `LICENSE` في جذر
+  هذا المستودع (يُقرأ عند البناء بـ `?raw`، وهو ملف المجمّع نفسه: sha256 `cfc7749b…3d30`). `/license/arabic/` حُذفت وتنقل
+  إلى `/license/`. «Open source (Apache-2.0)» ورابطا المصدر (`links.compilerRepo` و`links.editorRepo` في
+  `site.config.mjs`) في الرئيسية والتذييل والتنزيل و«حول». لا يُغيَّر نص `LICENSE` ولا `TRADEMARKS.md` إلا بأمر المالك.
 
 ## التبرع (صفحة «دعم»)
 

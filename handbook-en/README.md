@@ -68,9 +68,9 @@ and the output under each example is what that compiler printed.
 
 ## The license
 
-Meem (the compiler, its tools and its standard library, the Meem editor, the language, its specifications, documentation and
-examples, this handbook among them) is under the Meem License 1.0: the file `LICENSE` in Arabic, which is the authoritative
-text, and its English translation for guidance, `LICENSE.en`, at the root of the compiler repository and of the package. The
-programs you write in Meem, and the files built from them, are yours (article 1b). The licenses of the third-party parts in the
-package are in the compiler repository's `third-party.md`.
+Meem (the compiler, its tools and its standard library, Meem Editor, the documentation and examples, this handbook among
+them) is open source under the Apache License 2.0 (`LICENSE` at the root of each repository). Releases up to 0.19 were distributed under
+the earlier Meem License; from now on all Meem code is Apache-2.0. The Meem name and logo are covered by the trademark policy
+(`TRADEMARKS.md` in the compiler repository). The licenses of the third-party parts in the package are in the compiler
+repository's `THIRD_PARTY.md`.
 Bug reports: https://github.com/mim-programing-lang/meem-feedback/issues; contact and permission requests: meemlang@outlook.sa.

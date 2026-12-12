@@ -65,7 +65,12 @@ const features = [
         <a class="button primary" href="/start/">Get started</a>
         <a class="button" href="/download/">Download {compiler.version}</a>
       </div>
-      <p class="hero-meta">Beta · Linux x86_64 · <a href="/beta/">What to test</a></p>
+      <p class="hero-meta">
+        <a href="/license/">Open source (Apache-2.0)</a> · Source:
+        <a href="https://github.com/mim-programing-lang/meem-compiler">meem-compiler</a>,
+        <a href="https://github.com/mim-programing-lang/meem-editor">meem-editor</a>
+        <br />Beta · Linux x86_64 · <a href="/beta/">What to test</a>
+      </p>
     </div>
     <div class="hero-code">
       <Code code={ex.code} lang="meem" title={ex.file} />
@@ -197,6 +202,7 @@ const features = [
   }
   .hero-meta {
     margin: 0;
+    line-height: 1.8;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
   }

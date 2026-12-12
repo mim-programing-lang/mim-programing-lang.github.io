@@ -35,7 +35,7 @@ meem-0.18.1-linux-x86_64/meem --version
 meem-0.18.1-linux-x86_64/meem program.me
 ```
 
-The folder can be moved as it is, and nothing is written into it when it runs. It holds the [licence](/license/) text (`LICENSE` and `LICENSE.en`), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
+The folder can be moved as it is, and nothing is written into it when it runs. It holds the licence text of its release (`LICENSE` and `LICENSE.en`), and the licences of the bundled components in the `licenses/` folder. Next step: [getting started](/start/).
 
 ### Meem Editor (deb)
 
@@ -63,6 +63,8 @@ If the message «Cannot mount AppImage» appears, install `libfuse2`, or run it 
 - **The AppImage does not register the `.me` file type with the system:** no icon for these files, and no association with the editor. That comes with the deb package only.
 - **The detector makes a direct run slower** and heavier on memory. For measurements, run with `--release`, or build the program with `meem build`.
 
-## Licence
+## Open source (Apache-2.0)
 
-All rights reserved, except as granted by the [Meem License](/license/). Its text is inside every package: `LICENSE` and `LICENSE.en` in the compiler's folder, and in `/usr/share/doc/meem-editor/` for the editor.
+Meem is open source under the [Apache License 2.0](/license/). The source code: [meem-compiler](https://github.com/mim-programing-lang/meem-compiler) and [meem-editor](https://github.com/mim-programing-lang/meem-editor).
+
+Releases up to 0.19 were distributed under the earlier Meem License; from now on all Meem code is Apache-2.0. The packages above (compiler 0.18.1 and Meem Editor 0.6.0) hold the licence text they were released with: `LICENSE` and `LICENSE.en` in the compiler's folder, and `/usr/share/doc/meem-editor/` for the editor.

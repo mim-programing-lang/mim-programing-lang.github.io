@@ -25,6 +25,8 @@ const removed = {
   '/docs/whats-new/': '/docs/changelog/',
   '/docs/memory/refcount/': '/docs/memory/',
   '/license/en/': '/license/',
+  // The earlier Meem License's Arabic text; Meem is Apache-2.0 now.
+  '/license/arabic/': '/license/',
   // Release news pages, removed in the redesign: the changelog holds every release.
   '/news/0-18-1/': '/docs/changelog/',
   '/news/0-17-3/': '/docs/changelog/',

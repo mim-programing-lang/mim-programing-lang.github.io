@@ -176,3 +176,16 @@ main > .content-panel:has(> .sl-container:empty) + .content-panel {
   margin: 0;
   color: var(--sl-color-gray-2);
 }
+
+/* The licence text: preformatted as published, wrapped on narrow screens. */
+pre.license-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--sl-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  padding: 1rem;
+  border: 1px solid var(--meem-border);
+  border-radius: 0.5rem;
+  background: var(--meem-surface);
+}

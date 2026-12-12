@@ -9,7 +9,7 @@
 
 ## الرخصة
 
-جميع الحقوق محفوظة إلا ما تمنحه [رخصة ميم](https://meemlang.org/license/).
+الموقع ومصدره برخصة Apache-2.0 (`LICENSE`)، واسم ميم وشعارها بسياسة العلامة في `TRADEMARKS.md`. ميم مفتوحة المصدر برخصة Apache-2.0: https://meemlang.org/license/
 
 ## هذا المستودع
 
